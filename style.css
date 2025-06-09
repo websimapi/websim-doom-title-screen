@@ -57,6 +57,20 @@ body {
     texttransform: uppercase;
 }
 
+.doom-title::before {
+    content: attr(data-text);
+    position: absolute;
+    background: linear-gradient(to bot, #ff7b00, #ffdc00);
+    -webkit-background-clip: text;
+    background-clip: text;
+    z-index: -1;
+    -text-shadow: none;
+    --webkit-text-stroke-width: 22px;
+    text-stroke-width: 2px;
+    --webkit-text-stroke-color: transparent;
+    text-stroke: transparent;
+}
+
 .id-software {
     position: absolute;
     bottom: 20px;
