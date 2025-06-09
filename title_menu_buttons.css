@@ -19,8 +19,9 @@
     text-transform: uppercase;
     font-weight: bold;
     /* Give the title menu buttons a deeper shadow effect */
-    box-shadow: 6px 6px 0 #000; /* Increased offset for a deeper shadow */
-    transition: background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.1s ease, transform 0.1s ease, margin 0.2s ease; /* Add shadow, transform, and margin to transition */
+    /* Increased offset for a deeper shadow and added transparency */
+    box-shadow: 10px 10px 0 rgba(0, 0, 0, 0.7); /* Increased offset and added transparency */
+    transition: background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.1s ease, transform 0.1s ease; /* Add shadow and transform to transition */
     min-width: 200px; /* Give buttons a minimum width */
 
     /* Add the shader effect to the text */
@@ -46,35 +47,19 @@
     }
 }
 
-/* Keyframes for the button bounce effect */
-@keyframes button-bounce {
-    0% {
-        transform: translateY(0); /* Start at original position */
-    }
-    50% {
-        transform: translateY(-5px); /* Move up slightly */
-    }
-    100% {
-        transform: translateY(0); /* Return to original position */
-    }
-}
-
 .main-menu button:hover {
     background-color: #ff0000; /* Bright red on hover */
     border-color: #ffffff; /* White border on hover */
     /* Optional: Make the shader slightly faster or change */
-    animation: text-shader 3s linear infinite, button-bounce 0.6s ease-in-out infinite; /* Apply both shader and bounce animations on hover */
-    /* Adjust margins on hover to push other buttons */
-    margin: 10px 0; /* Increased margin from 5px to 10px */
+    animation-duration: 3s;
 }
 
 .main-menu button:active {
     background-color: #cc0000; /* Slightly darker red when clicked */
     /* Simulate being pressed down - adjust shadow and transform */
-    box-shadow: 2px 2px 0 #000; /* Reduced shadow when pressed */
-    transform: translate(4px, 4px); /* Move button down/right by the difference in shadow offset */
+    /* Reduced shadow when pressed, using same transparency */
+    box-shadow: 4px 4px 0 rgba(0, 0, 0, 0.7); /* Adjusted shadow offset for active state */
+    transform: translate(6px, 6px); /* Move button down/right by the difference in shadow offset (10 - 4 = 6) */
     /* Optional: Pause or change animation on active */
     animation-play-state: paused;
-    /* Reset margin to default or closer to it if needed, or let hover margin transition back */
-     margin: 5px 0; /* Revert margin on click */
 }
