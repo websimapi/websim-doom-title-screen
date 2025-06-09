@@ -38,8 +38,7 @@ body {
     margin: 50px 0 40px 0; /* Adjust bottom margin to allow buttons to show */
     /* Enhanced gradient adjusted to match image reference */
     /* Refined gradient based on image: Darker blue/purple at top, brighter gold/yellow at bottom */
-    /* Updated bottom color to a deeper yellow */
-    background: linear-gradient(to bottom, #1a0033, #3a1e8e, #6b45fb, #9d8e34, #c9b75d, #DAA520); /* Changed #ffdc00 to #DAA520 (Goldenrod) */
+    background: linear-gradient(to bottom, #1a0033, #3a1e8e, #6b45fb, #9d8e34, #c9b75d, #ffdc00);
     -webkit-background-clip: text;
     background-clip: text;
     -webkit-text-fill-color: transparent;
@@ -83,11 +82,6 @@ body {
 
 /* Add responsive adjustments */
 @media (max-width: 768px) {
-    .doom-title {
-        font-size: 168px; /* Adjust font size by 1.2x for smaller screens (140 * 1.2) */
-        letter-spacing: -7px; /* Adjust spacing for smaller screens */
-         margin: 30px 0 30px 0; /* Adjust bottom margin */
-    }
     .id-software {
         bottom: 10px;
         right: 10px;
