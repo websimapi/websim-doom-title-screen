@@ -1,0 +1,35 @@
+.main-menu {
+    margin-top: 40px; /* Space between title and menu */
+    text-align: center; /* Center the buttons horizontally */
+    display: flex; /* Use flexbox for button arrangement */
+    flex-direction: column; /* Stack buttons vertically */
+    align-items: center; /* Center items horizontally in the column */
+    gap: 15px; /* Space between buttons */
+    position: relative; /* Allows positioning relative to this container */
+    z-index: 10; /* Ensure menu is above potential background elements */
+}
+
+.main-menu button {
+    background-color: #cc0000; /* Red background */
+    color: white; /* White text */
+    border: 2px solid #800000; /* Darker red border */
+    padding: 10px 20px;
+    font-size: 20px;
+    cursor: pointer;
+    text-transform: uppercase;
+    font-weight: bold;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+    box-shadow: 4px 4px 0 #400000; /* Dark shadow for depth */
+    min-width: 200px; /* Ensure buttons have a minimum width */
+}
+
+.main-menu button:hover {
+    background-color: #ff0000; /* Brighter red on hover */
+    border-color: #cc0000; /* Brighter border on hover */
+}
+
+.main-menu button:active {
+    background-color: #800000; /* Darker red when pressed */
+    box-shadow: 2px 2px 0 #200000; /* Smaller shadow when pressed */
+    transform: translate(2px, 2px); /* Shift button down/right when pressed */
+}

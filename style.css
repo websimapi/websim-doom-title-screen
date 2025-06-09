@@ -35,7 +35,8 @@ body {
     /* Adjusted font size for larger/stretched appearance */
     font-size: 220px; /* Increased font size for 'taller' feel */
     font-weight: bold;
-    margin: 50px 0 2020px 0; /* Adjust margins */
+    /* Adjusted margin to make space for the menu below */
+    margin: 50px 0 40px 0; /* Adjusted bottom margin */
     /* Enhanced gradient adjusted to match image reference */
     /* Refined gradient based on image: Darker blue/purple at top, brighter gold/yellow at bottom */
     background: linear-gradient(to bottom, #1a0033, #3a1e8e, #6b45fb, #9d8e34, #c9b75d, #ffdc00);
@@ -47,14 +48,14 @@ body {
     /* Enhanced dark outline for definition */
     text-shadow:
         4px 4px 0 #000,
-         -4px -px 0 #000 ,
+         -4px -4px 0 #000 ,
          4px -4px  0 #000,
        4px 4px 0 #000000000;
 
     /* Make letters smooshed closer */
     letter-spacing: -15px; /* Adjust as needed */
-    linheight: 0.7;
-    texttransform: uppercase;
+    line-height: 0.7; /* Corrected typo linheight to line-height */
+    text-transform: uppercase; /* Corrected typo texttransform to text-transform */
 
     /* Add text stroke */
     -webkit-text-stroke: 2px black;
@@ -62,14 +63,14 @@ body {
     /* Keep existing text shadows for fallback */
     text-shadow:
         4px 4px 0 #000,
-        -4px -px 0 #000,
+        -4px -4px 0 #000, /* Corrected typo -px to -4px */
         4px -4px 0 #000,
         -4px -4px 0 #000000,
          /* Additional shadows for better coverage */
-        0 -2px0 #000,
-        0 4px0 #000,
-        -4px0 0 #000,
-       -4px0 0 #000;
+        0 -2px 0 #000, /* Corrected typo 0 -2px0 to 0 -2px 0 */
+        0 4px 0 #000, /* Corrected typo 0 4px0 to 0 4px 0 */
+        -4px 0 0 #000, /* Corrected typo -4px0 0 to -4px 0 0 */
+       -4px 0 0 #000; /* Corrected typo -4px0 0 to -4px 0 0 */
 }
 
 .id-software {
