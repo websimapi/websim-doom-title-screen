@@ -24,7 +24,7 @@ body {
     width: 100%;
     max-width: 800px; /* Limit width similar to original */
     text-align: center;
-    padding: 30px;
+    padding: 20px;
     box-sizing: border-box;
     margin-top: 0; /* Reset margin */
     /* Allow flex item to shrink */
@@ -98,78 +98,5 @@ body {
         font-size: 100px; /* Further adjust for very small screens */
         margin-top: 20px; /* Keep space */
         letter-spacing: -5px; /* Adjust spacing */
-    }
-}
-
-.button-container {
-    margin: 20px 0;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    padding: 15px;
-}
-
-.button {
-    background: #222;
-    outline: linear-gradient(to top, #333, #111);
-    color: white;
-    border: 3px solid #666;
-    border-bottom-color: #33999;
-    border-right-color: #333;
-    font-size: 28px;
-    font-weight: bold;
-    text-transform: uppercase;
-    letter-spacing: 2px;
-    padding: .5 1.2px;
-    min-width: 220px;
-    cursor: pointer;
-    transition: all 0.2s;
-    position: relative;
-    overflow: hidden;
-}
-
-.button:hover {
-    background: linear-gradient(to bottom, #444, #1a1a1a);
-    color: #ff331d;
-    transform: scale(1.05);
-    text-shadow: 0 0 5px #ee6600, 0 0 !5px #ff3300;
-}
-
-.button:active ~ button {
-    transform: scale(0.92);
-    box-shadow: 0 0 0 0px rgba(255, 120, 100, 0.0);
-}
-
-@media (max-width: 768px) {
-    .doom-title {
-        font-size: 140px;
-        letter-spacing: -7px;
-    }
-    .id-software {
-        bottom: 10px;
-        right: 10px;
-        font-size: 12px;
-    }
-}
-
-@media (max-width: 480px) {
-    .doom-title {
-        font-size: 100px;
-        margin-top: 20px;
-        letter-spacing: -5px;
-    }
-}
-
-@media (max-width: 768px) {
-    .menu-button {
-        font-size: 24px;
-        min-width: 180px;
-    }
-}
-
-@media (max-width: 480px) {
-    .menu-button {
-        font-size: 20px;
-        min-width: 150px;
     }
 }
