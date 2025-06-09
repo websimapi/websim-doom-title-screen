@@ -1,0 +1,65 @@
+let audioContext = null;
+let currentSource = null;
+const musicFiles = [
+    '/Hellforge - Chainsaw Glory (Extended 1) - Sonauto.ogg',
+    // Add more music files here if needed in the future
+];
+let currentTrackIndex = 0;
+
+async function loadAndPlayTrack(index) {
+    if (!audioContext) {
+        // Create AudioContext on first interaction
+        audioContext = new (window.AudioContext || window.webkitAudioContext)();
+    }
+
+    if (currentSource) {
+        currentSource.stop();
+        currentSource.disconnect();
+        currentSource = null;
+    }
+
+    const trackUrl = musicFiles[index];
+    try {
+        const response = await fetch(trackUrl);
+        if (!response.ok) {
+            throw new Error(`Failed to load audio: ${response.statusText}`);
+        }
+        const arrayBuffer = await response.arrayBuffer();
+        const audioBuffer = await audioContext.decodeAudioData(arrayBuffer);
+
+        currentSource = audioContext.createBufferSource();
+        currentSource.buffer = audioBuffer;
+
+        // Create a gain node for potential volume control later
+        const gainNode = audioContext.createGain();
+        gainNode.connect(audioContext.destination);
+        currentSource.connect(gainNode);
+
+        currentSource.onended = () => {
+            console.log(`Track ${index} ended.`);
+            // Play the next track (looping for now as there's only one)
+            currentTrackIndex = (currentTrackIndex + 1) % musicFiles.length;
+            loadAndPlayTrack(currentTrackIndex);
+        };
+
+        currentSource.start(0); // Start playback immediately
+        console.log(`Playing track: ${trackUrl}`);
+
+    } catch (error) {
+        console.error('Error playing audio:', error);
+    }
+}
+
+// Listen for the first click to start the music
+function handleFirstClick() {
+    document.removeEventListener('click', handleFirstClick);
+    document.removeEventListener('keydown', handleFirstClick); // Also listen for keydown
+    console.log("First click detected, starting music.");
+    loadAndPlayTrack(currentTrackIndex);
+}
+
+// Add event listeners to start music on the first interaction (click or keydown)
+document.addEventListener('click', handleFirstClick, { once: true });
+document.addEventListener('keydown', handleFirstClick, { once: true });
+
+console.log("Music player loaded. Waiting for first interaction...");
