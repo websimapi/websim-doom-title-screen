@@ -5,21 +5,23 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>DOOM Title Screen</title>
     <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="title_menu_buttons.css">
+    <!-- Add fire effect stylesheet -->
     <link rel="stylesheet" href="fire.css">
+    <link rel="stylesheet" href="title_menu_buttons.css">
     <link rel="importmap" href="import-map.json">
 </head>
 <body>
-    <!-- SVG Filter for Fire Distortion -->
-    <svg style="position: fixed; bottom: 0; left: 0; width: 0; height: 0;">
+    <!-- SVG for the distortion filter -->
+    <svg style="position: absolute; pointer-events: none; width: 0; height: 0;">
         <filter id="fire-distortion">
-            <feTurbulence type="fractalNoise" baseFrequency="0.1" numOctaves="3" result="turbulence" seed="0"></feTurbulence>
-            <feDisplacementMap in2="turbulence" in="SourceGraphic" scale="50" xChannelSelector="R" yChannelSelector="G"></feDisplacementMap>
+            <feTurbulence type="fractalNoise" baseFrequency="0.5" numOctaves="3" result="noise" />
+            <feDisplacementMap in="SourceGraphic" in2="noise" scale="50" xChannelSelector="R" yChannelSelector="G" result="displacement" />
+            <feGaussianBlur in="displacement" stdDeviation="5" result="blur" />
         </filter>
     </svg>
 
-    <!-- Fire Animation Container -->
-    <div class="fire-container" style="filter: url(#fire-distortion);">
+    <div class="fire-container">
+        <!-- Fire layers (add more for complexity) -->
         <div class="fire-layer"></div>
         <div class="fire-layer"></div>
         <div class="fire-layer"></div>

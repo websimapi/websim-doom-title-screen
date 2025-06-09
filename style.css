@@ -1,7 +1,8 @@
 body {
     margin: 0;
-    position: relative;
-    overflow: hidden;
+    /* Add positioning and overflow hiding for fire effect */
+    position: relative; /* Ensure body is positioned for absolute/fixed children */
+    overflow: hidden; /* Hide overflow from fire effect */
     background: linear-gradient(to bottom, #3a0301, #7c0303, #a80502, #7c0303, #3a0301); /* Fiery gradient */
     background-size: 100% 200%; /* Make gradient taller for potential subtle animation */
     animation: background-pulse 15s infinite ease-in-out;
@@ -11,7 +12,7 @@ body {
     justify-content: center;
     align-items: center;
     min-height: 100vh;
-    position: relative; /* For absolute positioning of elements */
+    /* position: relative; Moved to top */
 }
 
 @keyframes background-pulse {
@@ -30,7 +31,6 @@ body {
     margin-top: 0; /* Reset margin */
     /* Allow flex item to shrink */
     flex-shrink: 0;
-    z-index: 10; /* Ensure title is above fire */
 }
 
 .doom-title {
