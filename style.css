@@ -33,7 +33,7 @@ body {
 
 .doom-title {
     /* Adjusted font size for larger/stretched appearance */
-    font-size: 220px; /* Increased font size for 'taller' feel */
+    font-size: 264px; /* Increased font size by 1.2x (220 * 1.2) */
     font-weight: bold;
     margin: 50px 0 40px 0; /* Adjust bottom margin to allow buttons to show */
     /* Enhanced gradient adjusted to match image reference */
@@ -83,7 +83,7 @@ body {
 /* Add responsive adjustments */
 @media (max-width: 768px) {
     .doom-title {
-        font-size: 140px; /* Adjust font size for smaller screens */
+        font-size: 168px; /* Adjust font size by 1.2x for smaller screens (140 * 1.2) */
         letter-spacing: -7px; /* Adjust spacing for smaller screens */
          margin: 30px 0 30px 0; /* Adjust bottom margin */
     }
@@ -96,7 +96,7 @@ body {
 
 @media (max-width: 480px) {
     .doom-title {
-        font-size: 100px; /* Further adjust for very small screens */
+        font-size: 120px; /* Further adjust by 1.2x for very small screens (100 * 1.2) */
         margin-top: 20px; /* Keep space */
         letter-spacing: -5px; /* Adjust spacing */
         margin: 20px 0 20px 0; /* Adjust bottom margin */
