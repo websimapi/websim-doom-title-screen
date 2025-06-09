@@ -29,6 +29,7 @@ body {
     margin-top: 0; /* Reset margin */
     /* Allow flex item to shrink */
     flex-shrink: 0;
+    z-index: 5; /* Ensure title and buttons are above fire */
 }
 
 .doom-title {
@@ -78,6 +79,7 @@ body {
     right: 20px;
     font-size: 14px;
     color: rgba(255, 255, 255, 0.7); /* Slightly translucent */
+    z-index: 5; /* Ensure it's above the fire */
 }
 
 /* Add responsive adjustments */
@@ -100,40 +102,5 @@ body {
         margin-top: 20px; /* Keep space */
         letter-spacing: -5px; /* Adjust spacing */
         margin: 20px 0 20px 0; /* Adjust bottom margin */
-    }
-}
-
-/* Add fire effect */
-.fire-container {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    pointer-events: none; /* Ensure it doesn't interfere with interactions */
-    z-index: 1; /* Below content but above background */
-    overflow: hidden;
-}
-
-.fire-particle {
-    position: absolute;
-    background: radial-gradient(circle, rgba(255,165,0,0.8) 0%, rgba(255,69,0,0.6) 50%, rgba(139,0,0,0.4) 100%);
-    border-radius: 50%;
-    opacity: 0;
-    animation: fire-rise 3s infinite linear;
-    transform-origin: bottom center;
-}
-
-@keyframes fire-rise {
-    0% {
-        opacity: 0;
-        transform: translateY(100%) scale(0.5);
-    }
-    30% {
-        opacity: 0.8;
-    }
-    100% {
-        opacity: 0;
-        transform: translateY(-100vh) scale(1.5);
     }
 }

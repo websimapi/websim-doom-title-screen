@@ -1,5 +1,5 @@
 // Basic script file - can be expanded later for interactions
-import { audioContext, onContextReady } from './music_player.js';
+import { audioContext, onContextReady, startMusic } from './music_player.js';
 
 console.log("DOOM title screen loaded!");
 
@@ -31,8 +31,8 @@ async function loadSound(audioContext, url) {
 function playSound(buffer) {
     // Check if the buffer is loaded and audioContext is available and running
     if (!buffer) {
-        console.warn("Sound buffer not loaded.");
-        return;
+        // console.warn("Sound buffer not loaded.");
+        return; // Silently fail if buffer isn't ready
     }
      if (!audioContext || audioContext.state !== 'running') {
         // console.warn("Audio context not initialized or not running.");
@@ -45,55 +45,13 @@ function playSound(buffer) {
     source.start(0);
 }
 
-// Add fire effect
-function createFireParticles() {
-    const container = document.getElementById('fireContainer');
-    
-    function createParticle() {
-        const particle = document.createElement('div');
-        particle.classList.add('fire-particle');
-        
-        // Randomize particle properties
-        const size = Math.random() * 40 + 10; // 10-50px
-        particle.style.width = `${size}px`;
-        particle.style.height = `${size}px`;
-        
-        // Randomize horizontal position
-        particle.style.left = `${Math.random() * 100}%`;
-        
-        // Randomize animation delay and duration
-        particle.style.animationDelay = `${Math.random() * 3}s`;
-        particle.style.animationDuration = `${Math.random() * 2 + 2}s`; // 2-4s
-        
-        container.appendChild(particle);
-        
-        // Remove particle after animation
-        setTimeout(() => {
-            container.removeChild(particle);
-        }, 3000);
-    }
-    
-    // Create multiple particles
-    function spawnParticles() {
-        for (let i = 0; i < 10; i++) {
-            createParticle();
-        }
-    }
-    
-    // Initial spawn and continuous spawning
-    spawnParticles();
-    setInterval(spawnParticles, 3000);
-}
-
-// Run fire effect when DOM is loaded
-document.addEventListener('DOMContentLoaded', createFireParticles);
-
 // Wait for the DOM to be fully loaded before trying to find buttons
 document.addEventListener('DOMContentLoaded', () => {
     // Use the onContextReady callback from music_player.js to
     // load sound effects and attach listeners *after* the audio context is created.
     onContextReady(async (activeAudioContext) => {
-        console.log("AudioContext is ready in script.js, loading sounds...");
+        console.log("AudioContext is ready in script.js, loading sounds and starting music...");
+
         // Load the hover sound using the active context instance
         buttonHoverBuffer = await loadSound(activeAudioContext, '/button_hover.mp3');
 
@@ -106,5 +64,9 @@ document.addEventListener('DOMContentLoaded', () => {
             });
         });
         console.log("Button hover listeners attached.");
+
+        // Start music once context is ready.
+        // This ensures music starts only after user interaction has enabled the context.
+        startMusic();
     });
 });
