@@ -1,7 +1,7 @@
 export let audioContext = null;
 let currentSource = null;
 const musicFiles = [
-    '/Hellforge - Chainsaw Glory (Extended 1) - Sonauto.mp3', // Use the correct .mp3 extension
+    '/Hellforge - Chainsaw Glory (Extended 1) - Sonauto.mp3',
     // Add more music files here if needed in the future
 ];
 let currentTrackIndex = 0;
@@ -17,7 +17,6 @@ const contextReadyCallbacks = [];
 export function onContextReady(callback) {
     if (audioContext && audioContext.state !== 'closed') {
         // If context is already created (though maybe suspended), call immediately
-        // We don't need to wait for resume here, the callback itself should handle state.
         callback(audioContext);
     } else {
         // Otherwise, queue the callback
@@ -33,11 +32,9 @@ async function loadAndPlayTrack(index) {
     }
 
     // Ensure context is running, especially important after it might have been suspended
-    // This should be handled by the first interaction listener before calling startMusic,
-    // but an extra check here doesn't hurt.
-     if (audioContext.state === 'suspended') {
-         await audioContext.resume();
-     }
+    if (audioContext.state === 'suspended') {
+        await audioContext.resume();
+    }
 
     if (currentSource) {
         currentSource.stop();
@@ -49,7 +46,8 @@ async function loadAndPlayTrack(index) {
     try {
         const response = await fetch(trackUrl);
         if (!response.ok) {
-            throw new Error(`Failed to load audio: ${response.statusText}`);
+            // Log the specific URL that failed
+            throw new Error(`Failed to load audio from ${trackUrl}: ${response.statusText}`);
         }
         const arrayBuffer = await response.arrayBuffer();
         const audioBuffer = await audioContext.decodeAudioData(arrayBuffer);
@@ -85,30 +83,43 @@ async function handleFirstInteraction() {
 
     // Create AudioContext on first interaction
     if (!audioContext) {
-        audioContext = new (window.AudioContext || window.webkitAudioContext)();
-        console.log("AudioContext created.");
+        // Use a safe constructor that checks for window.AudioContext
+        try {
+             audioContext = new (window.AudioContext || window.webkitAudioContext)();
+             console.log("AudioContext created.");
+        } catch (e) {
+            console.error("Failed to create AudioContext:", e);
+            // Handle cases where AudioContext is not supported or fails to create
+            return; // Stop the process if context creation fails
+        }
+
+        // Once context is created and potentially resumed, run queued callbacks
+        // This needs to happen after audioContext is definitely assigned
+         if (audioContext) {
+            while(contextReadyCallbacks.length > 0) {
+                const callback = contextReadyCallbacks.shift();
+                try {
+                    callback(audioContext);
+                } catch (error) {
+                    console.error("Error in context ready callback:", error);
+                }
+            }
+         }
     }
 
     // Resume context if needed (it might be suspended initially or after inactivity)
-    if (audioContext.state === 'suspended') {
-        await audioContext.resume();
-        console.log("AudioContext resumed.");
-    }
-
-    // Once context is created and potentially resumed, run queued callbacks
-    // Process callbacks *after* the potential await audioContext.resume()
-    while(contextReadyCallbacks.length > 0) {
-        const callback = contextReadyCallbacks.shift();
+    // Only attempt resume if audioContext was successfully created
+    if (audioContext && audioContext.state === 'suspended') {
         try {
-            // Pass the now-initialized and resumed audioContext to the callbacks
-            callback(audioContext);
-        } catch (error) {
-            console.error("Error in context ready callback:", error);
+            await audioContext.resume();
+            console.log("AudioContext resumed.");
+        } catch (e) {
+             console.error("Failed to resume AudioContext:", e);
         }
     }
 
-    // Removed the immediate call to loadAndPlayTrack(currentTrackIndex);
-    // Music start is now explicitly handled by the onContextReady callback in script.js
+    // Start music playback - Moved this line to be called after context is ready and resumed
+    // loadAndPlayTrack(currentTrackIndex); // This is now handled by the onContextReady callback in script.js
 }
 
 // Add event listeners to trigger handleFirstInteraction
@@ -118,17 +129,13 @@ document.addEventListener('keydown', handleFirstInteraction, { once: true, captu
 
 // Add a function to start music specifically, callable once context is ready
 export function startMusic() {
-    // Check if context is ready before attempting to play
+    // Ensure this only attempts to start music if context is successfully created
     if (audioContext && audioContext.state !== 'closed') {
-         // No need for onContextReady call here, this function is designed
-         // to *be* called *from* an onContextReady callback if needed,
-         // or when context is known to be active.
         loadAndPlayTrack(currentTrackIndex);
     } else {
-         console.warn("Attempted to start music before AudioContext was initialized/ready.");
-         // Optionally queue it up, though the current design in script.js
-         // already queues startMusic() via its own onContextReady.
-         // onContextReady(() => loadAndPlayTrack(currentTrackIndex));
+        // If context isn't ready, queue the music start
+        // This will be called once handleFirstInteraction creates the context
+        onContextReady(() => loadAndPlayTrack(currentTrackIndex));
     }
 }
 
