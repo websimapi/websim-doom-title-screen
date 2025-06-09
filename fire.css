@@ -5,7 +5,7 @@
     bottom: 0; /* Stick to the bottom */
     left: 0;
     width: 100%; /* Cover the full width */
-    height: 60vh; /* Increased height for more robust fire */
+    height: 50vh; /* Cover the bottom half of the viewport height */
     z-index: 1; /* Place it above the background but below the title/buttons */
     pointer-events: none; /* Allow clicks/interactions to pass through */
     overflow: hidden; /* Clip any fire elements that go beyond the container */
@@ -19,79 +19,67 @@
 .fire-layer {
     position: absolute; /* Position layers absolutely within container */
     bottom: 0;
-    left: -20%; /* Extend further beyond left edge */
-    width: 140%; /* Extend further beyond right edge */
-    height: 120%; /* Increased height relative to container */
-    background-size: 100% 300%; /* Make gradient even taller for more vertical movement */
+    left: -10%; /* Extend beyond left edge */
+    width: 120%; /* Extend beyond right edge */
+    height: 100%;
+    background-size: 100% 250%; /* Make gradient taller for more vertical movement */
     /* Default opacity and blend mode */
-    opacity: 0.6; /* Slightly lower default opacity */
+    /* opacity: 0.7; Removed base opacity to manage it in keyframes */
     mix-blend-mode: screen; /* Can experiment with blend modes, 'screen' often works well for additive glow */
 }
 
-/* Specific styles for each layer */
+/* Specific styles for each layer - adjusted opacity and added more keyframes for flicker */
 .fire-layer:nth-child(1) {
-    background: radial-gradient(ellipse at center bottom, rgba(255, 220, 0, 0.9) 0%, rgba(255, 120, 0, 0.7) 30%, rgba(200, 40, 0, 0.5) 60%, rgba(0, 0, 0, 0) 85%);
+    background: radial-gradient(ellipse at center bottom, rgba(255, 200, 0, 0.8) 0%, rgba(255, 100, 0, 0.6) 30%, rgba(180, 30, 0, 0.4) 60%, rgba(0, 0, 0, 0) 80%);
     animation: fire-anim-1 10s infinite ease-in-out;
-    opacity: 0.9;
+    /* opacity: 0.9; Removed base opacity */
 }
 
 .fire-layer:nth-child(2) {
-    background: radial-gradient(ellipse at center bottom, rgba(255, 180, 0, 0.8) 0%, rgba(255, 80, 0, 0.6) 40%, rgba(170, 30, 0, 0.4) 70%, rgba(0, 0, 0, 0) 90%);
-    animation: fire-anim-2 13s infinite ease-in-out reverse;
-    opacity: 0.8;
+    background: radial-gradient(ellipse at center bottom, rgba(255, 150, 0, 0.7) 0%, rgba(255, 50, 0, 0.5) 40%, rgba(150, 20, 0, 0.3) 70%, rgba(0, 0, 0, 0) 90%);
+    animation: fire-anim-2 12s infinite ease-in-out reverse;
+    /* opacity: 0.8; Removed base opacity */
     /* Add subtle horizontal shift */
     transform: translateX(5%);
 }
 
 .fire-layer:nth-child(3) {
-    background: radial-gradient(ellipse at center bottom, rgba(255, 100, 0, 0.7) 0%, rgba(200, 30, 0, 0.5) 50%, rgba(100, 10, 0, 0.3) 80%, rgba(0, 0, 0, 0) 100%);
-    animation: fire-anim-3 9s infinite linear; /* Linear for a more constant flicker feel */
-    opacity: 0.7;
+    background: radial-gradient(ellipse at center bottom, rgba(255, 100, 0, 0.6) 0%, rgba(200, 30, 0, 0.4) 50%, rgba(100, 10, 0, 0.2) 80%, rgba(0, 0, 0, 0) 100%);
+    animation: fire-anim-3 8s infinite linear; /* Linear for a more constant flicker feel */
+    /* opacity: 0.6; Removed base opacity */
     /* Add subtle horizontal shift */
     transform: translateX(-8%);
 }
 
 .fire-layer:nth-child(4) {
-    background: radial-gradient(ellipse at center bottom, rgba(255, 60, 0, 0.6) 0%, rgba(150, 20, 0, 0.4) 60%, rgba(50, 5, 0, 0.2) 90%, rgba(0, 0, 0, 0) 100%);
-     animation: fire-anim-4 11s infinite ease-in-out;
-     opacity: 0.6;
+    background: radial-gradient(ellipse at center bottom, rgba(255, 50, 0, 0.5) 0%, rgba(150, 20, 0, 0.3) 60%, rgba(50, 5, 0, 0.1) 90%, rgba(0, 0, 0, 0) 100%);
+     animation: fire-anim-4 9s infinite ease-in-out;
+     /* opacity: 0.5; Removed base opacity */
      /* Add subtle horizontal shift */
      transform: translateX(10%);
 }
 
-/* Added layers for more complexity */
-.fire-layer:nth-child(5) {
-    background: radial-gradient(ellipse at center bottom, rgba(255, 150, 50, 0.5) 0%, rgba(200, 80, 20, 0.3) 70%, rgba(100, 30, 5, 0.1) 95%, rgba(0, 0, 0, 0) 100%);
-    animation: fire-anim-5 15s infinite ease-out;
-    opacity: 0.5;
-    transform: translateX(-15%) scaleY(1.1); /* Different initial transform */
-}
 
-.fire-layer:nth-child(6) {
-     background: radial-gradient(ellipse at center bottom, rgba(255, 90, 0, 0.6) 0%, rgba(120, 20, 0, 0.4) 50%, rgba(30, 5, 0, 0.2) 85%, rgba(0, 0, 0, 0) 100%);
-    animation: fire-anim-6 14s infinite linear reverse;
-    opacity: 0.4;
-    transform: translateX(12%) scaleY(0.9); /* Different initial transform */
-}
-
-
-/* Keyframes for the fire layers - varied significantly */
+/* Keyframes for the fire layers - varied slightly and added opacity flicker */
 @keyframes fire-anim-1 {
     0% {
         transform: scale(1, 1) translateY(0) translateX(0);
         background-position: 50% 0%;
+        opacity: 0.9;
     }
-    40% {
-        transform: scale(1.05, 0.98) translateY(5%) translateX(2%);
+    15% { opacity: 0.95; } /* Added flicker */
+    30% { opacity: 0.88; } /* Added flicker */
+    50% {
+        transform: scale(1.05, 0.98) translateY(3%) translateX(2%);
         background-position: 50% 100%;
+        opacity: 0.92;
     }
-     80% {
-        transform: scale(1.02, 1.01) translateY(-2%) translateX(-1%);
-        background-position: 50% 50%;
-    }
+    65% { opacity: 0.87; } /* Added flicker */
+    80% { opacity: 0.94; } /* Added flicker */
     100% {
         transform: scale(1, 1) translateY(0) translateX(0);
         background-position: 50% 0%;
+        opacity: 0.9;
     }
 }
 
@@ -99,14 +87,21 @@
      0% {
         transform: scale(0.98, 1.02) translateY(0) translateX(0);
         background-position: 50% 100%;
+        opacity: 0.8;
     }
-    60% {
-        transform: scale(1.03, 0.95) translateY(-6%) translateX(-4%);
+    20% { opacity: 0.85; } /* Added flicker */
+    40% { opacity: 0.78; } /* Added flicker */
+    50% {
+        transform: scale(1, 1) translateY(-4%) translateX(-3%);
          background-position: 50% 0%;
+         opacity: 0.82;
     }
+    70% { opacity: 0.75; } /* Added flicker */
+    90% { opacity: 0.83; } /* Added flicker */
     100% {
         transform: scale(0.98, 1.02) translateY(0) translateX(0);
          background-position: 50% 100%;
+         opacity: 0.8;
     }
 }
 
@@ -114,22 +109,31 @@
      0% {
         transform: scale(1.02, 0.95) translateY(0) translateX(0);
         background-position: 50% 50%;
+        opacity: 0.6;
     }
-    30% {
-        transform: scale(1, 1) translateY(4%) translateX(4%);
+    10% { opacity: 0.65; } /* Added flicker */
+    25% {
+        transform: scale(1, 1) translateY(2%) translateX(4%);
          background-position: 50% 0%;
+         opacity: 0.58;
     }
-    60% {
-        transform: scale(0.98, 1.05) translateY(-3%) translateX(-2%);
+    35% { opacity: 0.63; } /* Added flicker */
+    50% {
+        transform: scale(0.98, 1.05) translateY(-2%) translateX(0);
          background-position: 50% 100%;
+         opacity: 0.61;
     }
-     90% {
-        transform: scale(1.01, 0.98) translateY(2%) translateX(3%);
-         background-position: 50% 20%;
+     65% { opacity: 0.55; } /* Added flicker */
+     75% {
+        transform: scale(1, 1) translateY(1%) translateX(-4%);
+         background-position: 50% 0%;
+         opacity: 0.64;
     }
+    85% { opacity: 0.59; } /* Added flicker */
     100% {
         transform: scale(1.02, 0.95) translateY(0) translateX(0);
          background-position: 50% 50%;
+         opacity: 0.6;
     }
 }
 
@@ -137,52 +141,20 @@
     0% {
         transform: scale(1.05, 0.9) translateY(0) translateX(0);
         background-position: 50% 20%;
+        opacity: 0.5;
     }
+    10% { opacity: 0.55; } /* Added flicker */
+    30% { opacity: 0.48; } /* Added flicker */
      50% {
-        transform: scale(1.02, 1.05) translateY(-8%) translateX(5%);
+        transform: scale(1, 1.05) translateY(-6%) translateX(5%);
         background-position: 50% 80%;
+        opacity: 0.53;
     }
-     75% {
-        transform: scale(1.04, 0.98) translateY(-4%) translateX(2%);
-        background-position: 50% 50%;
-    }
+    70% { opacity: 0.47; } /* Added flicker */
+    90% { opacity: 0.54; } /* Added flicker */
     100% {
         transform: scale(1.05, 0.9) translateY(0) translateX(0);
         background-position: 50% 20%;
-    }
-}
-
-/* New keyframes for added layers */
-@keyframes fire-anim-5 {
-    0% {
-        transform: scale(1.1, 0.85) translateY(0) translateX(0);
-        background-position: 50% 10%;
-    }
-    40% {
-        transform: scale(1.05, 1.05) translateY(-7%) translateX(-6%);
-        background-position: 50% 90%;
-    }
-     80% {
-        transform: scale(1.08, 0.9) translateY(-3%) translateX(4%);
-        background-position: 50% 30%;
-    }
-    100% {
-        transform: scale(1.1, 0.85) translateY(0) translateX(0);
-        background-position: 50% 10%;
-    }
-}
-
-@keyframes fire-anim-6 {
-    0% {
-        transform: scale(0.95, 1.1) translateY(0) translateX(0);
-        background-position: 50% 95%;
-    }
-    50% {
-        transform: scale(1.08, 0.92) translateY(6%) translateX(7%);
-        background-position: 50% 5%;
-    }
-    100% {
-        transform: scale(0.95, 1.1) translateY(0) translateX(0);
-        background-position: 50% 95%;
+        opacity: 0.5;
     }
 }

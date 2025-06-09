@@ -14,7 +14,13 @@
     <!-- SVG for the distortion filter -->
     <svg style="position: absolute; pointer-events: none; width: 0; height: 0;">
         <filter id="fire-distortion">
-            <feTurbulence type="fractalNoise" baseFrequency="0.5" numOctaves="3" result="noise" />
+            <!-- Add animation to the turbulence filter for dynamic movement -->
+            <feTurbulence type="fractalNoise" baseFrequency="0.5" numOctaves="3" result="noise">
+                <!-- Animate the seed for a changing pattern (crackling effect) -->
+                <animate attributeName="seed" values="0; 5000; 0" dur="15s" repeatCount="indefinite" />
+                <!-- Animate baseFrequency slightly for subtle pulsing -->
+                <animate attributeName="baseFrequency" values="0.5; 0.6; 0.5" dur="10s" repeatCount="indefinite" />
+            </feTurbulence>
             <feDisplacementMap in="SourceGraphic" in2="noise" scale="50" xChannelSelector="R" yChannelSelector="G" result="displacement" />
             <feGaussianBlur in="displacement" stdDeviation="5" result="blur" />
         </filter>
@@ -26,8 +32,6 @@
         <div class="fire-layer"></div>
         <div class="fire-layer"></div>
         <div class="fire-layer"></div>
-        <div class="fire-layer"></div> <!-- Added layer -->
-        <div class="fire-layer"></div> <!-- Added layer -->
     </div>
 
     <div class="title-container">
