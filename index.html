@@ -11,7 +11,13 @@
 </head>
 <body>
     <!-- Add container for the fire effect -->
-    <div class="fire-container"></div>
+    <div class="fire-container">
+        <!-- Add multiple layers for the fire effect -->
+        <div class="fire-layer"></div>
+        <div class="fire-layer"></div>
+        <div class="fire-layer"></div>
+        <div class="fire-layer"></div>
+    </div>
 
     <div class="title-container">
         <!-- <img src="/a/023c9357-c9b7-4fe5-95c1-8af9c23c0a80" alt="Cacodemon" class="cacodemon"> -->
@@ -27,8 +33,10 @@
      <!-- SVG filter for fire distortion - hidden -->
     <svg style="position: absolute; width: 0; height: 0; overflow: hidden;">
         <filter id="fire-distortion">
-            <feTurbulence type="fractalNoise" baseFrequency="0.01 0.05" numOctaves="3" result="noise"></feTurbulence>
-            <feDisplacementMap in="SourceGraphic" in2="noise" scale="40" xChannelSelector="R" yChannelSelector="G"></feDisplacementMap>
+            <!-- Increased baseFrequency slightly for more detail -->
+            <feTurbulence type="fractalNoise" baseFrequency="0.015 0.07" numOctaves="3" result="noise"></feTurbulence>
+            <!-- Adjusted scale for distortion -->
+            <feDisplacementMap in="SourceGraphic" in2="noise" scale="50" xChannelSelector="R" yChannelSelector="G"></feDisplacementMap>
         </filter>
     </svg>
 
