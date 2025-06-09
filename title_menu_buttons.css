@@ -8,7 +8,6 @@
 }
 
 .main-menu button {
-    background-color: #8a0303; /* Dark red, similar to original DOOM buttons */
     color: white;
     border: 2px solid #ff0000; /* Bright red border */
     padding: 10px 20px;
@@ -18,17 +17,37 @@
     text-transform: uppercase;
     font-weight: bold;
     box-shadow: 3px 3px 0 #000; /* Simple shadow */
-    transition: background-color 0.2s ease, border-color 0.2s ease;
+    transition: background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease; /* Add transform to transition */
     min-width: 200px; /* Give buttons a minimum width */
+    overflow: hidden; /* Hide overflowing parts of the background */
+    position: relative; /* Needed for background-position animation */
+
+    /* New animated background */
+    background: linear-gradient(to right, #FFD700 0%, #FFA500 20%, #FF4500 40%, #DC143C 60%, #B22222 80%, #FFD700 100%); /* Fiery/Golden gradient */
+    background-size: 200% auto; /* Make background wider than the button */
+    animation: button-gradient-shift 3s linear infinite; /* Apply animation */
 }
 
 .main-menu button:hover {
     background-color: #ff0000; /* Bright red on hover */
     border-color: #ffffff; /* White border on hover */
+    box-shadow: 5px 5px 0 #000; /* Slightly larger shadow on hover */
 }
 
 .main-menu button:active {
     background-color: #cc0000; /* Slightly darker red when clicked */
     box-shadow: 1px 1px 0 #000; /* Simulate being pressed down */
     transform: translate(2px, 2px); /* Simulate being pressed down */
+     /* Stop animation briefly on active? Optional. */
+     /* animation-play-state: paused; */
+}
+
+/* Define the animation */
+@keyframes button-gradient-shift {
+    from {
+        background-position: 0% 0;
+    }
+    to {
+        background-position: 100% 0; /* Shift background to the right */
+    }
 }
