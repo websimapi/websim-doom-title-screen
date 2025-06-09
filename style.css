@@ -35,41 +35,62 @@ body {
     /* Adjusted font size for larger/stretched appearance */
     font-size: 220px; /* Increased font size for 'taller' feel */
     font-weight: bold;
-    margin: 50px 0 20px 0; /* Adjust margins */
+    /* Adjusted margin: top/bottom 50px, center horizontally */
+    margin: 50px 0;
     /* Enhanced gradient adjusted to match image reference */
     /* Refined gradient based on image: Darker blue/purple at top, brighter gold/yellow at bottom */
-    background: linear-gradient(to bottom, #1a033, #3a1e8e, #6b45fb, #9d8e34, #c9b75d, #ffdc00);
+    background: linear-gradient(to bottom, #1a0033, #3a1e8e, #6b45fb, #9d8e34, #c9b75d, #ffdc00);
     -webkit-background-clip: text;
     background-clip: text;
     -webkit-text-fill-color: transparent;
     text-fill-color: transparent;
 
-    /* Enhanced dark outline for definition */
-    text-shadow:
-        4px 4px 0 #000,
-         -4px -px 0 #000 ,
-         4px -4px  0 #000,
-       4px 4px 0 #000000000;
-
     /* Make letters smooshed closer */
     letter-spacing: -15px; /* Adjust as needed */
-    linheight: 0.7;
-    texttransform: uppercase;
+    /* Corrected typo */
+    line-height: 0.7;
+    /* Corrected typo */
+    text-transform: uppercase;
 
-    /* Add text stroke */
-    -webkit-text-stroke: 2px black;
-    
-    /* Keep existing text shadows for fallback */
+    /* Simulate gradient outline using multiple text shadows */
+    /* Orange (Top) to Gold (Bottom) Gradient Colors */
+    --orange: #FFA500;
+    --orange-gold: #FFB700;
+    --amber: #FFC000;
+    --gold: #FFD700;
+
     text-shadow:
-        4px 4px 0 #000,
-        -4px -px 0 #000,
-        4px -4px 0 #000,
-        -4px -4px 0 #000000,
-         /* Additional shadows for better coverage */
-        0 -2px0 #000,
-        0 4px0 #000,
-        -4px0 0 #000,
-       -4px0 0 #000;
+        /* Top (Orange) */
+        0 -1px 0 var(--orange), 0 -2px 0 var(--orange), 0 -3px 0 var(--orange), 0 -4px 0 var(--orange),
+        -1px -1px 0 var(--orange), 1px -1px 0 var(--orange),
+        -2px -2px 0 var(--orange), 2px -2px 0 var(--orange),
+        -3px -3px 0 var(--orange), 3px -3px 0 var(--orange),
+        -4px -4px 0 var(--orange), 4px -4px 0 var(--orange),
+
+        /* Upper-Mid (Orange-Gold) */
+        0 -5px 0 var(--orange-gold), 0 -6px 0 var(--orange-gold),
+        -5px -5px 0 var(--orange-gold), 5px -5px 0 var(--orange-gold),
+        -6px -6px 0 var(--orange-gold), 6px -6px 0 var(--orange-gold),
+
+        /* Middle (Amber) - more horizontal spread */
+        -5px 0 0 var(--amber), 5px 0 0 var(--amber),
+        -6px 0 0 var(--amber), 6px 0 0 var(--amber),
+        -7px 0 0 var(--amber), 7px 0 0 var(--amber),
+
+        /* Lower-Mid (Gold) */
+        0 1px 0 var(--gold), 0 2px 0 var(--gold), 0 3px 0 var(--gold), 0 4px 0 var(--gold),
+        -1px 1px 0 var(--gold), 1px 1px 0 var(--gold),
+        -2px 2px 0 var(--gold), 2px 2px 0 var(--gold),
+        -3px 3px 0 var(--gold), 3px 3px 0 var(--gold),
+
+        /* Bottom (Gold) */
+        0 5px 0 var(--gold), 0 6px 0 var(--gold), 0 7px 0 var(--gold), 0 8px 0 var(--gold),
+        -4px 5px 0 var(--gold), 4px 5px 0 var(--gold),
+        -5px 6px 0 var(--gold), 5px 6px 0 var(--gold),
+        -6px 7px 0 var(--gold), 6px 7px 0 var(--gold),
+        -7px 8px 0 var(--gold), 7px 8px 0 var(--gold),
+        -8px 8px 0 var(--gold), 8px 8px 0 var(--gold),
+        -9px 9px 0 var(--gold), 9px 9px 0 var(--gold);
 }
 
 .id-software {
