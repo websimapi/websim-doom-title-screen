@@ -1,24 +1,3 @@
-body {
-    margin: 0;
-    overflow: hidden;
-    background: linear-gradient(to bottom, #3a0301, #7c0303, #a80502, #7c0303, #3a0301); /* Fiery gradient */
-    background-size: 100% 200%; /* Make gradient taller for potential subtle animation */
-    animation: background-pulse 15s infinite ease-in-out;
-    font-family: sans-serif; /* Generic fallback font */
-    color: white;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    min-height: 100vh;
-    position: relative; /* For absolute positioning of elements */
-}
-
-@keyframes background-pulse {
-    0% { background-position: 0% 0%; }
-    50% { background-position: 0% 100%; }
-    100% { background-position: 0% 0%; }
-}
-
 .title-container {
     position: relative;
     width: 100%;
@@ -38,7 +17,7 @@ body {
     margin: 50px 0 40px 0; /* Adjust bottom margin to allow buttons to show */
     /* Enhanced gradient adjusted to match image reference */
     /* Refined gradient based on image: Darker blue/purple at top, brighter gold/yellow at bottom */
-    background: linear-gradient(to bottom, #1a0033, #3a1e8e, #6b45fb, #9d8e34, #c9b75d, #ffd700); /* Changed #ffdc00 to #ffd700 for brighter yellow gold */
+    background: linear-gradient(to bottom, #1a0033, #3a1e8e, #6b45fb, #9d8e34, #c9b75d, #ffdc00);
     -webkit-background-clip: text;
     background-clip: text;
     -webkit-text-fill-color: transparent;
@@ -53,31 +32,23 @@ body {
 
     /* Make letters smooshed closer */
     letter-spacing: -15px; /* Adjust as needed */
-    linheight: 0.7;
-    texttransform: uppercase;
+    line-height: 0.7;
+    text-transform: uppercase;
 
     /* Add text stroke */
     -webkit-text-stroke: 2px black;
-    
+
     /* Keep existing text shadows for fallback */
     text-shadow:
         4px 4px 0 #000,
         -4px -px 0 #000,
         4px -4px 0 #000,
-        -4px 4px 0 #000000,
+        -4px -4px 0 #000000,
          /* Additional shadows for better coverage */
-        0 -2px 0 #000,
-        0 4px 0 #000,
-        -4px 0 0 #000,
-       4px 0 0 #000;
-}
-
-.id-software {
-    position: absolute;
-    bottom: 20px;
-    right: 20px;
-    font-size: 14px;
-    color: rgba(255, 255, 255, 0.7); /* Slightly translucent */
+        0 -2px0 #000,
+        0 4px0 #000,
+        -4px0 0 #000,
+       -4px0 0 #000;
 }
 
 /* Add responsive adjustments */
@@ -86,11 +57,6 @@ body {
         font-size: 168px; /* Adjust font size by 1.2x for smaller screens (140 * 1.2) */
         letter-spacing: -7px; /* Adjust spacing for smaller screens */
          margin: 30px 0 30px 0; /* Adjust bottom margin */
-    }
-    .id-software {
-        bottom: 10px;
-        right: 10px;
-        font-size: 12px;
     }
 }
 
