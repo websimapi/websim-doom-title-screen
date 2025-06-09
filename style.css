@@ -26,42 +26,27 @@ body {
     text-align: center;
     padding: 20px;
     box-sizing: border-box;
-}
-
-.cacodemon {
-    position: absolute;
-    top: 20px;
-    left: 20px;
-    width: 100px; /* Adjust size as needed */
-    height: auto;
-    z-index: 1; /* Ensure it's above background */
+    margin-top: 0; /* Reset margin */
 }
 
 .doom-title {
-    font-size: 120px; /* Large font size */
+    /* Adjusted font size for larger/stretched appearance */
+    font-size: 200px; /* Increased font size */
     font-weight: bold;
     margin: 50px 0 20px 0; /* Adjust margins */
-    color: #ffd700; /* Gold base color */
-    text-shadow:
-        /* Darker shadow for depth */
-        -3px -3px 0 #4a0100,
-        3px -3px 0 #4a0100,
-        -3px 3px 0 #4a0100,
-        3px 3px 0 #4a0100,
-        /* Bevel effect - simulating light from top-left */
-        -5px -5px 5px rgba(255, 255, 255, 0.3),
-        -10px -10px 10px rgba(255, 255, 255, 0.2),
-        /* Bevel effect - simulating shadow from bottom-right */
-        5px 5px 5px rgba(0, 0, 0, 0.5),
-        10px 10px 10px rgba(0, 0, 0, 0.4),
-         /* Inner shadow/outline */
-        0 0 10px rgba(255, 215, 0, 0.5); /* Subtle glow */
+    /* Apply gradient color */
+    background: linear-gradient(to bottom, #4b0082, #800080, #ffd700); /* Dark Blue/Purple to Gold */
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-fill-color: transparent;
 
-    /* Add more shadow layers for a more detailed bevel if needed */
-    /* text-shadow:
-        1px 1px #4a0100, 2px 2px #4a0100, 3px 3px #4a0100, 4px 4px #4a0100, 5px 5px #4a0100,
-        -1px -1px #ffebcd, -2px -2px #ffebcd, -3px -3px #ffebcd,
-        0 0 20px #ffd700; *//* Alternative bevel idea */
+    /* Optional: Add a subtle outline/shadow for definition */
+    text-shadow:
+        -2px -2px 0 #4a0100,
+        2px -2px 0 #4a0100,
+        -2px 2px 0 #4a0100,
+        2px 2px 0 #4a0100;
 }
 
 .id-software {
@@ -75,12 +60,7 @@ body {
 /* Add responsive adjustments */
 @media (max-width: 768px) {
     .doom-title {
-        font-size: 80px;
-    }
-    .cacodemon {
-        width: 80px;
-        top: 10px;
-        left: 10px;
+        font-size: 120px; /* Adjust font size for smaller screens */
     }
     .id-software {
         bottom: 10px;
@@ -91,12 +71,7 @@ body {
 
 @media (max-width: 480px) {
     .doom-title {
-        font-size: 50px;
-        margin-top: 80px; /* Push title down to make space for cacodemon */
-    }
-    .cacodemon {
-         width: 60px;
+        font-size: 80px; /* Further adjust for very small screens */
+        margin-top: 20px; /* Keep space */
     }
 }
-
-
