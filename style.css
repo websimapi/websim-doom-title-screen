@@ -37,7 +37,8 @@ body {
     font-weight: bold;
     margin: 50px 0 20px 0; /* Adjust margins */
     /* Apply gradient color - Adjusted colors based on image */
-    background: linear-gradient(to bottom, #3a006b, #ffeb3b); /* Dark Blue/Purple to Gold */
+    /* Refined gradient based on image: Darker blue/purple at top, brighter gold/yellow at bottom */
+    background: linear-gradient(to bottom, #2a005a, #ffdc00); /* Adjusted colors */
     -webkit-background-clip: text;
     background-clip: text;
     -webkit-text-fill-color: transparent;
