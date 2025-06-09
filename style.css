@@ -35,7 +35,7 @@ body {
     /* Adjusted font size for larger/stretched appearance */
     font-size: 220px; /* Increased font size for 'taller' feel */
     font-weight: bold;
-    margin: 50px 0 2020px 0; /* Adjust margins */
+    margin: 50px 0 20px 0; /* Adjust margins to bring ID software closer */
     /* Enhanced gradient adjusted to match image reference */
     /* Refined gradient based on image: Darker blue/purple at top, brighter gold/yellow at bottom */
     background: linear-gradient(to bottom, #1a0033, #3a1e8e, #6b45fb, #9d8e34, #c9b75d, #ffdc00);
@@ -44,31 +44,21 @@ body {
     -webkit-text-fill-color: transparent;
     text-fill-color: transparent;
 
-    /* Enhanced dark outline for definition */
+    /* Added 2px gradient outline from orange to gold */
     text-shadow:
-        4px 4px 0 #000000,
-         -4px -px 0 #000000 ,
-         4px -4px  0 #000000,
-       4px 4px 0 #000000000;
+        -2px -2px 0 #FF8C00,  /* Top-left - Dark Orange */
+         2px -2px 0 #FF8C00,  /* Top-right - Dark Orange */
+        -2px 2px 0 #DAA520,   /* Bottom-left - Goldenrod */
+         2px 2px 0 #DAA520,   /* Bottom-right - Goldenrod */
+         0 -2px 0 #FF8C00,    /* Top - Dark Orange */
+         0 2px 0 #DAA520,     /* Bottom - Goldenrod */
+         -2px 0 0 #FFB000,    /* Left - Mid Orange/Gold */
+         2px 0 0 #FFB000;     /* Right - Mid Orange/Gold */
 
     /* Make letters smooshed closer */
     letter-spacing: -15px; /* Adjust as needed */
-    linheight: 0.7;
-    texttransform: uppercase;
-}
-
-.doom-title::before {
-    content: attr(data-text);
-    position: absolute;
-    background: linear-gradient(to bot, #ff7b00, #ffdc00);
-    -webkit-background-clip: text;
-    background-clip: text;
-    z-index: -1;
-    -text-shadow: none;
-    --webkit-text-stroke-width: 22px;
-    text-stroke-width: 2px;
-    --webkit-text-stroke-color: transparent;
-    text-stroke: transparent;
+    line-height: 0.7; /* Corrected typo */
+    text-transform: uppercase; /* Corrected typo */
 }
 
 .id-software {
