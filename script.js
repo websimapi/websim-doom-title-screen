@@ -45,6 +45,49 @@ function playSound(buffer) {
     source.start(0);
 }
 
+// Add fire effect
+function createFireParticles() {
+    const container = document.getElementById('fireContainer');
+    
+    function createParticle() {
+        const particle = document.createElement('div');
+        particle.classList.add('fire-particle');
+        
+        // Randomize particle properties
+        const size = Math.random() * 40 + 10; // 10-50px
+        particle.style.width = `${size}px`;
+        particle.style.height = `${size}px`;
+        
+        // Randomize horizontal position
+        particle.style.left = `${Math.random() * 100}%`;
+        
+        // Randomize animation delay and duration
+        particle.style.animationDelay = `${Math.random() * 3}s`;
+        particle.style.animationDuration = `${Math.random() * 2 + 2}s`; // 2-4s
+        
+        container.appendChild(particle);
+        
+        // Remove particle after animation
+        setTimeout(() => {
+            container.removeChild(particle);
+        }, 3000);
+    }
+    
+    // Create multiple particles
+    function spawnParticles() {
+        for (let i = 0; i < 10; i++) {
+            createParticle();
+        }
+    }
+    
+    // Initial spawn and continuous spawning
+    spawnParticles();
+    setInterval(spawnParticles, 3000);
+}
+
+// Run fire effect when DOM is loaded
+document.addEventListener('DOMContentLoaded', createFireParticles);
+
 // Wait for the DOM to be fully loaded before trying to find buttons
 document.addEventListener('DOMContentLoaded', () => {
     // Use the onContextReady callback from music_player.js to

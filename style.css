@@ -29,8 +29,6 @@ body {
     margin-top: 0; /* Reset margin */
     /* Allow flex item to shrink */
     flex-shrink: 0;
-    z-index: 1;
-    position: relative;
 }
 
 .doom-title {
@@ -105,41 +103,37 @@ body {
     }
 }
 
-body::before {
-    content: '';
-    position: absolute;
+/* Add fire effect */
+.fire-container {
+    position: fixed;
     top: 0;
     left: 0;
-    right: 0;
-    bottom: 0;
-    background: linear-gradient(to bottom, 
-        rgba(255, 50, 0, 0.1) 0%, 
-        rgba(255, 100, 0, 0.2) 20%,
-        rgba(255, 150, 0, 0.1) 40%,
-        rgba(255, 200, 0, 0.05) 60%,
-        transparent 80%);
-    background-size: 100% 400%;
-    pointer-events: none;
-    z-index: 0;
-    animation: fire-flicker 3s infinite alternate;
+    width: 100%;
+    height: 100%;
+    pointer-events: none; /* Ensure it doesn't interfere with interactions */
+    z-index: 1; /* Below content but above background */
+    overflow: hidden;
 }
 
-/* Fire flicker animation */
-@keyframes fire-flicker {
-    0%, 100% {
-        background-position: 0% 0%;
+.fire-particle {
+    position: absolute;
+    background: radial-gradient(circle, rgba(255,165,0,0.8) 0%, rgba(255,69,0,0.6) 50%, rgba(139,0,0,0.4) 100%);
+    border-radius: 50%;
+    opacity: 0;
+    animation: fire-rise 3s infinite linear;
+    transform-origin: bottom center;
+}
+
+@keyframes fire-rise {
+    0% {
+        opacity: 0;
+        transform: translateY(100%) scale(0.5);
+    }
+    30% {
         opacity: 0.8;
     }
-    25% {
-        background-position: 0% 20%;
-        opacity: 1;
-    }
-    50% {
-        background-position: 0% 40%;
-        opacity: 0.6;
-    }
-    75% {
-        background-position: 0% 60%;
-        opacity: 0.9;
+    100% {
+        opacity: 0;
+        transform: translateY(-100vh) scale(1.5);
     }
 }
