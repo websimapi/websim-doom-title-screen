@@ -12,7 +12,7 @@ body {
     z-index: 1; /* Place it above the background but below the title/buttons */
     pointer-events: none; /* Allow clicks/interactions to pass through */
     overflow: hidden; /* Clip any fire elements that go beyond the container */
-    filter: url(#fire-distortion); /* Link to SVG filter */
+    /* Removed filter: url(#fire-distortion); for now as SVG filter is not defined here */
     display: flex; /* Use flex to position layers */
     align-items: flex-end; /* Align layers to the bottom */
     justify-content: center; /* Center layers horizontally */

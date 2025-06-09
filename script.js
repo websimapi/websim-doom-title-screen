@@ -1,5 +1,5 @@
 // Basic script file - can be expanded later for interactions
-import { audioContext, onContextReady, startMusic } from './music_player.js';
+import { audioContext, onContextReady } from './music_player.js';
 
 console.log("DOOM title screen loaded!");
 
@@ -31,8 +31,8 @@ async function loadSound(audioContext, url) {
 function playSound(buffer) {
     // Check if the buffer is loaded and audioContext is available and running
     if (!buffer) {
-        // console.warn("Sound buffer not loaded.");
-        return; // Silently fail if buffer isn't ready
+        console.warn("Sound buffer not loaded.");
+        return;
     }
      if (!audioContext || audioContext.state !== 'running') {
         // console.warn("Audio context not initialized or not running.");
@@ -50,8 +50,7 @@ document.addEventListener('DOMContentLoaded', () => {
     // Use the onContextReady callback from music_player.js to
     // load sound effects and attach listeners *after* the audio context is created.
     onContextReady(async (activeAudioContext) => {
-        console.log("AudioContext is ready in script.js, loading sounds and starting music...");
-
+        console.log("AudioContext is ready in script.js, loading sounds...");
         // Load the hover sound using the active context instance
         buttonHoverBuffer = await loadSound(activeAudioContext, '/button_hover.mp3');
 
@@ -64,9 +63,5 @@ document.addEventListener('DOMContentLoaded', () => {
             });
         });
         console.log("Button hover listeners attached.");
-
-        // Start music once context is ready.
-        // This ensures music starts only after user interaction has enabled the context.
-        startMusic();
     });
 });

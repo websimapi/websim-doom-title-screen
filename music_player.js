@@ -1,12 +1,12 @@
 export let audioContext = null;
 let currentSource = null;
 const musicFiles = [
-    '/Hellforge - Chainsaw Glory (Extended 1) - Sonauto.mp3', // Corrected file extension to .mp3
+    '/Hellforge - Chainsaw Glory (Extended 1) - Sonauto.ogg',
     // Add more music files here if needed in the future
 ];
 let currentTrackIndex = 0;
 
-// Array to hold callbacks that need to be run when audioContext is ready
+// Array to hold callbacks that need to run when audioContext is ready
 const contextReadyCallbacks = [];
 
 /**
@@ -46,7 +46,7 @@ async function loadAndPlayTrack(index) {
     try {
         const response = await fetch(trackUrl);
         if (!response.ok) {
-            throw new Error(`Failed to load audio: ${response.statusText} for URL: ${trackUrl}`);
+            throw new Error(`Failed to load audio: ${response.statusText}`);
         }
         const arrayBuffer = await response.arrayBuffer();
         const audioBuffer = await audioContext.decodeAudioData(arrayBuffer);
@@ -86,10 +86,8 @@ async function handleFirstInteraction() {
         console.log("AudioContext created.");
 
         // Once context is created and potentially resumed, run queued callbacks
-        // This loop uses a copy of the array in case callbacks add more callbacks
-        const callbacksToRun = [...contextReadyCallbacks];
-        contextReadyCallbacks.length = 0; // Clear the original array
-        for (const callback of callbacksToRun) {
+        while(contextReadyCallbacks.length > 0) {
+            const callback = contextReadyCallbacks.shift();
             try {
                 callback(audioContext);
             } catch (error) {
@@ -104,25 +102,12 @@ async function handleFirstInteraction() {
         console.log("AudioContext resumed.");
     }
 
-    // The music start is now handled by the onContextReady callback registered in script.js
-    // We don't need to call loadAndPlayTrack directly here anymore.
+    // Start music playback
+    loadAndPlayTrack(currentTrackIndex);
 }
 
 // Add event listeners to trigger handleFirstInteraction
-// Use { capture: true } to ensure this runs before other potential click listeners
-document.addEventListener('click', handleFirstInteraction, { once: true, capture: true });
-document.addEventListener('keydown', handleFirstInteraction, { once: true, capture: true });
-
-// Add a function to start music specifically, callable once context is ready
-export function startMusic() {
-    if (audioContext && audioContext.state !== 'closed') {
-        loadAndPlayTrack(currentTrackIndex);
-    } else {
-        // If context isn't ready, queue the music start
-        // This scenario should be rare if startMusic is only called via onContextReady,
-        // but it acts as a safeguard.
-        onContextReady(() => loadAndPlayTrack(currentTrackIndex));
-    }
-}
+document.addEventListener('click', handleFirstInteraction, { once: true });
+document.addEventListener('keydown', handleFirstInteraction, { once: true });
 
 console.log("Music player loaded. Waiting for first interaction...");

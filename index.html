@@ -10,9 +10,16 @@
     <link rel="importmap" href="import-map.json">
 </head>
 <body>
-    <!-- Add container for the fire effect -->
-    <div class="fire-container">
-        <!-- Add multiple layers for the fire effect -->
+    <!-- SVG Filter for Fire Distortion -->
+    <svg style="position: fixed; bottom: 0; left: 0; width: 0; height: 0;">
+        <filter id="fire-distortion">
+            <feTurbulence type="fractalNoise" baseFrequency="0.1" numOctaves="3" result="turbulence" seed="0"></feTurbulence>
+            <feDisplacementMap in2="turbulence" in="SourceGraphic" scale="50" xChannelSelector="R" yChannelSelector="G"></feDisplacementMap>
+        </filter>
+    </svg>
+
+    <!-- Fire Animation Container -->
+    <div class="fire-container" style="filter: url(#fire-distortion);">
         <div class="fire-layer"></div>
         <div class="fire-layer"></div>
         <div class="fire-layer"></div>
@@ -29,16 +36,6 @@
             <button>QUIT?!</button>
         </div>
     </div>
-
-     <!-- SVG filter for fire distortion - hidden -->
-    <svg style="position: absolute; width: 0; height: 0; overflow: hidden;">
-        <filter id="fire-distortion">
-            <!-- Increased baseFrequency slightly for more detail -->
-            <feTurbulence type="fractalNoise" baseFrequency="0.015 0.07" numOctaves="3" result="noise"></feTurbulence>
-            <!-- Adjusted scale for distortion -->
-            <feDisplacementMap in="SourceGraphic" in2="noise" scale="50" xChannelSelector="R" yChannelSelector="G"></feDisplacementMap>
-        </filter>
-    </svg>
 
     <script type="module" src="script.js"></script>
     <!-- Add music player script -->

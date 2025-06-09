@@ -1,5 +1,6 @@
 body {
     margin: 0;
+    position: relative;
     overflow: hidden;
     background: linear-gradient(to bottom, #3a0301, #7c0303, #a80502, #7c0303, #3a0301); /* Fiery gradient */
     background-size: 100% 200%; /* Make gradient taller for potential subtle animation */
@@ -29,7 +30,7 @@ body {
     margin-top: 0; /* Reset margin */
     /* Allow flex item to shrink */
     flex-shrink: 0;
-    z-index: 5; /* Ensure title and buttons are above fire */
+    z-index: 10; /* Ensure title is above fire */
 }
 
 .doom-title {
@@ -79,7 +80,6 @@ body {
     right: 20px;
     font-size: 14px;
     color: rgba(255, 255, 255, 0.7); /* Slightly translucent */
-    z-index: 5; /* Ensure it's above the fire */
 }
 
 /* Add responsive adjustments */
