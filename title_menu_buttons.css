@@ -18,8 +18,9 @@
     cursor: pointer;
     text-transform: uppercase;
     font-weight: bold;
-    box-shadow: 3px 3px 0 #000; /* Simple shadow */
-    transition: background-color 0.2s ease, border-color 0.2s ease;
+    /* Give the title menu buttons a deeper shadow effect */
+    box-shadow: 6px 6px 0 #000; /* Increased offset for a deeper shadow */
+    transition: background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.1s ease, transform 0.1s ease; /* Add shadow and transform to transition */
     min-width: 200px; /* Give buttons a minimum width */
 
     /* Add the shader effect to the text */
@@ -54,8 +55,9 @@
 
 .main-menu button:active {
     background-color: #cc0000; /* Slightly darker red when clicked */
-    box-shadow: 1px 1px 0 #000; /* Simulate being pressed down */
-    transform: translate(2px, 2px); /* Simulate being pressed down */
+    /* Simulate being pressed down - adjust shadow and transform */
+    box-shadow: 2px 2px 0 #000; /* Reduced shadow when pressed */
+    transform: translate(4px, 4px); /* Move button down/right by the difference in shadow offset */
     /* Optional: Pause or change animation on active */
     animation-play-state: paused;
 }
