@@ -1,0 +1,51 @@
+.fire-background {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1; /* Ensure it's behind other content */
+    pointer-events: none; /* Allow clicks on content above */
+    overflow: hidden; /* Hide parts of the fire effect that go beyond bounds */
+
+    /* Layered backgrounds for a more complex fire effect */
+    background:
+        /* Base dark fiery gradient (similar to body but maybe more intense) */
+        linear-gradient(to bottom, rgba(58, 3, 1, 0.8) 0%, rgba(124, 3, 3, 0.8) 30%, rgba(168, 5, 2, 0.8) 50%, rgba(124, 3, 3, 0.8) 70%, rgba(58, 3, 1, 0.8) 100%),
+        /* Pulsing orange/yellow glow */
+        radial-gradient(circle at 50% 120%, rgba(255, 153, 0, 0.5) 0%, transparent 40%),
+        /* Flickering red hot spots */
+        radial-gradient(ellipse at 50% 100%, rgba(255, 0, 0, 0.4) 0%, transparent 50%),
+        /* Subtle upward movement */
+        linear-gradient(to top, rgba(255, 69, 0, 0.2) 0%, transparent 30%);
+
+
+    /* Adjust background sizes for different movement speeds */
+    background-size: 100% 250%, 100% 200%, 100% 150%, 100% 300%;
+    /* Initial background positions */
+    background-position: 50% 0%, 50% 0%, 50% 0%, 50% 0%;
+    background-repeat: no-repeat; /* Don't tile the gradients */
+
+    animation: fire-effect 15s ease-in-out infinite alternate, /* Slow main movement */
+               fire-flicker 2s linear infinite; /* Faster flicker/pulse */
+}
+
+/* Main upward/downward movement animation */
+@keyframes fire-effect {
+    0% {
+        background-position: 50% 0%, 50% 0%, 50% 0%, 50% 0%;
+    }
+    100% {
+        /* Move layers slightly differently to create depth/parallax */
+        background-position: 50% 100%, 50% 80%, 50% 60%, 50% 40%;
+    }
+}
+
+/* Faster flicker/pulse animation */
+@keyframes fire-flicker {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.95; } /* Subtle opacity changes */
+    /* Add more steps for random-like flickering */
+    20% { transform: scale(1.01); } /* Slight scale changes */
+    70% { transform: scale(0.99); }
+}

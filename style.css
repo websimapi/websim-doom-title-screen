@@ -1,9 +1,11 @@
 body {
     margin: 0;
     overflow: hidden;
-    background: linear-gradient(to bottom, #3a0301, #7c0303, #a80502, #7c0303, #3a0301); /* Fiery gradient */
-    background-size: 100% 200%; /* Make gradient taller for potential subtle animation */
-    animation: background-pulse 15s infinite ease-in-out;
+    /* Base fiery gradient - this will now be partially obscured by the fire-background div */
+    /* Keep it for consistency and as a base layer */
+    background: linear-gradient(to bottom, #3a0301, #7c0303, #a80502, #7c0303, #3a0301);
+    background-size: 100% 200%;
+    animation: background-pulse 15s infinite ease-in-out; /* Keep existing animation */
     font-family: sans-serif; /* Generic fallback font */
     color: white;
     display: flex;
@@ -29,6 +31,8 @@ body {
     margin-top: 0; /* Reset margin */
     /* Allow flex item to shrink */
     flex-shrink: 0;
+    /* Ensure title and buttons are above the fire background */
+    z-index: 10;
 }
 
 .doom-title {
@@ -58,7 +62,7 @@ body {
 
     /* Add text stroke */
     -webkit-text-stroke: 2px black;
-    
+
     /* Keep existing text shadows for fallback */
     text-shadow:
         4px 4px 0 #000,
@@ -82,6 +86,11 @@ body {
 
 /* Add responsive adjustments */
 @media (max-width: 768px) {
+    .doom-title {
+        font-size: 168px; /* Adjust font size by 1.2x for smaller screens (140 * 1.2) */
+        letter-spacing: -7px; /* Adjust spacing for smaller screens */
+         margin: 30px 0 30px 0; /* Adjust bottom margin */
+    }
     .id-software {
         bottom: 10px;
         right: 10px;
