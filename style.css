@@ -35,30 +35,29 @@ body {
     /* Adjusted font size for larger/stretched appearance */
     font-size: 220px; /* Increased font size for 'taller' feel */
     font-weight: bold;
-    margin: 50px 0 20px 0; /* Adjust margins to bring ID software closer */
+    margin: 50px 0 20 0; /* Adjust margins */
     /* Enhanced gradient adjusted to match image reference */
-    /* Refined gradient based on image: Darker blue/purple at top, brighter gold/yellow at bottom */
-    background: linear-gradient(to bottom, #1a0033, #3a1e8e, #6b45fb, #9d8e34, #c9b75d, #ffdc00);
+    background: linear-gradient(to bottom, #1a0033, #3a1e8e, #6b45b, #9d8e34, #c9b75d, ffdc00);
     -webkit-background-clip: text;
-    background-clip: text;
-    -webkit-text-fill-color: transparent;
+    back-clip: text;
+    -webkit-text-xt-fill-color: transparent;
     text-fill-color: transparent;
 
-    /* Added 2px gradient outline from orange to gold */
+    /* Gradient outline effect */
+    -webkit-text-stroke: 4px;
+    -webkit-text-stroke-color: 4px transparent;
+    text-stroke-color: transparent;
+    stroke-bg:textstroke 4 linear-gradient(to bottom, #ff7700, #ffbb00);
     text-shadow:
-        -2px -2px 0 #FF8C00,  /* Top-left - Dark Orange */
-         2px -2px 0 #FF8C00,  /* Top-right - Dark Orange */
-        -2px 2px 0 #DAA520,   /* Bottom-left - Goldenrod */
-         2px 2px 0 #DAA520,   /* Bottom-right - Goldenrod */
-         0 -2px 0 #FF8C00,    /* Top - Dark Orange */
-         0 2px 0 #DAA520,     /* Bottom - Goldenrod */
-         -2px 0 0 #FFB000,    /* Left - Mid Orange/Gold */
-         2px 0 0 #FFB000;     /* Right - Mid Orange/Gold */
-
+        -4x -4px 0 transparent,
+         4 -4 0 transparent,
+        -4  4 0 transparent,
+        4px 4px 0 transparent,
+        3x 3x 10paint(textStroke); /* Only works in browsers supporting it */;
     /* Make letters smooshed closer */
-    letter-spacing: -15px; /* Adjust as needed */
-    line-height: 0.7; /* Corrected typo */
-    text-transform: uppercase; /* Corrected typo */
+    letterspacing -15px; /* Adjust as needed */
+    linheight: 0.7;
+    texttransform: uppercase;
 }
 
 .id-software {
