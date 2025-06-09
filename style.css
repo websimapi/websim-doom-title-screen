@@ -1,0 +1,102 @@
+body {
+    margin: 0;
+    overflow: hidden;
+    background: linear-gradient(to bottom, #3a0301, #7c0303, #a80502, #7c0303, #3a0301); /* Fiery gradient */
+    background-size: 100% 200%; /* Make gradient taller for potential subtle animation */
+    animation: background-pulse 15s infinite ease-in-out;
+    font-family: sans-serif; /* Generic fallback font */
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    position: relative; /* For absolute positioning of elements */
+}
+
+@keyframes background-pulse {
+    0% { background-position: 0% 0%; }
+    50% { background-position: 0% 100%; }
+    100% { background-position: 0% 0%; }
+}
+
+.title-container {
+    position: relative;
+    width: 100%;
+    max-width: 800px; /* Limit width similar to original */
+    text-align: center;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+.cacodemon {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    width: 100px; /* Adjust size as needed */
+    height: auto;
+    z-index: 1; /* Ensure it's above background */
+}
+
+.doom-title {
+    font-size: 120px; /* Large font size */
+    font-weight: bold;
+    margin: 50px 0 20px 0; /* Adjust margins */
+    color: #ffd700; /* Gold base color */
+    text-shadow:
+        /* Darker shadow for depth */
+        -3px -3px 0 #4a0100,
+        3px -3px 0 #4a0100,
+        -3px 3px 0 #4a0100,
+        3px 3px 0 #4a0100,
+        /* Bevel effect - simulating light from top-left */
+        -5px -5px 5px rgba(255, 255, 255, 0.3),
+        -10px -10px 10px rgba(255, 255, 255, 0.2),
+        /* Bevel effect - simulating shadow from bottom-right */
+        5px 5px 5px rgba(0, 0, 0, 0.5),
+        10px 10px 10px rgba(0, 0, 0, 0.4),
+         /* Inner shadow/outline */
+        0 0 10px rgba(255, 215, 0, 0.5); /* Subtle glow */
+
+    /* Add more shadow layers for a more detailed bevel if needed */
+    /* text-shadow:
+        1px 1px #4a0100, 2px 2px #4a0100, 3px 3px #4a0100, 4px 4px #4a0100, 5px 5px #4a0100,
+        -1px -1px #ffebcd, -2px -2px #ffebcd, -3px -3px #ffebcd,
+        0 0 20px #ffd700; *//* Alternative bevel idea */
+}
+
+.id-software {
+    position: absolute;
+    bottom: 20px;
+    right: 20px;
+    font-size: 14px;
+    color: rgba(255, 255, 255, 0.7); /* Slightly translucent */
+}
+
+/* Add responsive adjustments */
+@media (max-width: 768px) {
+    .doom-title {
+        font-size: 80px;
+    }
+    .cacodemon {
+        width: 80px;
+        top: 10px;
+        left: 10px;
+    }
+    .id-software {
+        bottom: 10px;
+        right: 10px;
+        font-size: 12px;
+    }
+}
+
+@media (max-width: 480px) {
+    .doom-title {
+        font-size: 50px;
+        margin-top: 80px; /* Push title down to make space for cacodemon */
+    }
+    .cacodemon {
+         width: 60px;
+    }
+}
+
+
