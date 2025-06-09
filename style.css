@@ -32,58 +32,65 @@ body {
 }
 
 .doom-title {
+    position: relative; /* Needed for pseudo-element positioning */
     /* Adjusted font size for larger/stretched appearance */
     font-size: 220px; /* Increased font size for 'taller' feel */
     font-weight: bold;
-    margin: 50px 0 2020px 0; /* Adjust margins */
-
-    /* Text Fill Gradient: Darker blue/purple at top, brighter gold/yellow at bottom */
+    margin: 50px 0 20px 0; /* Adjust margins */
+    /* Enhanced gradient adjusted to match image reference */
+    /* Refined gradient based on image: Darker blue/purple at top, brighter gold/yellow at bottom */
     background: linear-gradient(to bottom, #1a0033, #3a1e8e, #6b45fb, #9d8e34, #c9b75d, #ffdc00);
     -webkit-background-clip: text;
     background-clip: text;
     -webkit-text-fill-color: transparent;
-    text-fill-color: transparent; /* Fallback for non-webkit */
+    text-fill-color: transparent;
 
     /* Make letters smooshed closer */
     letter-spacing: -15px; /* Adjust as needed */
-    line-height: 0.7;
-    text-transform: uppercase;
+    line-height: 0.7; /* Corrected typo linheight to line-height */
+    text-transform: uppercase; /* Corrected typo texttransform to text-transform */
 
-    /* Required for pseudo-element positioning */
-    position: relative;
-
-    /* Set text stroke to transparent to allow the ::before gradient stroke to show */
-    -webkit-text-stroke: 2px transparent;
-
-    /* Remove old text-shadows which were attempts at stroke */
-    text-shadow: none;
+    /* Removed old text-shadow and text-stroke, handled by ::before */
 }
 
-/* Pseudo-element for the gradient text stroke */
+/* Pseudo-element for the gradient stroke effect */
 .doom-title::before {
-    content: attr(data-text); /* Get text content from data-text attribute */
+    content: attr(data-text); /* Use the data-text attribute for content */
     position: absolute;
     top: 0;
     left: 0;
     width: 100%;
     height: 100%;
-    z-index: -1; /* Position behind the main text */
+    z-index: -1; /* Place behind the main text */
 
-    /* Inherit text properties to ensure perfect alignment */
-    font-size: inherit;
-    font-weight: inherit;
-    letter-spacing: inherit;
-    line-height: inherit;
-    text-transform: inherit;
-    text-align: inherit;
-    white-space: pre; /* Preserve spacing/line breaks if any (though not relevant here) */
+    /* Copy text styles from the main element */
+    font-size: 220px;
+    font-weight: bold;
+    letter-spacing: -15px;
+    line-height: 0.7;
+    text-transform: uppercase;
+    text-align: center; /* Ensure text alignment matches parent */
 
-    /* Apply the gradient to the stroke area */
-    -webkit-text-stroke: 2px transparent; /* Required for the gradient stroke trick */
-    background: linear-gradient(45deg, #FFA500, #FFD700); /* Golden Orange to Golden Yellow gradient */
-    -webkit-background-clip: text; /* Clip background to text shape */
-    -webkit-text-fill-color: transparent; /* Make the text fill transparent, showing only the stroke area filled with gradient */
-    text-fill-color: transparent; /* Fallback */
+    color: transparent; /* Make the text itself transparent */
+
+    /* Create gradient stroke using multiple text-shadows */
+    /* Golden Orange (#FF8C00) to Yellow (#FFFF00) gradient */
+    text-shadow:
+        /* Top section (Golden Orange #FF8C00) */
+        -2px -2px 0 #FF8C00, 0px -2px 0 #FF8C00, 2px -2px 0 #FF8C00,
+        -1px -2px 0 #FF8C00, 1px -2px 0 #FF8C00,
+        -2px -1px 0 #FF8C00, 0px -1px 0 #FF8C00, 2px -1px 0 #FF8C00,
+        -1px -1px 0 #FF8C00, 1px -1px 0 #FF8C00,
+
+        /* Middle section (Gold #FFD700) */
+        -2px 0px 0 #FFD700, 0px 0px 0 #FFD700, 2px 0px 0 #FFD700,
+        -1px 0px 0 #FFD700, 1px 0px 0 #FFD700,
+
+        /* Bottom section (Yellow #FFFF00) */
+        -2px 1px 0 #FFFF00, 0px 1px 0 #FFFF00, 2px 1px 0 #FFFF00,
+        -1px 1px 0 #FFFF00, 1px 1px 0 #FFFF00,
+        -2px 2px 0 #FFFF00, 0px 2px 0 #FFFF00, 2px 2px 0 #FFFF00,
+        -1px 2px 0 #FFFF00, 1px 2px 0 #FFFF00;
 }
 
 .id-software {
@@ -100,6 +107,10 @@ body {
         font-size: 140px; /* Adjust font size for smaller screens */
         letter-spacing: -7px; /* Adjust spacing for smaller screens */
     }
+    .doom-title::before { /* Apply responsive styles to pseudo-element as well */
+         font-size: 140px;
+         letter-spacing: -7px;
+    }
     .id-software {
         bottom: 10px;
         right: 10px;
@@ -112,5 +123,9 @@ body {
         font-size: 100px; /* Further adjust for very small screens */
         margin-top: 20px; /* Keep space */
         letter-spacing: -5px; /* Adjust spacing */
+    }
+     .doom-title::before { /* Apply responsive styles to pseudo-element as well */
+         font-size: 100px;
+         letter-spacing: -5px;
     }
 }
