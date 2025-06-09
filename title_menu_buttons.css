@@ -1,35 +1,34 @@
 .main-menu {
-    margin-top: 40px; /* Space between title and menu */
-    text-align: center; /* Center the buttons horizontally */
-    display: flex; /* Use flexbox for button arrangement */
+    display: flex;
     flex-direction: column; /* Stack buttons vertically */
-    align-items: center; /* Center items horizontally in the column */
-    gap: 15px; /* Space between buttons */
-    position: relative; /* Allows positioning relative to this container */
-    z-index: 10; /* Ensure menu is above potential background elements */
+    align-items: center; /* Center buttons horizontally */
+    margin-top: 20px; /* Add some space above the buttons */
+    position: relative; /* Needed for positioning relative to this container */
+    z-index: 10; /* Ensure buttons are above potentially animated elements if any */
 }
 
 .main-menu button {
-    background-color: #cc0000; /* Red background */
-    color: white; /* White text */
-    border: 2px solid #800000; /* Darker red border */
+    background-color: #8a0303; /* Dark red, similar to original DOOM buttons */
+    color: white;
+    border: 2px solid #ff0000; /* Bright red border */
     padding: 10px 20px;
-    font-size: 20px;
+    margin: 5px 0; /* Space between buttons */
+    font-size: 1.2em;
     cursor: pointer;
     text-transform: uppercase;
     font-weight: bold;
+    box-shadow: 3px 3px 0 #000; /* Simple shadow */
     transition: background-color 0.2s ease, border-color 0.2s ease;
-    box-shadow: 4px 4px 0 #400000; /* Dark shadow for depth */
-    min-width: 200px; /* Ensure buttons have a minimum width */
+    min-width: 200px; /* Give buttons a minimum width */
 }
 
 .main-menu button:hover {
-    background-color: #ff0000; /* Brighter red on hover */
-    border-color: #cc0000; /* Brighter border on hover */
+    background-color: #ff0000; /* Bright red on hover */
+    border-color: #ffffff; /* White border on hover */
 }
 
 .main-menu button:active {
-    background-color: #800000; /* Darker red when pressed */
-    box-shadow: 2px 2px 0 #200000; /* Smaller shadow when pressed */
-    transform: translate(2px, 2px); /* Shift button down/right when pressed */
+    background-color: #cc0000; /* Slightly darker red when clicked */
+    box-shadow: 1px 1px 0 #000; /* Simulate being pressed down */
+    transform: translate(2px, 2px); /* Simulate being pressed down */
 }
