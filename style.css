@@ -1,3 +1,24 @@
+body {
+    margin: 0;
+    overflow: hidden;
+    background: linear-gradient(to bottom, #3a0301, #7c0303, #a80502, #7c0303, #3a0301); /* Fiery gradient */
+    background-size: 100% 200%; /* Make gradient taller for potential subtle animation */
+    animation: background-pulse 15s infinite ease-in-out;
+    font-family: sans-serif; /* Generic fallback font */
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    position: relative; /* For absolute positioning of elements */
+}
+
+@keyframes background-pulse {
+    0% { background-position: 0% 0%; }
+    50% { background-position: 0% 100%; }
+    100% { background-position: 0% 0%; }
+}
+
 .title-container {
     position: relative;
     width: 100%;
@@ -32,12 +53,12 @@
 
     /* Make letters smooshed closer */
     letter-spacing: -15px; /* Adjust as needed */
-    line-height: 0.7;
-    text-transform: uppercase;
+    linheight: 0.7;
+    texttransform: uppercase;
 
     /* Add text stroke */
     -webkit-text-stroke: 2px black;
-
+    
     /* Keep existing text shadows for fallback */
     text-shadow:
         4px 4px 0 #000,
@@ -51,12 +72,25 @@
        -4px0 0 #000;
 }
 
+.id-software {
+    position: absolute;
+    bottom: 20px;
+    right: 20px;
+    font-size: 14px;
+    color: rgba(255, 255, 255, 0.7); /* Slightly translucent */
+}
+
 /* Add responsive adjustments */
 @media (max-width: 768px) {
     .doom-title {
         font-size: 168px; /* Adjust font size by 1.2x for smaller screens (140 * 1.2) */
         letter-spacing: -7px; /* Adjust spacing for smaller screens */
          margin: 30px 0 30px 0; /* Adjust bottom margin */
+    }
+    .id-software {
+        bottom: 10px;
+        right: 10px;
+        font-size: 12px;
     }
 }
 
