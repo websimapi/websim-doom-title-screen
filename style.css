@@ -38,7 +38,7 @@ body {
     margin: 50px 0 40px 0; /* Adjust bottom margin to allow buttons to show */
     /* Enhanced gradient adjusted to match image reference */
     /* Refined gradient based on image: Darker blue/purple at top, brighter gold/yellow at bottom */
-    background: linear-gradient(to bottom, #1a0033, #3a1e8e, #6b45fb, #a08c4c, #cfb53b, #ffd700);
+    background: linear-gradient(to bottom, #1a0033, #3a1e8e, #6b45fb, #9d8e34, #c9b75d, #ffd700); /* Changed #ffdc00 to #ffd700 for brighter yellow gold */
     -webkit-background-clip: text;
     background-clip: text;
     -webkit-text-fill-color: transparent;
@@ -64,12 +64,12 @@ body {
         4px 4px 0 #000,
         -4px -px 0 #000,
         4px -4px 0 #000,
-        -4px -4px 0 #000000,
+        -4px 4px 0 #000000,
          /* Additional shadows for better coverage */
-        0 -2px0 #000,
-        0 4px0 #000,
-        -4px0 0 #000,
-       -4px0 0 #000;
+        0 -2px 0 #000,
+        0 4px 0 #000,
+        -4px 0 0 #000,
+       4px 0 0 #000;
 }
 
 .id-software {
