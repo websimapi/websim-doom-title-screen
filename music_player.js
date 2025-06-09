@@ -12,6 +12,11 @@ async function loadAndPlayTrack(index) {
         audioContext = new (window.AudioContext || window.webkitAudioContext)();
     }
 
+    // Ensure context is running, especially important after it might have been suspended
+    if (audioContext.state === 'suspended') {
+        await audioContext.resume();
+    }
+
     if (currentSource) {
         currentSource.stop();
         currentSource.disconnect();
@@ -50,16 +55,25 @@ async function loadAndPlayTrack(index) {
     }
 }
 
-// Listen for the first click to start the music
-function handleFirstClick() {
-    document.removeEventListener('click', handleFirstClick);
-    document.removeEventListener('keydown', handleFirstClick); // Also listen for keydown
-    console.log("First click detected, starting music.");
+// Listen for the first click or keydown to start the music and resume audio context
+async function handleFirstInteraction() {
+    document.removeEventListener('click', handleFirstInteraction);
+    document.removeEventListener('keydown', handleFirstInteraction);
+    console.log("First interaction detected, starting music.");
+
+    // Ensure audio context is created and running
+    if (!audioContext) {
+         audioContext = new (window.AudioContext || window.webkitAudioContext)();
+    }
+    if (audioContext.state === 'suspended') {
+        await audioContext.resume();
+    }
+
     loadAndPlayTrack(currentTrackIndex);
 }
 
 // Add event listeners to start music on the first interaction (click or keydown)
-document.addEventListener('click', handleFirstClick, { once: true });
-document.addEventListener('keydown', handleFirstClick, { once: true });
+document.addEventListener('click', handleFirstInteraction, { once: true });
+document.addEventListener('keydown', handleFirstInteraction, { once: true });
 
 console.log("Music player loaded. Waiting for first interaction...");
