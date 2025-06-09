@@ -1,4 +1,4 @@
-let audioContext = null;
+export let audioContext = null;
 let currentSource = null;
 const musicFiles = [
     '/Hellforge - Chainsaw Glory (Extended 1) - Sonauto.ogg',
@@ -6,10 +6,29 @@ const musicFiles = [
 ];
 let currentTrackIndex = 0;
 
+// Array to hold callbacks that need to run when audioContext is ready
+const contextReadyCallbacks = [];
+
+/**
+ * Register a callback to be executed when the audioContext is initialized.
+ * If context is already ready, the callback is executed immediately.
+ * @param {function(AudioContext): void} callback - The function to call with the initialized AudioContext.
+ */
+export function onContextReady(callback) {
+    if (audioContext && audioContext.state !== 'closed') {
+        // If context is already created (though maybe suspended), call immediately
+        callback(audioContext);
+    } else {
+        // Otherwise, queue the callback
+        contextReadyCallbacks.push(callback);
+    }
+}
+
 async function loadAndPlayTrack(index) {
+    // audioContext is created in handleFirstInteraction before this is called
     if (!audioContext) {
-        // Create AudioContext on first interaction
-        audioContext = new (window.AudioContext || window.webkitAudioContext)();
+         console.error("AudioContext is not initialized when trying to load and play track.");
+         return;
     }
 
     // Ensure context is running, especially important after it might have been suspended
@@ -59,20 +78,35 @@ async function loadAndPlayTrack(index) {
 async function handleFirstInteraction() {
     document.removeEventListener('click', handleFirstInteraction);
     document.removeEventListener('keydown', handleFirstInteraction);
-    console.log("First interaction detected, starting music.");
+    console.log("First interaction detected, initializing audio context.");
 
-    // Ensure audio context is created and running
+    // Create AudioContext on first interaction
     if (!audioContext) {
-         audioContext = new (window.AudioContext || window.webkitAudioContext)();
+        audioContext = new (window.AudioContext || window.webkitAudioContext)();
+        console.log("AudioContext created.");
+
+        // Once context is created and potentially resumed, run queued callbacks
+        while(contextReadyCallbacks.length > 0) {
+            const callback = contextReadyCallbacks.shift();
+            try {
+                callback(audioContext);
+            } catch (error) {
+                console.error("Error in context ready callback:", error);
+            }
+        }
     }
+
+    // Resume context if needed (it might be suspended initially or after inactivity)
     if (audioContext.state === 'suspended') {
         await audioContext.resume();
+        console.log("AudioContext resumed.");
     }
 
+    // Start music playback
     loadAndPlayTrack(currentTrackIndex);
 }
 
-// Add event listeners to start music on the first interaction (click or keydown)
+// Add event listeners to trigger handleFirstInteraction
 document.addEventListener('click', handleFirstInteraction, { once: true });
 document.addEventListener('keydown', handleFirstInteraction, { once: true });
 
