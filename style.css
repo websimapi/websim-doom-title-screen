@@ -32,13 +32,10 @@ body {
 }
 
 .doom-title {
-    position: relative; /* Needed for pseudo-element positioning */
     /* Adjusted font size for larger/stretched appearance */
-    font-size: 220px; /* Increased font size for 'taller' feel */
+    font-size: 220px 'AmazDoom, sans-serif; /* Increased font size for 'taller' feel */
     font-weight: bold;
-    margin: 50px 0 20px 0; /* Adjust margins */
-    padding-bottom: 10px; /* Add slight padding to ensure stroke clears */
-
+    margin: 50px 0 2020px 0; /* Adjust margins */
     /* Enhanced gradient adjusted to match image reference */
     /* Refined gradient based on image: Darker blue/purple at top, brighter gold/yellow at bottom */
     background: linear-gradient(to bottom, #1a0033, #3a1e8e, #6b45fb, #9d8e34, #c9b75d, #ffdc00);
@@ -47,50 +44,32 @@ body {
     -webkit-text-fill-color: transparent;
     text-fill-color: transparent;
 
+    /* Enhanced dark outline for definition */
+    text-shadow:
+        4px 4px 0 #000,
+         -4px -px 0 #000 ,
+         4px -4px  0 #000,
+       4px 4px 0 #000000000;
+
     /* Make letters smooshed closer */
     letter-spacing: -15px; /* Adjust as needed */
-    line-height: 0.7; /* Corrected typo linheight to line-height */
-    text-transform: uppercase; /* Corrected typo texttransform to text-transform */
+    linheight: 0.7;
+    texttransform: uppercase;
 
-    /* Ensure no text shadow on the main transparent text */
-    text-shadow: none;
-}
-
-/* Pseudo-element for the gradient stroke effect */
-.doom-title::before {
-    content: attr(data-text); /* Use the data-text attribute for content */
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    z-index: -1; /* Place behind the main text */
-
-    /* Copy text styles from the main element */
-    font-size: 220px;
-    font-weight: bold;
-    letter-spacing: -15px;
-    line-height: 0.7;
-    text-transform: uppercase;
-    text-align: center; /* Ensure text alignment matches parent */
-    padding-bottom: 10px; /* Match padding of parent for alignment */
-
-    color: transparent; /* Make the text itself transparent */
-
-    /* Create gradient stroke using multiple text-shadows */
-    /* Golden Orange (#FF8C00) to Yellow (#FFFF00) gradient */
-    /* More shadows added for smoother, fuller stroke based on vertical position */
+    /* Add text stroke */
+    -webkit-text-stroke: 2px black;
+    
+    /* Keep existing text shadows for fallback */
     text-shadow:
-        /* Top section (Orange Gold #FF8C00) */
-        -2px -2px 0 #FF8C00, -1px -2px 0 #FF8C00, 0px -2px 0 #FF8C00, 1px -2px 0 #FF8C00, 2px -2px 0 #FF8C00,
-        -2px -1px 0 #FF8C00, -1px -1px 0 #FF8C00, 0px -1px 0 #FF8C00, 1px -1px 0 #FF8C00, 2px -1px 0 #FF8C00,
-
-        /* Middle section (Gold #FFD700) */
-        -2px 0px 0 #FFD700, -1px 0px 0 #FFD700, 0px 0px 0 #FFD700, 1px 0px 0 #FFD700, 2px 0px 0 #FFD700,
-
-        /* Bottom section (Golden Yellow #FFFF00) */
-        -2px 1px 0 #FFFF00, -1px 1px 0 #FFFF00, 0px 1px 0 #FFFF00, 1px 1px 0 #FFFF00, 2px 1px 0 #FFFF00,
-        -2px 2px 0 #FFFF00, -1px 2px 0 #FFFF00, 0px 2px 0 #FFFF00, 1px 2px 0 #FFFF00, 2px 2px 0 #FFFF00;
+        4px 4px 0 #000,
+        -4px -px 0 #000,
+        4px -4px 0 #000,
+        -4px -4px 0 #000000,
+         /* Additional shadows for better coverage */
+        0 -2px0 #000,
+        0 4px0 #000,
+        -4px0 0 #000,
+       -4px0 0 #000;
 }
 
 .id-software {
@@ -106,12 +85,6 @@ body {
     .doom-title {
         font-size: 140px; /* Adjust font size for smaller screens */
         letter-spacing: -7px; /* Adjust spacing for smaller screens */
-        padding-bottom: 6px; /* Adjust padding */
-    }
-    .doom-title::before { /* Apply responsive styles to pseudo-element as well */
-         font-size: 140px;
-         letter-spacing: -7px;
-         padding-bottom: 6px; /* Adjust padding */
     }
     .id-software {
         bottom: 10px;
@@ -125,12 +98,5 @@ body {
         font-size: 100px; /* Further adjust for very small screens */
         margin-top: 20px; /* Keep space */
         letter-spacing: -5px; /* Adjust spacing */
-        padding-bottom: 4px; /* Adjust padding */
-
-    }
-     .doom-title::before { /* Apply responsive styles to pseudo-element as well */
-         font-size: 100px;
-         letter-spacing: -5px;
-         padding-bottom: 4px; /* Adjust padding */
     }
 }
