@@ -73,11 +73,11 @@ body {
 }
 
 .id-software {
-    position: absolute;
+    position: fixed; /* Changed from absolute to fixed
     bottom: 20px;
     right: 20px;
-    font-size: 14px;
-    color: rgba(255, 255, 255, 0.7); /* Slightly translucent */
+   font-size: 14px;
+    color: rgba(255, 255,255,0.7); /* Slightly translucent */
 }
 
 /* Add responsive adjustments */
