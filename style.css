@@ -1,15 +1,15 @@
 body {
     margin: 0;
     overflow: hidden;
-    background: linear-gradient(to bottom, #3a0301, #7c0303, #a80502, #7c0303, #a0301); /* Fiery gradient */
-    background-size: 100% 00%; /* Make gradient taller for potential subtle animation */
+    background: linear-gradient(to bottom, #3a0301, #7c0303, #a80502, #7c0303, #3a0301); /* Fiery gradient */
+    background-size: 100% 200%; /* Make gradient taller for potential subtle animation */
     animation: background-pulse 15s infinite ease-in-out;
     font-family: sans-serif; /* Generic fallback font */
     color: white;
     display: flex;
     justify-content: center;
     align-items: center;
-    min-height: 00vh;
+    min-height: 100vh;
     position: relative; /* For absolute positioning of elements */
 }
 
@@ -46,15 +46,19 @@ body {
 
     /* Enhanced dark outline for definition */
     text-shadow:
-        4px 4px 0 #000000,
-         -4px -px 0 #000000 ,
-         4px -4px  0 #000000,
-       4px 4px 0 #000000000;
+        -2px -2px 0 #000,
+         2px -2px 0 #000,
+        -2px  2px 0 #000,
+         2px  2px 0 #000,
+        -2px  0px 0 #000,
+         2px  0px 0 #000,
+         0px -2px 0 #000,
+         0px  2px 0 #000;
 
     /* Make letters smooshed closer */
     letter-spacing: -15px; /* Adjust as needed */
-    linheight: 0.7;
-    texttransform: uppercase;
+    line-height: 0.7; /* Corrected typo from linheight */
+    text-transform: uppercase; /* Corrected typo from texttransform */
 }
 
 .id-software {
