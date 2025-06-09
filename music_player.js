@@ -6,7 +6,7 @@ const musicFiles = [
 ];
 let currentTrackIndex = 0;
 
-// Array to hold callbacks that need to run when audioContext is ready
+// Array to hold callbacks that need to be executed when audioContext is ready
 const contextReadyCallbacks = [];
 
 /**
@@ -78,36 +78,61 @@ async function loadAndPlayTrack(index) {
 async function handleFirstInteraction() {
     document.removeEventListener('click', handleFirstInteraction);
     document.removeEventListener('keydown', handleFirstInteraction);
+    // Also remove touchstart for mobile compatibility
+    document.removeEventListener('touchstart', handleFirstInteraction);
+
     console.log("First interaction detected, initializing audio context.");
 
     // Create AudioContext on first interaction
-    if (!audioContext) {
+    if (!audioContext || audioContext.state === 'closed') {
         audioContext = new (window.AudioContext || window.webkitAudioContext)();
         console.log("AudioContext created.");
 
-        // Once context is created and potentially resumed, run queued callbacks
+        // Once context is created, run queued callbacks
+        // Need to wait for context to be running before running callbacks
+        // Let's wait for the resume promise if it was suspended
+        if (audioContext.state === 'suspended') {
+             await audioContext.resume();
+        }
+
+        // Now the context is running or about to be running, process callbacks
         while(contextReadyCallbacks.length > 0) {
             const callback = contextReadyCallbacks.shift();
             try {
+                // Pass the potentially resumed context
                 callback(audioContext);
             } catch (error) {
                 console.error("Error in context ready callback:", error);
             }
         }
-    }
+         console.log("Queued AudioContext ready callbacks executed.");
 
-    // Resume context if needed (it might be suspended initially or after inactivity)
-    if (audioContext.state === 'suspended') {
+    } else if (audioContext.state === 'suspended') {
+        // If context already exists but is suspended, just resume it
         await audioContext.resume();
         console.log("AudioContext resumed.");
+         // Callbacks should have already been handled when audioContext was first created
+    } else {
+        console.log("AudioContext already initialized and running.");
+         // Callbacks should have already been handled
     }
 
-    // Start music playback
-    loadAndPlayTrack(currentTrackIndex);
+
+    // Start music playback ONLY if audioContext is running and currentSource isn't already playing
+    if (audioContext.state === 'running' && !currentSource) {
+         console.log("AudioContext is running, starting music.");
+         loadAndPlayTrack(currentTrackIndex);
+    } else if (currentSource) {
+         console.log("Music already playing or loading.");
+    } else {
+         console.warn("AudioContext state is not 'running', music will not start automatically.");
+    }
 }
 
 // Add event listeners to trigger handleFirstInteraction
 document.addEventListener('click', handleFirstInteraction, { once: true });
 document.addEventListener('keydown', handleFirstInteraction, { once: true });
+// Add touchstart listener for mobile compatibility
+document.addEventListener('touchstart', handleFirstInteraction, { once: true });
 
 console.log("Music player loaded. Waiting for first interaction...");
