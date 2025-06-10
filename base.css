@@ -1,0 +1,24 @@
+/* Base styles - body, background, general resets */
+
+body {
+    margin: 0;
+    /* Add positioning and overflow hiding for fire effect */
+    position: relative; /* Ensure body is positioned for absolute/fixed children */
+    overflow: hidden; /* Hide overflow from fire effect */
+    background: linear-gradient(to bottom, #3a0301, #7c0303, #a80502, #7c0303, #3a0301); /* Fiery gradient */
+    background-size: 100% 200%; /* Make gradient taller for potential subtle animation */
+    animation: background-pulse 15s infinite ease-in-out;
+    font-family: sans-serif; /* Generic fallback font */
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    /* position: relative; Moved to top */
+}
+
+@keyframes background-pulse {
+    0% { background-position: 0% 0%; }
+    50% { background-position: 0% 100%; }
+    100% { background-position: 0% 0%; }
+}
