@@ -15,18 +15,10 @@ body {
     /* position: relative; Moved to top */
 }
 
-/* Define the custom font for the left side */
+/* Define the custom font */
 @font-face {
-    font-family: 'AmazDooM'; /* Keeping this name as it's used in .doom-title */
+    font-family: 'AmazDooM';
     src: url('/AmazDooMLeft.ttf') format('truetype');
-    font-weight: normal;
-    font-style: normal;
-}
-
-/* Define the custom font for the right side */
-@font-face {
-    font-family: 'AmazDooMRight';
-    src: url('/AmazDooMRight.ttf') format('truetype');
     font-weight: normal;
     font-style: normal;
 }
@@ -51,10 +43,9 @@ body {
 
 .doom-title {
     /* Apply the custom font */
-    /* Apply the 'Left' font as the default for the container */
     font-family: 'AmazDooM', sans-serif; /* Use custom font with fallback */
-    /* Adjusted font size for larger/stretched appearance */
-    font-size: 264px; /* Increased font size by 1.2x (220 * 1.2) */
+    /* Adjusted font size */
+    font-size: 528px; /* Doubled from 264px */
     font-weight: bold;
     margin: 50px 0 40px 0; /* Adjust bottom margin to allow buttons to show */
     /* Enhanced gradient adjusted to match image reference */
@@ -67,37 +58,18 @@ body {
 
     /* Enhanced dark outline for definition */
     text-shadow:
-        4px 4px 0 #000,
-         -4px -px 0 #000 ,
-         4px -4px  0 #000,
-       4px 4px 0 #000000000;
+        8px 8px 0 #000,
+         -8px -8px 0 #000 ,
+         8px -8px  0 #000,
+         -8px 8px 0 #000; /* Corrected shadow entry */
 
     /* Make letters smooshed closer */
-    letter-spacing: -15px; /* Adjust as needed */
-    /* Corrected property names */
-    line-height: 0.7;
-    text-transform: uppercase;
+    letter-spacing: -30px; /* Doubled from -15px */
+    line-height: 0.7; /* Corrected typo from linheight */
+    text-transform: uppercase; /* Corrected typo from texttransform */
 
     /* Add text stroke */
-    -webkit-text-stroke: 2px black;
-    
-    /* Keep existing text shadows for fallback */
-    text-shadow:
-        4px 4px 0 #000,
-        -4px -px 0 #000,
-        4px -4px 0 #000,
-        -4px -4px 0 #000000,
-         /* Additional shadows for better coverage */
-        0 -2px0 #000,
-        0 4px0 #000,
-        -4px0 0 #000,
-       -4px0 0 #000;
-}
-
-/* Apply the right font to the OM letters */
-.doom-letter-o2,
-.doom-letter-m1 {
-    font-family: 'AmazDooMRight', sans-serif;
+    -webkit-text-stroke: 4px black; /* Doubled from 2px */
 }
 
 .id-software {
@@ -111,8 +83,8 @@ body {
 /* Add responsive adjustments */
 @media (max-width: 768px) {
     .doom-title {
-        font-size: 168px; /* Adjust font size by 1.2x for smaller screens (140 * 1.2) */
-        letter-spacing: -7px; /* Adjust spacing for smaller screens */
+        font-size: 336px; /* Doubled from 168px */
+        letter-spacing: -14px; /* Doubled from -7px */
          margin: 30px 0 30px 0; /* Adjust bottom margin */
     }
     .id-software {
@@ -124,9 +96,9 @@ body {
 
 @media (max-width: 480px) {
     .doom-title {
-        font-size: 120px; /* Further adjust by 1.2x for very small screens (100 * 1.2) */
+        font-size: 240px; /* Doubled from 120px */
         margin-top: 20px; /* Keep space */
-        letter-spacing: -5px; /* Adjust spacing */
+        letter-spacing: -10px; /* Doubled from -5px */
         margin: 20px 0 20px 0; /* Adjust bottom margin */
     }
 }
