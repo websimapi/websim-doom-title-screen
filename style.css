@@ -134,7 +134,6 @@ body {
     }
     /* Apply spacing adjustments to individual spans */
      .doom-title-d, .doom-title-o1, .doom-title-o2, .doom-title-m {
-         letter-spacing: -3px; /* Apply spacing to spans */
          margin-left: 0; /* Reset default */
      }
      .doom-title-o2 {
