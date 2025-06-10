@@ -99,12 +99,12 @@ const fireShaderFragment = `
         
         // Create color gradient
         vec3 color = mix(
-            vec3(0.1, .1, 0.1, 0.0), // Make dark areas fully transparent
+            vec3(0.1, 0.1, 0.1),
             mix(
-                vec3(1.0, .5, 0.1),
+                vec3(1.0, 0.5, 0.1),
                 mix(
-                    vec3(1.0, .9, 0.1),
-                    vec3(1.0, 0.9, 0.7)
+                    vec3(1.0, 0.9, 0.1),
+                    vec3(1.0, 0.9, 0.7),
                     fire * 1.5
                 ),
                 fire
@@ -116,9 +116,7 @@ const fireShaderFragment = `
         float ember = pow(snoise(p * 5.0 + vec3(0.0, -timeFactor * 2.0, 0.0)), 4.0);
         color += ember * 0.5;
         
-        // Set alpha based on fire intensity
-        float alpha = fire;
-        gl_FragColor = vec4(color, alpha);
+        gl_FragColor = vec4(color, 1.0);
     }
 `;
 
