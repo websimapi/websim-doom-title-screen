@@ -100,22 +100,21 @@ const fogShaderFragment = `
         finalDensity = clamp(finalDensity, 0.0, 1.0);
 
 
-        // Define fog colors based on user request: dark red and sun light yellow
-        // Added a darker red color
-        vec3 veryDarkRed = vec3(0.2, 0.0, 0.0); // A darker red
-        vec3 darkRedColor = vec3(0.4, 0.0, 0.0); // The previous dark red
-        vec3 sunlightYellowColor = vec3(1.0, 0.8, 0.2); // A bright yellow-orange ("sun light yellow")
+        // Define fog colors based on the provided image gradient
+        vec3 deepMaroon = vec3(0.2, 0.0, 0.0);       // Darkest base
+        vec3 mediumRedOrange = vec3(0.8, 0.2, 0.0);  // Mid-range color
+        vec3 brightOrangeRed = vec3(1.0, 0.5, 0.0);  // Brighter orange/red
+        vec3 paleYellow = vec3(1.0, 0.9, 0.6);       // For highlights
 
-        // Interpolate between colors based on density
-        // Mix between very dark red and dark red at lower densities
-        vec3 mixedRed = mix(veryDarkRed, darkRedColor, smoothstep(0.0, 0.5, finalDensity)); // Blend reds slightly wider range
-        // Mix the result with sunlight yellow at higher densities
-        vec3 color = mix(mixedRed, sunlightYellowColor, smoothstep(0.2, 0.8, finalDensity)); // Adjusted range for blending reds with yellow
+        // Interpolate between colors based on density using smoothstep for transitions
+        vec3 color = mix(deepMaroon, mediumRedOrange, smoothstep(0.0, 0.3, finalDensity));
+        color = mix(color, brightOrangeRed, smoothstep(0.2, 0.7, finalDensity));
+        color = mix(color, paleYellow, smoothstep(0.6, 1.0, finalDensity));
 
 
         // Output color and use finalDensity as alpha
-        // This inherently makes areas with low density (closer to dark red) more transparent.
-        // Areas with high density (closer to sunlight yellow) will be more opaque.
+        // This inherently makes areas with low density (closer to deepMaroon) more transparent.
+        // Areas with high density (closer to paleYellow) will be more opaque.
         // This fulfills the requirement for transparency "where there is white" (meaning low density/darker areas).
         gl_FragColor = vec4(color, finalDensity);
     }
