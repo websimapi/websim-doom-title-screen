@@ -2,7 +2,6 @@ body {
     margin: 0;
     /* Add positioning and overflow hiding for fire effect */
     position: relative; /* Ensure body is positioned for absolute/fixed children */
-    overflow: hidden; /* Hide overflow from fire effect */
     background: linear-gradient(to bottom, #3a0301, #7c0303, #a80502, #7c0303, #3a0301); /* Fiery gradient */
     background-size: 100% 200%; /* Make gradient taller for potential subtle animation */
     animation: background-pulse 15s infinite ease-in-out;
@@ -42,7 +41,6 @@ body {
     text-align: center;
     padding: 20px;
     box-sizing: border-box;
-    margin-top: 0; /* Reset margin */
     /* Allow flex item to shrink */
     flex-shrink: 0;
 }
@@ -51,7 +49,7 @@ body {
     /* Apply base styles to the h1 */
     font-size: 464px; /* Increased font size by 1.2x (220 * 1.2) */
     font-weight: bold;
-    margin: 100px; /* Adjust bottom margin to allow buttons to show */
+   
     /* Enhanced gradient adjusted to match image reference */
     /* Refined gradient based on image: Darker blue/purple at top, brighter gold/yellow/white at bottom */
     background: linear-gradient(to bottom, #1a0033, #3a1e8e, #6b45fb, #ffc300, #ffff00, #ffffff);
@@ -72,8 +70,7 @@ body {
 .doom-title-do {
     font-family: 'AmazDooM', sans-serif; /* Use custom font with fallback */
     display: inline-block; /* Ensure it behaves correctly with widths/margins */
-    /* Remove letter-spacing here if applying to entire h1 */
-    letter-spacing: 0; /* Reset any inherited letter spacing */
+
 }
 
 /* Style for the 'OM' part */
@@ -82,21 +79,10 @@ body {
     display: inline-block; /* Ensure it behaves correctly */
     /* Adjust spacing between 'DO' and 'OM' if needed */
     margin-left: -0.05em; /* Example: pull 'OM' slightly closer to 'DO' */
-     letter-spacing: 0; /* Reset any inherited letter spacing */
+ 
 }
 
-/* Remove the pseudo-element rule */
-.doom-title::after {
-/* __DELETE_ME__ */
-}
 
-.id-software {
-    position: absolute;
-    bottom: 20px;
-    right: 20px;
-    font-size: 14px;
-    color: rgba(255, 255, 255, 0.7); /* Slightly translucent */
-}
 
 /* Add responsive adjustments */
 @media (max-width: 768px) {
