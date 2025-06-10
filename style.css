@@ -15,17 +15,18 @@ body {
     /* position: relative; Moved to top */
 }
 
-/* Define the custom fonts */
+/* Define the custom font for the left letters */
 @font-face {
-    font-family: 'AmazDooM';
+    font-family: 'AmazDooMLeft';
     src: url('/AmazDooMLeft.ttf') format('truetype');
     font-weight: normal;
     font-style: normal;
 }
 
+/* Define the custom font for the right letters */
 @font-face {
-    font-family: 'AmazDooM2';
-    src: url('/AmazDooMLeft2.ttf') format('truetype');
+    font-family: 'AmazDooMRight';
+    src: url('/AmazDooMRight.ttf') format('truetype');
     font-weight: normal;
     font-style: normal;
 }
@@ -46,54 +47,46 @@ body {
     margin-top: 0; /* Reset margin */
     /* Allow flex item to shrink */
     flex-shrink: 0;
+    z-index: 10; /* Ensure title is above fire */
 }
 
 .doom-title {
-    /* Apply the custom font - this will be the default, overridden by specific classes */
-    font-family: 'AmazDooM', sans-serif; /* Use custom font with fallback */
-    /* Adjusted font size for larger/stretched appearance */
-    font-size: 264px; /* Increased font size by 1.2x (220 * 1.2) */
+    /* Base styles for the title element */
     font-weight: bold;
     margin: 50px 0 40px 0; /* Adjust bottom margin to allow buttons to show */
-    /* Enhanced gradient adjusted to match image reference */
-    /* Refined gradient based on image: Darker blue/purple at top, brighter gold/yellow/white at bottom */
+    font-size: 264px; /* Base font size */
+    letter-spacing: -15px; /* Base letter spacing */
+    line-height: 0.7; /* Reduce line height */
+    text-transform: uppercase;
+    /* Apply the common text gradient and stroke to the container,
+       which spans will inherit or be clipped by */
     background: linear-gradient(to bottom, #1a0033, #3a1e8e, #6b45fb, #ffc300, #ffff00, #ffffff);
     -webkit-background-clip: text;
     background-clip: text;
     -webkit-text-fill-color: transparent;
     text-fill-color: transparent;
-
-    /* Enhanced dark outline for definition */
-    text-shadow:
+    /* Use text-shadow for outline effect */
+     text-shadow:
         4px 4px 0 #000,
-         -4px -px 0 #000 ,
-         4px -4px  0 #000,
-       4px 4px 0 #000000000;
-
-    /* Make letters smooshed closer */
-    letter-spacing: -15px; /* Adjust as needed */
-    line-height: 0.7; /* Corrected typo */
-    text-transform: uppercase; /* Corrected typo */
-
-    /* Add text stroke */
-    -webkit-text-stroke: 2px black;
-
-    /* Keep existing text shadows for fallback */
-    text-shadow:
-        4px 4px 0 #000,
-        -4px 0px 0 #000, /* Corrected typo */
+        -4px -4px 0 #000,
         4px -4px 0 #000,
-        -4px -4px 0 #000000,
-         /* Additional shadows for better coverage */
-        0 -2px 0 #000, /* Corrected typo */
+        -4px 4px 0 #000,
+        /* Additional shadows for better coverage */
+        0 -2px 0 #000,
         0 4px 0 #000,
-        -4px 0 0 #000, /* Corrected typo */
-        4px 0 0 #000; /* Added symmetric shadow */
+        -4px 0 0 #000,
+        4px 0 0 #000;
 }
 
-/* Specific font for the second 'O' */
-.doom-letter-o2 {
-    font-family: 'AmazDooM2', sans-serif;
+/* Apply specific fonts to the spans */
+.doom-letter-d1,
+.doom-letter-o1 {
+    font-family: 'AmazDooMLeft', sans-serif;
+}
+
+.doom-letter-o2,
+.doom-letter-m1 {
+    font-family: 'AmazDooMRight', sans-serif;
 }
 
 .id-software {
