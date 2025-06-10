@@ -11,7 +11,9 @@ body {
     /* Add the new background image */
     background-image: url('/doom_background.png');
     background-size: cover; /* Cover the entire viewport */
-    background-position: center; /* Center the image */
+    /* background-position: center; /* Center the image */
+    /* Adjust background-position based on user request */
+    background-position: center 150px; /* Shift the image down by 150px (interpreting "shift down 200px" and "stretch top 50px up" as a net downward shift) */
     background-repeat: no-repeat; /* Prevent tiling */
     background-attachment: fixed; /* Optional: Makes background scroll with content */
 
