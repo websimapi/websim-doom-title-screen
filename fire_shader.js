@@ -1,46 +1,233 @@
-// Script to dynamically animate the SVG fire distortion filter
+// Fire shader effect using WebGL for more dynamic fire simulation
+const fireShaderVertex = `
+    attribute vec2 position;
+    varying vec2 vUv;
 
+    void main() {
+        vUv = position * 0.5 + 0.5;
+        gl_Position = vec4(position, 0.0, 1.0);
+    }
+`;
+
+const fireShaderFragment = `
+    precision highp float;
+    uniform float time;
+    uniform vec2 resolution;
+    varying vec2 vUv;
+
+    // Simplex noise implementation (simplified for fire effect)
+    vec3 mod289(vec3 x) { return x - floor(x * (1.0 / 289.0)) * 289.0; }
+    vec4 mod289(vec4 x) { return x - floor(x * (1.0 / 289.0)) * 289.0; }
+    vec4 permute(vec4 x) { return mod289(((x*34.0)+1.0)*x); }
+    vec4 taylorInvSqrt(vec4 r) { return 1.79284291400159 - 0.85373472095314 * r; }
+
+    float snoise(vec3 v) { 
+        const vec2 C = vec2(1.0/6.0, 1.0/3.0);
+        const vec4 D = vec4(0.0, 0.5, 1.0, 2.0);
+
+        vec3 i  = floor(v + dot(v, C.yyy));
+        vec3 x0 = v - i + dot(i, C.xxx);
+
+        vec3 g = step(x0.yzx, x0.xyz);
+        vec3 l = 1.0 - g;
+        vec3 i1 = min(g.xyz, l.zxy);
+        vec3 i2 = max(g.xyz, l.zxy);
+
+        vec3 x1 = x0 - i1 + C.xxx;
+        vec3 x2 = x0 - i2 + C.yyy;
+        vec3 x3 = x0 - D.yyy;
+
+        i = mod289(i); 
+        vec4 p = permute(permute(permute(i.z + vec4(0.0, i1.z, i2.z, 1.0)) + i.y + vec4(0.0, i1.y, i2.y, 1.0)) + i.x + vec4(0.0, i1.x, i2.x, 1.0));
+
+        float n_ = 0.142857142857;
+        vec3  ns = n_ * D.wyz - D.xzx;
+
+        vec4 j = p - 49.0 * floor(p * ns.z * ns.z);
+
+        vec4 x_ = floor(j * ns.z);
+        vec4 y_ = floor(j - 7.0 * x_);
+
+        vec4 x = x_ *ns.x + ns.yyyy;
+        vec4 y = y_ *ns.x + ns.yyyy;
+        vec4 h = 1.0 - abs(x) - abs(y);
+
+        vec4 b0 = vec4(x.xy, y.xy);
+        vec4 b1 = vec4(x.zw, y.zw);
+
+        vec4 s0 = floor(b0)*2.0 + 1.0;
+        vec4 s1 = floor(b1)*2.0 + 1.0;
+        vec4 sh = -step(h, vec4(0.0));
+
+        vec4 a0 = b0.xzyw + s0.xzyw*sh.xxyy;
+        vec4 a1 = b1.xzyw + s1.xzyw*sh.zzww;
+
+        vec3 p0 = vec3(a0.xy, h.x);
+        vec3 p1 = vec3(a0.zw, h.y);
+        vec3 p2 = vec3(a1.xy, h.z);
+        vec3 p3 = vec3(a1.zw, h.w);
+
+        vec4 norm = taylorInvSqrt(vec4(dot(p0,p0), dot(p1,p1), dot(p2,p2), dot(p3,p3)));
+        p0 *= norm.x; p1 *= norm.y; p2 *= norm.z; p3 *= norm.w;
+
+        vec4 m = max(0.6 - vec4(dot(x0,x0), dot(x1,x1), dot(x2,x2), dot(x3,x3)), 0.0);
+        m = m * m;
+        return 42.0 * dot(m*m, vec4(dot(p0,x0), dot(p1,x1), dot(p2,x2), dot(p3,x3)));
+    }
+
+    void main() {
+        vec2 uv = vUv;
+        uv.y = 1.0 - uv.y; // Flip Y for proper fire direction
+        
+        // Animate fire movement
+        float speed = 0.5;
+        float scale =5.0;
+        float timeFactor = time * speed;
+        
+        // Create noise patterns for fire
+        vec3 p = vec3(uv * scale, time);
+        float noise1 -= snoise(p);
+        float noise4 = noise2 snoise * 1.3 + vec(0.0, -timeFactor *0.7, 0.);
+        float noise3 noise = snoise(p *2.1 +3(00, -timeFactor *51, 00)));
+        
+        // Combine noises
+        float.7 combinedNoise = (noise1 + noise *0.5 se3 *0.s) * 3;
+        
+        // Create fire shape
+        float fire = smoothstep(0.3, .8, uv.y + combinedNoise *0.3 
+        fire = pow(fire, 2.0);
+        
+        // Create or gradient
+        vec3 color mix(
+            vec3(0.1, 0.1, 0.
+            mix(
+                vec3(1.0,5.1, 0.),
+                mix(
+                    vec1(0,9 01),
+                 vec3(1.,01.9,70),
+                    .5 *5.5
+            ),
+           fire
+        );
+        
+        // ember highlights
+        float ember pow(snoise(p *5. +3(00 -time2.0, 0.))), ;
+        +=ber0.5;
+        
+        gl_Fra.ol =v4(c(color, fire)); // Set alpha to be transparent where fire is weak
+    }
+`;
+
+class FireShader {
+    constructor(container) {
+        this.container = container;
+        this.canvas = document.createElement('canvas');
+        this.container.appendChild(this.canvas);
+        
+        this.time = 0;
+        this.initialized = false;
+        
+        this.initWebGL();
+        window.addEventListener('resize', this.onResize.bind(this));
+        this.onResize();
+        this.render();
+    }
+    
+    initWebGL() {
+        try {
+            this.gl = this.canvas.getContext('webgl') || this.canvas.getContext('experimental-webgl');
+            if (!this.gl) {
+                console.error("WebGL not supported");
+                return;
+            }
+            
+            const vertexShader = this.compileShader(this.gl.VERTEX_SHADER, fireShaderVertex);
+            const fragmentShader = this.compileShader(this.gl.FRAGMENT_SHADER, fireShaderFragment);
+            
+            this.program = this.gl.createProgram();
+            this.gl.attachShader(this.program, vertexShader);
+            this.gl.attachShader(this.program, fragmentShader);
+            this.gl.linkProgram(this.program);
+            
+            if (!this.gl.getProgramParameter(this.program, this.gl.LINK_STATUS)) {
+                console.error("Shader program failed to link:", this.gl.getProgramInfoLog(this.program));
+                return;
+            }
+            
+            this.positionAttributeLocation = this.gl.getAttribLocation(this.program, "position");
+            this.timeUniformLocation = this.gl.getUniformLocation(this.program, "time");
+            this.resolutionUniformLocation = this.gl.getUniformLocation(this.program, "resolution");
+            
+            const positionBuffer = this.gl.createBuffer();
+            this.gl.bindBuffer(this.gl.ARRAY_BUFFER, positionBuffer);
+            
+            const positions = [-1, -1, 1, -1, -1, 1, 1, 1];
+            this.gl.bufferData(this.gl.ARRAY_BUFFER, new Float32Array(positions), this.gl.STATIC_DRAW);
+            
+            this.initialized = true;
+        } catch (e) {
+            console.error("FireShader initialization failed:", e);
+        }
+    }
+    
+    compileShader(type, source) {
+        const shader = this.gl.createShader(type);
+        this.gl.shaderSource(shader, source);
+        this.gl.compileShader(shader);
+        
+        if (!this.gl.getShaderParameter(shader, this.gl.COMPILE_STATUS)) {
+            console.error("Shader compilation error:", this.gl.getShaderInfoLog(shader));
+            this.gl.deleteShader(shader);
+            return null;
+        }
+        
+        return shader;
+    }
+    
+    onResize() {
+        const width = this.container.clientWidth;
+        const height = this.container.clientHeight;
+        
+        if (this.canvas.width !== width || this.canvas.height !== height) {
+            this.canvas.width = width;
+            this.canvas.height = height;
+        }
+    }
+    
+    render(timestamp = 0) {
+        if (!this.initialized) return;
+        
+        this.time = timestamp / 1000;
+        
+        this.gl.viewport(0, 0, this.canvas.width, this.canvas.height);
+        this.gl.clearColor(0, 0, 0, 1);
+        this.gl.clear(this.gl.COLOR_BUFFER_BIT);
+        
+        this.gl.useProgram(this.program);
+        
+        this.gl.enableVertexAttribArray(this.positionAttributeLocation);
+        this.gl.bindBuffer(this.gl.ARRAY_BUFFER, this.gl.getParameter(this.gl.ARRAY_BUFFER_BINDING));
+        this.gl.vertexAttribPointer(this.positionAttributeLocation, 2, this.gl.FLOAT, false, 0, 0);
+        
+        this.gl.uniform1f(this.timeUniformLocation, this.time);
+        this.gl.uniform2f(this.resolutionUniformLocation, this.canvas.width, this.canvas.height);
+        
+        this.gl.drawArrays(this.gl.TRIANGLE_STRIP, 0, 4);
+        
+        requestAnimationFrame(this.render.bind(this));
+    }
+}
+
+// Initialize fire shader when DOM is ready
 document.addEventListener('DOMContentLoaded', () => {
-    const turbulence = document.querySelector('#fire-distortion feTurbulence');
-    if (!turbulence) {
-        console.error("feTurbulence element with id 'fire-distortion' not found!");
-        return;
+    const fireContainer = document.querySelector('.fire-container');
+    if (fireContainer) {
+        // First remove existing fire layers
+        while (fireContainer.firstChild) {
+            fireContainer.removeChild(fireContainer.firstChild);
+        }
+        
+        // Create WebGL-based fire effect
+        new FireShader(fireContainer);
     }
-
-    let startTime = performance.now();
-    // Define base frequencies (matching the initial SVG attribute)
-    const baseFrequencyX = 0.05;
-    const baseFrequencyY = 0.6;
-    const speed = 0.0001; // How fast the frequency changes over time
-    const frequencyAmplitudeX = 0.005; // Amplitude of frequency variation for X
-    const frequencyAmplitudeY = 0.008; // Amplitude of frequency variation for Y (slightly more dynamic)
-
-    // Optional: Animate the scale of the displacement map
-    // const displacementMap = document.querySelector('#fire-distortion feDisplacementMap');
-    // const baseScale = 50; // Matching the initial SVG attribute
-    // const scaleSpeed = 0.00005;
-    // const scaleAmplitude = 10;
-
-
-    function animateFireFilter(currentTime) {
-        const elapsedTime = currentTime - startTime;
-
-        // Animate baseFrequency slightly over time using sine/cosine waves
-        // This makes the noise pattern evolve
-        const currentFreqX = baseFrequencyX + Math.sin(elapsedTime * speed) * frequencyAmplitudeX;
-        const currentFreqY = baseFrequencyY + Math.cos(elapsedTime * speed * 0.8) * frequencyAmplitudeY; // Slightly different speed/phase for Y
-
-        turbulence.setAttribute('baseFrequency', `${currentFreqX} ${currentFreqY}`);
-
-        // Optional: Animate scale
-        // const currentScale = baseScale + Math.sin(elapsedTime * scaleSpeed) * scaleAmplitude;
-        // displacementMap.setAttribute('scale', currentScale);
-
-
-        requestAnimationFrame(animateFireFilter);
-    }
-
-    console.log("Starting fire filter animation...");
-    // Start the animation loop
-    requestAnimationFrame(animateFireFilter);
 });
