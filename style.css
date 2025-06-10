@@ -11,8 +11,7 @@ body {
     overflow-x: hidden; /* Prevent horizontal scroll if elements exceed width */
 
     /* Add some top padding to ensure content isn't right at the edge */
-    /* Adjusted padding-top for better title visibility */
-    padding-top: 60px; /* Increased from 30px */
+    padding-top: 30px; /* Adjust as needed to position content lower */
     padding-bottom: 50vh; /* Add padding to ensure title is above fire area */
     box-sizing: border-box; /* Include padding in element's total height */
 }
@@ -56,10 +55,9 @@ body {
     /* Apply base styles to the h1 */
     font-size: 464px; /* Increased font size by 1.2x (220 * 1.2) */
     font-weight: bold;
-    margin-top: 0; /* Ensure no top margin */
-    margin-bottom: 0; /* Ensure no bottom margin */
-    /* Added padding to prevent clipping of large font glyphs */
-    padding: 10px; /* Increased from 2px */
+    margin-top: 0; /* Remove default h1 top margin */
+    margin-bottom: 0; /* Remove default h1 bottom margin */
+   padding:2px;
     /* Enhanced gradient adjusted to match image reference */
     /* Refined gradient based on image: Darker blue/purple at top, brighter gold/yellow/white at bottom */
     background: linear-gradient(to bottom, #1a0033, #3a1e8e, #6b45fb, #ffc300, #ffff00, #ffffff);
@@ -73,29 +71,27 @@ body {
     /* Ensure no extra space between inline-block spans */
 
     /* Make children inline-block to avoid vertical issues */
-    display: inline-block; /* Or flex with individual span control */
-    /* Removed explicit line-height to allow browser to use font metrics */
-    /* line-height: 1; */
-    white-space: nowrap; /* Prevent letters from wrapping */
+    display: inline-block;
 }
 
-/* Style for the 'D' and first 'o' parts */
-.doom-title-d, .doom-title-o1 {
-    font-family: 'AmazDooM', sans-serif; /* Use the left font */
+/* Style for the 'DO' part */
+.doom-title-do {
+    font-family: 'AmazDooM', sans-serif; /* Use custom font with fallback */
     display: inline-block; /* Ensure it behaves correctly with widths/margins */
-    /* No margin needed between D and the first o if they are inline-block and sharing font */
-    
-  letter-spacing:2px;
+    letter-spacing: -10px; /* Increased spacing for 'DO' */
+
 }
 
-
-/* Style for the second 'o' and 'M' parts */
-.doom-title-o2, .doom-title-m {
+/* Style for the 'OM' part */
+.doom-title-om {
     font-family: 'AmazDooMRight', sans-serif; /* Use the right font */
-    display: inline-block; 
-  letter-spacing:2px;
-}
+    display: inline-block; /* Ensure it behaves correctly */
+    /* Adjust spacing between 'DO' and 'OM' if needed */
+    /* Removed negative margin to space 'OM' away from 'DO' */
+     margin-left: 10px; /* Added a small positive margin between DO and OM */
+     letter-spacing: -10px; /* Increased spacing for 'OM' */
 
+}
 
 
 
@@ -103,20 +99,16 @@ body {
 @media (max-width: 768px) {
     .doom-title {
         font-size: 168px; /* Adjust font size by 1.2x for smaller screens (140 * 1.2) */
+        /* letter-spacing: -7px; Remove from h1 */
+         /* Remove specific margin from h1 in media queries */
          margin-top: 0;
          margin-bottom: 0;
-         /* Add padding for smaller screens */
-         padding: 5px; /* Added padding */
     }
-    /* Apply spacing adjustments to individual spans */
-    .doom-title-d, .doom-title-o1, .doom-title-o2, .doom-title-m {
+    .doom-title-do, .doom-title-om {
          letter-spacing: -5px; /* Apply spacing to spans */
-         margin-left: 0; /* Reset default */
+         /* Adjusted margin for smaller screens */
+         margin-left: 5px;
     }
-    .doom-title-o2 {
-        margin-left: 5px; /* Adjusted margin for smaller screens */
-    }
-
     .id-software {
         bottom: 10px;
         right: 10px;
@@ -127,16 +119,13 @@ body {
 @media (max-width: 480px) {
     .doom-title {
         font-size: 120px; /* Further adjust by 1.2x for very small screens (100 * 1.2) */
+        /* Remove specific margin from h1 in media queries */
         margin-top: 0;
         margin-bottom: 0;
-         /* Add padding for smallest screens */
-         padding: 3px; /* Added padding */
     }
-    /* Apply spacing adjustments to individual spans */
-     .doom-title-d, .doom-title-o1, .doom-title-o2, .doom-title-m {
-         margin-left: 0; /* Reset default */
-     }
-     .doom-title-o2 {
-        margin-left: 3px; /* Adjusted margin for smallest screens */
+     .doom-title-do, .doom-title-om {
+         letter-spacing: -3px; /* Apply spacing to spans */
+          /* Adjusted margin for smallest screens */
+         margin-left: 3px;
      }
 }
