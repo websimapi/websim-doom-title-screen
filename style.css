@@ -44,40 +44,44 @@ body {
 .doom-title {
     /* Apply the custom font */
     font-family: 'AmazDooM', sans-serif; /* Use custom font with fallback */
-    /* Double the original font size from 220px to 440px (264px was previous 1.2x increase) */
-    font-size: 40px; /* from 220 * 2 = 440px */
+    /* Adjusted font size for larger/stretched appearance */
+    font-size: 528px; /* Increased font size by 2x (264 * 2) */
     font-weight: bold;
-    margin: 5px 0 40px 0; /* Adjust bottom margin to allow buttons to show */
-    /* Enhanced gradient refitted to match imageference */
-    background: linear-gradient(to bottom, 1a0033, #3a1e8e, #6b45fb, #ffc300, #ffffy00, #ffffff)-webkit-background-clip text;
-     background-clip: text;
-    --webkit-text-fill-color transparent;
-    text-fill-color transparent;
+    margin: 50px 0 40px 0; /* Adjust bottom margin to allow buttons to show */
+    /* Enhanced gradient adjusted to match image reference */
+    /* Refined gradient based on image: Darker blue/purple at top, brighter gold/yellow/white at bottom */
+    background: linear-gradient(to bottom, #1a0033, #3a1e8e, #6b45fb, #ffc300, #ffff00, #ffffff);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-fill-color: transparent;
 
-    /* Enhanced dark outline for definition  */
- text-shadow: 4px 4  0 #00,
-         -4 -4px 0 #0,
-         4px -4pxt 0 #0,
-        -4px  -4px0 #00000;
+    /* Enhanced dark outline for definition */
+    text-shadow:
+        4px 4px 0 #000,
+         -4px -px 0 #000 ,
+         4px -4px  0 #000,
+       4px 4px 0 #000000000;
 
     /* Make letters smooshed closer */
-    letter-spacing  -15px /* Adjust as needed */;
-    line heht: 0.7;
-    texttransform uppercase;
+    letter-spacing: -15px; /* Adjust as needed */
+    linheight: 0.7;
+    texttransform: uppercase;
 
     /* Add text stroke */
-    -webkit-text-stroke: 2p black;
+    -webkit-text-stroke: 2px black;
     
     /* Keep existing text shadows for fallback */
     text-shadow:
-        4p 4px0 #0,
-        -4px px0 #0,
-        4px -4xt 0 #00,
-      pixels #000,
-         /* Additional shadows for bettererage */        0 -2px #0,
-         0 4px0 #0,
-         -40  0 0 #0,
-         5px 0 0 #0;
+        4px 4px 0 #000,
+        -4px -px 0 #000,
+        4px -4px 0 #000,
+        -4px -4px 0 #000000,
+         /* Additional shadows for better coverage */
+        0 -2px0 #000,
+        0 4px0 #000,
+        -4px0 0 #000,
+       -4px0 0 #000;
 }
 
 .id-software {
@@ -91,21 +95,22 @@ body {
 /* Add responsive adjustments */
 @media (max-width: 768px) {
     .doom-title {
-        font-size: 168px; /* Adjust font size by .2x for smaller screens (140 * 12) */
-        le-spacing: 7px;       margin: 30px 30px;
+        font-size: 336px; /* Adjust font size by 2x for smaller screens (168 * 2) */
+        letter-spacing: -10px; /* Adjust spacing for smaller screens */
+         margin: 30px 0 30px 0; /* Adjust bottom margin */
     }
-    .id-ofware {
-        bottom 10px;
-        right 10px;
-        font-size 12px;
+    .id-software {
+        bottom: 10px;
+        right: 10px;
+        font-size: 12px;
     }
 }
 
 @media (max-width: 480px) {
     .doom-title {
-        font-size: 120px; /* Further adjust by .2x for very small screens (100 * 12) */
+        font-size: 240px; /* Further adjust by 2x for very small screens (120 * 2) */
         margin-top: 20px; /* Keep space */
-        letter-spacing: -5px; /* Adjust spacing */
+        letter-spacing: -8px; /* Adjust spacing */
         margin: 20px 0 20px 0; /* Adjust bottom margin */
     }
 }
