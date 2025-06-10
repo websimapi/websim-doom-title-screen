@@ -25,51 +25,29 @@ body {
     box-sizing: border-box; /* Include padding in element's total height */
 }
 
-/* Remove the pseudo-element for the dark gradient at the top */
-/*
+/* Add a pseudo-element for the dark red gradient at the top */
+
 body::before {
     content: '';
-    position: fixed;
+    position: fixed; /* Position fixed to cover the top of the viewport */
     top: 0;
     left: 0;
     width: 100%;
     /* Make the height sufficient to cover the area above the image */
-/*
-    height: 400px; /* Adjust height as needed to cover the top area */
-    /* Ensure it's below title/buttons but above fire/background image */
-/*
-    z-index: 5;
+    height: 200px; /* Covers the area above the background image positioning */
+    /* Ensure it's below title/buttons and fog but above background image */
+    z-index: 1; /* Below fog (z-index 5) and title (z-index 10) */
     pointer-events: none; /* Allow clicks to pass through */
-    /* Add the gradient overlay from dark red to transparent */
-/*
+    /* Add the gradient overlay from dark red to transparent based on user image */
     background: linear-gradient(to bottom,
-        #660000 0%, /* Darker blood red at the very top */
-/*
-        rgba(102, 0, 0, 0.8) 100px, /* Slightly less opaque blood red */
-/*
-        rgba(102, 0, 0, 0.0) 400px /* Fully transparent further down */
-/*
+        #3a0505 0%, /* Dark reddish-brown */
+        #6b0c05 50%, /* Slightly brighter red-brown */
+        #a33a05 100% /* Reddish-orange, similar to image highlights */
     );
     /* Ensure it doesn't repeat */
-/*
     background-repeat: no-repeat;
 }
-*/
 
-/* Define the custom font */
-@font-face {
-    font-family: 'AmazDooM';
-    src: url('/AmazDooMLeft.ttf') format('truetype');
-    font-weight: normal;
-    font-style: normal;
-}
-
-@font-face {
-    font-family: 'AmazDooMRight';
-    src: url('/AmazDooMRight.ttf') format('truetype');
-    font-weight: normal;
-    font-style: normal;
-}
 
 /* Remove the old background animation keyframes as the gradient is removed */
 /*
@@ -145,7 +123,7 @@ body::before {
     left: 0;
     width: 100%; /* Cover the full width */
     height: 100vh; /* Cover the full viewport height */
-    z-index: 5; /* Place it above the background image but below the title/buttons */
+    z-index: 5; /* Place it above the background image and the new pseudo-element, but below the title/buttons */
     pointer-events: none; /* Allow clicks/interactions to pass through */
     overflow: hidden; /* Clip any fog elements that go beyond the container */
     display: block; /* Ensure it takes up space */

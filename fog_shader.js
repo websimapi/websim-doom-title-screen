@@ -100,20 +100,22 @@ const fogShaderFragment = `
         finalDensity = clamp(finalDensity, 0.0, 1.0);
 
 
-        // Define fog colors based on the provided image gradient (red/orange shades)
-        vec3 darkRedBrown = vec3(0.54, 0.20, 0.12);    // Darker base inspired by image
-        vec3 warmRedOrange = vec3(0.86, 0.23, 0.15);   // Mid-range red-orange inspired by image
-        vec3 brightOrangeRed = vec3(0.95, 0.38, 0.19); // Brighter orange-red highlight inspired by image
-
+        // Define fog colors based on the provided image gradient
+        vec3 deepMaroon = vec3(0.2, 0.0, 0.0);       // Darkest base
+        vec3 mediumRedOrange = vec3(0.8, 0.2, 0.0);  // Mid-range color
+        vec3 brightOrangeRed = vec3(1.0, 0.5, 0.0);  // Brighter orange/red
+        vec3 paleYellow = vec3(1.0, 0.9, 0.6);       // For highlights
 
         // Interpolate between colors based on density using smoothstep for transitions
-        vec3 color = mix(darkRedBrown, warmRedOrange, smoothstep(0.0, 0.5, finalDensity));
-        color = mix(color, brightOrangeRed, smoothstep(0.4, 1.0, finalDensity));
+        vec3 color = mix(deepMaroon, mediumRedOrange, smoothstep(0.0, 0.3, finalDensity));
+        color = mix(color, brightOrangeRed, smoothstep(0.2, 0.7, finalDensity));
+        color = mix(color, paleYellow, smoothstep(0.6, 1.0, finalDensity));
 
 
         // Output color and use finalDensity as alpha
-        // This inherently makes areas with low density (closer to darkRedBrown) more transparent.
-        // Areas with high density (closer to brightOrangeRed) will be more opaque.
+        // This inherently makes areas with low density (closer to deepMaroon) more transparent.
+        // Areas with high density (closer to paleYellow) will be more opaque.
+        // This fulfills the requirement for transparency "where there is white" (meaning low density/darker areas).
         gl_FragColor = vec4(color, finalDensity);
     }
 `;
