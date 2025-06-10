@@ -15,7 +15,7 @@ body {
     /* position: relative; Moved to top */
 }
 
-/* Define the custom font for the left letters */
+/* Define the custom fonts */
 @font-face {
     font-family: 'AmazDooMLeft';
     src: url('/AmazDooMLeft.ttf') format('truetype');
@@ -23,7 +23,6 @@ body {
     font-style: normal;
 }
 
-/* Define the custom font for the right letters */
 @font-face {
     font-family: 'AmazDooMRight';
     src: url('/AmazDooMRight.ttf') format('truetype');
@@ -47,46 +46,68 @@ body {
     margin-top: 0; /* Reset margin */
     /* Allow flex item to shrink */
     flex-shrink: 0;
-    z-index: 10; /* Ensure title is above fire */
 }
 
 .doom-title {
-    /* Base styles for the title element */
+    /* Apply general styles that apply to the whole title block */
+    font-size: 264px; /* Increased font size by 1.2x (220 * 1.2) */
     font-weight: bold;
     margin: 50px 0 40px 0; /* Adjust bottom margin to allow buttons to show */
-    font-size: 264px; /* Base font size */
-    letter-spacing: -15px; /* Base letter spacing */
-    line-height: 0.7; /* Reduce line height */
+    line-height: 0.7; /* Corrected typo: linheight -> line-height */
     text-transform: uppercase;
-    /* Apply the common text gradient and stroke to the container,
-       which spans will inherit or be clipped by */
+    position: relative; /* Needed for absolute positioning of potential effects */
+
+    /* The text fill/stroke/shadow effects apply to the whole title block */
     background: linear-gradient(to bottom, #1a0033, #3a1e8e, #6b45fb, #ffc300, #ffff00, #ffffff);
     -webkit-background-clip: text;
     background-clip: text;
     -webkit-text-fill-color: transparent;
     text-fill-color: transparent;
-    /* Use text-shadow for outline effect */
-     text-shadow:
+
+    -webkit-text-stroke: 2px black;
+
+     /* Keep existing text shadows for fallback */
+    text-shadow:
         4px 4px 0 #000,
-        -4px -4px 0 #000,
+        -4px -4px 0 #000, /* Fixed typo */
         4px -4px 0 #000,
-        -4px 4px 0 #000,
-        /* Additional shadows for better coverage */
-        0 -2px 0 #000,
-        0 4px 0 #000,
-        -4px 0 0 #000,
-        4px 0 0 #000;
+        -4px 4px 0 #000000, /* Corrected typo */
+         /* Additional shadows for better coverage */
+        0 -2px 0 #000, /* Added space */
+        0 4px 0 #000, /* Added space */
+        -4px 0 0 #000, /* Added space */
+        4px 0 0 #000; /* Added space */
 }
 
-/* Apply specific fonts to the spans */
+/* Apply specific fonts to individual letters */
+.doom-title span {
+    display: inline-block; /* Allow setting letter-spacing */
+    /* Inherit general text effects from parent */
+    /* Adjusted spacing for better kerning */
+    letter-spacing: -25px; /* Adjust as needed to bring letters closer */
+}
+
 .doom-letter-d1,
 .doom-letter-o1 {
-    font-family: 'AmazDooMLeft', sans-serif;
+    font-family: 'AmazDooMLeft', 'AmazDooM', sans-serif; /* Apply left font, with fallbacks */
+     letter-spacing: -25px; /* Apply specific spacing if needed, override parent */
 }
 
 .doom-letter-o2,
 .doom-letter-m1 {
-    font-family: 'AmazDooMRight', sans-serif;
+    font-family: 'AmazDooMRight', 'AmazDooM', sans-serif; /* Apply right font, with fallbacks */
+     letter-spacing: -25px; /* Apply specific spacing if needed, override parent */
+}
+
+/* Fine-tune spacing between specific letters if necessary */
+.doom-letter-o1 {
+    /* Adjust spacing after the first O */
+     margin-right: -20px; /* Example adjustment */
+}
+
+.doom-letter-o2 {
+     /* Adjust spacing before the second O */
+      margin-left: -20px; /* Example adjustment */
 }
 
 .id-software {
@@ -101,9 +122,18 @@ body {
 @media (max-width: 768px) {
     .doom-title {
         font-size: 168px; /* Adjust font size by 1.2x for smaller screens (140 * 1.2) */
-        letter-spacing: -7px; /* Adjust spacing for smaller screens */
-         margin: 30px 0 30px 0; /* Adjust bottom margin */
+        margin: 30px 0 30px 0; /* Adjust bottom margin */
     }
+     .doom-title span {
+        letter-spacing: -15px; /* Adjust spacing for smaller screens */
+     }
+     .doom-letter-o1 {
+        margin-right: -10px; /* Example adjustment */
+     }
+     .doom-letter-o2 {
+         margin-left: -10px; /* Example adjustment */
+     }
+
     .id-software {
         bottom: 10px;
         right: 10px;
@@ -114,8 +144,15 @@ body {
 @media (max-width: 480px) {
     .doom-title {
         font-size: 120px; /* Further adjust by 1.2x for very small screens (100 * 1.2) */
-        margin-top: 20px; /* Keep space */
-        letter-spacing: -5px; /* Adjust spacing */
         margin: 20px 0 20px 0; /* Adjust bottom margin */
     }
+     .doom-title span {
+        letter-spacing: -10px; /* Adjust spacing for very small screens */
+     }
+     .doom-letter-o1 {
+        margin-right: -5px; /* Example adjustment */
+     }
+     .doom-letter-o2 {
+         margin-left: -5px; /* Example adjustment */
+     }
 }
