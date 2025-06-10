@@ -83,26 +83,23 @@ body {
 .doom-title-d, .doom-title-o1 {
     font-family: 'AmazDooM', sans-serif; /* Use the left font */
     display: inline-block; /* Ensure it behaves correctly with widths/margins */
-    /* Removed letter-spacing as margin is now used */
-    margin-left: 0; /* Keep this to reset default */
-    /* Spacing handled by margin-right below */
+    letter-spacing: 10px; /* Increased spacing */
+    /* No margin needed between D and the first o if they are inline-block and sharing font */
+    margin-left: 0;
 }
 
 /* Style for the second 'o' and 'M' parts */
 .doom-title-o2, .doom-title-m {
     font-family: 'AmazDooMRight', sans-serif; /* Use the right font */
     display: inline-block; /* Ensure it behaves correctly */
-    /* Removed letter-spacing as margin is now used */
-    margin-left: 0; /* Reset default */
-    /* Spacing handled by margin-right below */
+    letter-spacing: 10px; /* Increased spacing */
+    /* No margin needed between the second o and M if they are inline-block and sharing font */
+    margin-left: 0;
 }
 
-/* Add specific margin between the spans */
-/* Applying 1px margin to the right of D, o1, and o2 to create 1px space between letters */
-.doom-title-d,
-.doom-title-o1,
+/* Add specific margin between the first 'o' and the second 'o' */
 .doom-title-o2 {
-    margin-right: 1px; /* Add 1px margin to the right to create space between letters */
+    margin-left: 10px; /* Add a small positive margin between the two 'o's */
 }
 
 
@@ -117,15 +114,17 @@ body {
     }
     /* Apply spacing adjustments to individual spans */
     .doom-title-d, .doom-title-o1, .doom-title-o2, .doom-title-m {
-         /* Removed letter-spacing */
+         letter-spacing: -5px; /* Apply spacing to spans */
          margin-left: 0; /* Reset default */
-         /* Spacing handled by margin-right below */
     }
-    /* Apply 1px margin-right for spacing between letters on smaller screens */
-    .doom-title-d,
-    .doom-title-o1,
     .doom-title-o2 {
-         margin-right: 1px; /* Consistent 1px margin on smaller screens */
+        margin-left: 5px; /* Adjusted margin for smaller screens */
+    }
+
+    .id-software {
+        bottom: 10px;
+        right: 10px;
+        font-size: 12px;
     }
 }
 
@@ -139,14 +138,10 @@ body {
     }
     /* Apply spacing adjustments to individual spans */
      .doom-title-d, .doom-title-o1, .doom-title-o2, .doom-title-m {
-         /* Removed letter-spacing */
+         letter-spacing: -3px; /* Apply spacing to spans */
          margin-left: 0; /* Reset default */
-         /* Spacing handled by margin-right below */
      }
-     /* Apply 1px margin-right for spacing between letters on smallest screens */
-     .doom-title-d,
-     .doom-title-o1,
      .doom-title-o2 {
-         margin-right: 1px; /* Consistent 1px margin on smallest screens */
+        margin-left: 3px; /* Adjusted margin for smallest screens */
      }
 }
