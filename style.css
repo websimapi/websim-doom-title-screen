@@ -57,7 +57,7 @@ body {
     font-weight: bold;
     margin-top: 0; /* Remove default h1 top margin */
     margin-bottom: 0; /* Remove default h1 bottom margin */
-
+   padding:2px;
     /* Enhanced gradient adjusted to match image reference */
     /* Refined gradient based on image: Darker blue/purple at top, brighter gold/yellow/white at bottom */
     background: linear-gradient(to bottom, #1a0033, #3a1e8e, #6b45fb, #ffc300, #ffff00, #ffffff);
@@ -69,6 +69,9 @@ body {
     /* Prevent pseudo-element logic, styling spans instead */
     position: relative;
     /* Ensure no extra space between inline-block spans */
+    /* Add some letter spacing to separate letters */
+    letter-spacing: 5px; /* Adjust as needed */
+
 
     /* Make children inline-block to avoid vertical issues */
     display: inline-block;
@@ -78,7 +81,6 @@ body {
 .doom-title-do {
     font-family: 'AmazDooM', sans-serif; /* Use custom font with fallback */
     display: inline-block; /* Ensure it behaves correctly with widths/margins */
-  margin: .2em; 
 
 }
 
@@ -87,7 +89,8 @@ body {
     font-family: 'AmazDooMRight', sans-serif; /* Use the right font */
     display: inline-block; /* Ensure it behaves correctly */
     /* Adjust spacing between 'DO' and 'OM' if needed */
-    margin: .2em; 
+    /* Removed negative margin */
+    /* margin-left: -0.05em; */ /* Example: pull 'OM' slightly closer to 'DO' */
 
 }
 
@@ -101,10 +104,11 @@ body {
          /* Remove specific margin from h1 in media queries */
          margin-top: 0;
          margin-bottom: 0;
+         letter-spacing: 3px; /* Adjust letter spacing for smaller screens */
     }
     .doom-title-do, .doom-title-om {
-         letter-spacing: -7px; /* Apply spacing to spans */
-         margin-left: -0.05em; /* Re-apply or adjust margin */
+         /* letter-spacing: -7px; Removed - apply to parent h1 */
+         /* margin-left: -0.05em; Removed negative margin */
     }
     .id-software {
         bottom: 10px;
@@ -119,9 +123,10 @@ body {
         /* Remove specific margin from h1 in media queries */
         margin-top: 0;
         margin-bottom: 0;
+         letter-spacing: 2px; /* Adjust letter spacing for even smaller screens */
     }
      .doom-title-do, .doom-title-om {
-         letter-spacing: -5px; /* Apply spacing to spans */
-         margin-left: -0.05em; /* Re-apply or adjust margin */
+         /* letter-spacing: -5px; Removed - apply to parent h1 */
+         /* margin-left: -0.05em; Removed negative margin */
      }
 }
