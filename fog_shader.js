@@ -63,58 +63,57 @@ const fogShaderFragment = `
 
     void main() {
         vec2 uv = vUv;
-        uv.y = 1.0 - uv.y; // Flip Y so 0 is bottom, 1 is top
-
-        // Adjust UVs to focus the effect at the top
-        // Map the container's height to the effective area of the noise
-        float fogHeight = resolution.y; // Use container height
-        float uvYScaled = uv.y * (fogHeight / resolution.y); // Scale UV.y if needed
+        uv.y = 1.0 - uv.y; // Flip Y so 0 is bottom, 1 is top (of the container)
 
         // Animate noise
         float speed = 0.1; // Slower speed for fog
-        float scale = 2.0; // Adjust scale for noise
+        float scale = 2.5; // Increased scale for noise (stronger effect)
         float timeFactor = time * speed;
 
         // Combine multiple noise octaves for detail
         vec3 p = vec3(uv * scale, timeFactor);
-        // Increased base noise influence for stronger effect
-        float noise = snoise(p) * 0.8; // Increased from 0.5
-        noise += snoise(p * 2.0 + vec3(timeFactor * 0.5, 0.0, 0.0)) * 0.25; // Add some horizontal movement
-        noise += snoise(p * 4.0 - vec3(timeFactor * 0.2, 0.0, 0.0)) * 0.125; // Add some horizontal movement
-        noise += snoise(p * 0.5 + vec3(0.0, timeFactor * 0.1, 0.0)) * 0.125; // Larger scale vertical movement
+        // Increased base noise influence and added more variation
+        float noise = snoise(p) * 1.0; // Base noise influence increased
+        noise += snoise(p * 2.0 + vec3(timeFactor * 0.5, timeFactor * 0.2, 0.0)) * 0.3; // Add some horizontal & vertical movement
+        noise += snoise(p * 4.0 - vec3(timeFactor * 0.2, timeFactor * 0.1, 0.0)) * 0.15; // Add some horizontal & vertical movement
+        noise += snoise(p * 0.5 + vec3(timeFactor * 0.1, timeFactor * 0.05, 0.0)) * 0.2; // Larger scale movement
 
         // Map noise from [-1, 1] to [0, 1]
-        float fogDensity = (noise + 1.0) * 0.5;
+        float noiseDensity = (noise + 1.0) * 0.5;
 
         // Shape the fog density based on vertical position
-        // Make it denser at the top and fade out towards the bottom
-        float fadeOutFactor = smoothstep(0.0, 0.8, uv.y); // Fade out as uv.y goes from 0 to 0.8 (bottom to near top)
-        fadeOutFactor = 1.0 - fadeOutFactor; // Invert so it's 1 at bottom, 0 near top
-
-        // Apply a curve to the fog density to make it thicker
-        // Reduced exponent for a higher base density
-        fogDensity = pow(fogDensity, 1.2); // Adjusted from 1.5
+        // Make it densest at the top (uv.y=1) and fade out towards the bottom (uv.y=0)
+        // Use a smoothstep from 0 to 1 on uv.y
+        float verticalFade = smoothstep(0.0, 1.0, uv.y);
 
         // Combine noise density with vertical fade
-        float finalDensity = fogDensity * fadeOutFactor;
+        float finalDensity = noiseDensity * verticalFade;
 
-        // Clamp density
+        // Apply a curve and multiplier to make it stronger and denser
+        // Reduced exponent for a higher base density and more prominent clouds
+        finalDensity = pow(finalDensity, 0.8); // Adjusted from 1.2
+
+        // Add a multiplier before clamping to push densities higher
+        finalDensity = finalDensity * 1.8; // Increased overall density multiplier
+
+        // Clamp density to ensure it stays between 0 and 1
         finalDensity = clamp(finalDensity, 0.0, 1.0);
 
 
         // Define fog color based on user request: dark red and sun light yellow
-        // Use a darker red for lower density/edges
         vec3 darkRedColor = vec3(0.4, 0.0, 0.0); // A dark red
 
-        // Use a bright yellow/orange for higher density/center
         vec3 sunlightYellowColor = vec3(1.0, 0.8, 0.2); // A bright yellow-orange ("sun light yellow")
 
         // Interpolate between dark red and yellow based on density
-        // Use a curve or smoothstep to control the transition
-        // This mix already ensures lower density areas are dark red
-        vec3 color = mix(darkRedColor, sunlightYellowColor, smoothstep(0.3, 0.8, finalDensity)); // Mix yellow in denser areas
+        // Adjust smoothstep range slightly if needed for color transition
+        vec3 color = mix(darkRedColor, sunlightYellowColor, smoothstep(0.2, 0.9, finalDensity)); // Slightly wider range for color mix
+
 
         // Output color and use finalDensity as alpha
+        // This inherently makes areas with low density (closer to dark red) more transparent.
+        // Areas with high density (closer to sunlight yellow) will be more opaque.
+        // This fulfills the requirement for transparency "where there is white" (meaning low density/darker areas).
         gl_FragColor = vec4(color, finalDensity);
     }
 `;
