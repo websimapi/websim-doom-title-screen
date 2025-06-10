@@ -20,12 +20,36 @@ body {
     font-family: sans-serif; /* Generic fallback font */
     color: white;
     min-height: 100vh;
-    overflow-x: hidden; /* Prevent horizontal scroll if elements exceed width */
+    /* overflow-x: hidden; /* Prevent horizontal scroll if elements exceed width */ */
+    /* Prevent all scrolling */
+    overflow: hidden;
 
     /* Add some top padding to ensure content isn't right at the edge */
     padding-top: 30px; /* Adjust as needed to position content lower */
     padding-bottom: 50vh; /* Add padding to ensure title is above fire area */
     box-sizing: border-box; /* Include padding in element's total height */
+}
+
+/* Add a pseudo-element for the dark gradient at the top */
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    /* Make the height sufficient to cover the area above the image */
+    height: 400px; /* Adjust height as needed to cover the top area */
+    /* Ensure it's below title/buttons but above fire/background image */
+    z-index: 5;
+    pointer-events: none; /* Allow clicks to pass through */
+    /* Add the gradient overlay from dark red to transparent */
+    background: linear-gradient(to bottom,
+        #3a0301 0%, /* Dark reddish-brown at the very top */
+        rgba(58, 3, 1, 0.8) 100px, /* Slightly less opaque */
+        rgba(58, 3, 1, 0.0) 400px /* Fully transparent further down */
+    );
+    /* Ensure it doesn't repeat */
+    background-repeat: no-repeat;
 }
 
 /* Define the custom font */
@@ -60,7 +84,7 @@ body {
     box-sizing: border-box;
     /* Remove flex-shrink property as body is no longer a flex container */
     /* flex-shrink: 0; */
-     z-index: 10; /* Ensure title/buttons are above fire */
+     z-index: 10; /* Ensure title/buttons are above fire and gradient overlay */
      /* Ensure title container is in the normal flow */
      margin-top: 0; /* Reset potential default margin */
      margin-bottom: 0; /* Reset potential default margin */
@@ -129,6 +153,15 @@ body {
         right: 10px;
         font-size: 12px;
     }
+    /* Adjust gradient height on smaller screens */
+    body::before {
+        height: 250px; /* Smaller height for gradient overlay */
+        background: linear-gradient(to bottom,
+            #3a0301 0%,
+            rgba(58, 3, 1, 0.8) 50px,
+            rgba(58, 3, 1, 0.0) 250px
+        );
+    }
 }
 
 @media (max-width: 480px) {
@@ -142,5 +175,14 @@ body {
          letter-spacing: -3px; /* Apply spacing to spans */
           /* Adjusted margin for smallest screens */
          margin-left: 3px;
+     }
+     /* Adjust gradient height on smallest screens */
+     body::before {
+        height: 180px; /* Even smaller height for gradient overlay */
+         background: linear-gradient(to bottom,
+            #3a0301 0%,
+            rgba(58, 3, 1, 0.8) 30px,
+            rgba(58, 3, 1, 0.0) 180px
+        );
      }
 }
