@@ -53,11 +53,11 @@ body {
 
 .doom-title {
     /* Apply base styles to the h1 */
-    font-size: 120px; /* Increased font size by .2x (220 * 1.2) */
+    font-size: 464px; /* Increased font size by 1.2x (220 * 1.2) */
     font-weight: bold;
     margin-top: 0; /* Remove default h1 top margin */
     margin-bottom: 0; /* Remove default h1 bottom margin */
-    padding:2px;
+   padding:2px;
     /* Enhanced gradient adjusted to match image reference */
     /* Refined gradient based on image: Darker blue/purple at top, brighter gold/yellow/white at bottom */
     background: linear-gradient(to bottom, #1a0033, #3a1e8e, #6b45fb, #ffc300, #ffff00, #ffffff);
@@ -78,17 +78,22 @@ body {
 .doom-title-do {
     font-family: 'AmazDooM', sans-serif; /* Use custom font with fallback */
     display: inline-block; /* Ensure it behaves correctly with widths/margins */
-    letter-spacing: -5px; /* Increased spacing for 'DO' */
-    margin-right: 30px; /* Added significant right margin */
+    letter-spacing: -10px; /* Increased spacing for 'DO' */
+
 }
 
 /* Style for the 'OM' part */
 .doom-title-om {
     font-family: 'AmazDooMRight', sans-serif; /* Use the right font */
     display: inline-block; /* Ensure it behaves correctly */
-    letter-spacing: -5px; /* Increased spacing for 'OM' */
-    margin-left: 30px; /* Added significant left margin */
+    /* Adjust spacing between 'DO' and 'OM' if needed */
+    /* Removed negative margin to space 'OM' away from 'DO' */
+     margin-left: 10px; /* Added a small positive margin between DO and OM */
+     letter-spacing: -10px; /* Increased spacing for 'OM' */
+
 }
+
+
 
 /* Add responsive adjustments */
 @media (max-width: 768px) {
