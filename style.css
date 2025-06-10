@@ -84,7 +84,7 @@ body {
     font-family: 'AmazDooM', sans-serif; /* Use the left font */
     display: inline-block; /* Ensure it behaves correctly with widths/margins */
     /* No margin needed between D and the first o if they are inline-block and sharing font */
-    margin-left: 0;
+    margin: 2px;
 }
 
 
@@ -93,7 +93,7 @@ body {
     font-family: 'AmazDooMRight', sans-serif; /* Use the right font */
     display: inline-block; /* Ensure it behaves correctly */
     /* No margin needed between the second o and M if they are inline-block and sharing font */
-    margin-left: 0;
+    margin:2px;
 }
 
 
