@@ -57,7 +57,7 @@ body {
     font-weight: bold;
     margin-top: 0; /* Remove default h1 top margin */
     margin-bottom: 0; /* Remove default h1 bottom margin */
-   padding:2px;
+
     /* Enhanced gradient adjusted to match image reference */
     /* Refined gradient based on image: Darker blue/purple at top, brighter gold/yellow/white at bottom */
     background: linear-gradient(to bottom, #1a0033, #3a1e8e, #6b45fb, #ffc300, #ffff00, #ffffff);
@@ -78,7 +78,8 @@ body {
 .doom-title-do {
     font-family: 'AmazDooM', sans-serif; /* Use custom font with fallback */
     display: inline-block; /* Ensure it behaves correctly with widths/margins */
-
+     /* Add padding to the right of "Do" */
+     padding-right: 2px;
 }
 
 /* Style for the 'OM' part */
@@ -86,7 +87,10 @@ body {
     font-family: 'AmazDooMRight', sans-serif; /* Use the right font */
     display: inline-block; /* Ensure it behaves correctly */
     /* Adjust spacing between 'DO' and 'OM' if needed */
-    margin-left: -0.05em; /* Example: pull 'OM' slightly closer to 'DO' */
+    /* Removed negative margin that caused overlap */
+    /* margin-left: -0.05em; */
+     /* Add padding to the left of "oM" */
+     padding-left: 2px;
 
 }
 
@@ -103,7 +107,8 @@ body {
     }
     .doom-title-do, .doom-title-om {
          letter-spacing: -7px; /* Apply spacing to spans */
-         margin-left: -0.05em; /* Re-apply or adjust margin */
+         /* Removed redundant/incorrect margin-left from this rule */
+         /* margin-left: -0.05em; */
     }
     .id-software {
         bottom: 10px;
@@ -121,6 +126,7 @@ body {
     }
      .doom-title-do, .doom-title-om {
          letter-spacing: -5px; /* Apply spacing to spans */
-         margin-left: -0.05em; /* Re-apply or adjust margin */
+         /* Removed redundant/incorrect margin-left from this rule */
+         /* margin-left: -0.05em; */
      }
 }
