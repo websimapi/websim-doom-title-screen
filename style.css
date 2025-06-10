@@ -63,7 +63,7 @@ body {
     /* Prevent pseudo-element logic, styling spans instead */
     position: relative;
     /* Ensure no extra space between inline-block spans */
-    line-height: 1;
+   
     /* Make children inline-block to avoid vertical issues */
     display: inline-block;
 }
