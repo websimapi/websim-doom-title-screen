@@ -2,9 +2,16 @@ body {
     margin: 0;
     /* Add positioning and overflow hiding for fire effect */
     position: relative; /* Ensure body is positioned for absolute/fixed children */
-    background: linear-gradient(to bottom, #3a0301, #7c0303, #a80502, #7c0303, #3a0301); /* Fiery gradient */
-    background-size: 100% 200%; /* Make gradient taller for potential subtle animation */
-    animation: background-pulse 15s infinite ease-in-out;
+    /* Add background image */
+    background-image: url('/assets/space_marine_last_stand.png');
+    background-size: cover; /* Cover the entire viewport */
+    background-position: center center; /* Center the image */
+    background-repeat: no-repeat; /* Do not repeat the image */
+    background-attachment: fixed; /* Fix the background image so it doesn't scroll */
+    /* Remove the fiery gradient background and animation */
+    /* background: linear-gradient(to bottom, #3a0301, #7c0303, #a80502, #7c0303, #3a0301); */
+    /* background-size: 100% 200%; */
+    /* animation: background-pulse 15s infinite ease-in-out; */
     font-family: sans-serif; /* Generic fallback font */
     color: white;
     min-height: 100vh;
@@ -14,6 +21,18 @@ body {
     padding-top: 30px; /* Adjust as needed to position content lower */
     padding-bottom: 50vh; /* Add padding to ensure title is above fire area */
     box-sizing: border-box; /* Include padding in element's total height */
+
+    /* Add a semi-transparent overlay if needed to make text more readable */
+    /* ::before {
+        content: '';
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(0, 0, 0, 0.5);
+        z-index: -1; // Behind content, above background image
+    } */
 }
 
 /* Define the custom font */
@@ -31,11 +50,12 @@ body {
     font-style: normal;
 }
 
-@keyframes background-pulse {
+/* Remove the background pulse animation keyframes as the gradient is removed */
+/* @keyframes background-pulse {
     0% { background-position: 0% 0%; }
     50% { background-position: 0% 100%; }
     100% { background-position: 0% 0%; }
-}
+} */
 
 .title-container {
     position: relative; /* Keep relative positioning */
