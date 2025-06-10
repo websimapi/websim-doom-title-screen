@@ -30,9 +30,21 @@ body {
         left: 0;
         width: 100%;
         height: 100%;
-        background-color: rgba(0, 0, 0, 0.5);
-        z-index: -1; // Behind content, above background image
+        background-color: rgba(0, 0, 0, 0.5); // Behind content, above background image
+        z-index: -1;
     } */
+}
+
+/* Add a semi-transparent overlay to improve text readability against the background */
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5); /* 50% black overlay */
+    z-index: -1; /* Behind content, above background image */
 }
 
 /* Define the custom font */
