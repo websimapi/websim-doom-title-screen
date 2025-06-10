@@ -1,2 +1,7 @@
-{}
+{
+  "imports": {
+    "./music_player.js": "./music_player.js",
+    "./fire_shader.js": "./fire_shader.js"
+  }
+}
 

@@ -1,4 +1,3 @@
-// Fire shader effect using WebGL for more dynamic fire simulation
 const fireShaderVertex = `
     attribute vec2 position;
     varying vec2 vUv;
@@ -9,6 +8,7 @@ const fireShaderVertex = `
     }
 `;
 
+// Modified fragment shader to output alpha
 const fireShaderFragment = `
     precision highp float;
     uniform float time;
@@ -21,7 +21,7 @@ const fireShaderFragment = `
     vec4 permute(vec4 x) { return mod289(((x*34.0)+1.0)*x); }
     vec4 taylorInvSqrt(vec4 r) { return 1.79284291400159 - 0.85373472095314 * r; }
 
-    float snoise(vec3 v) { 
+    float snoise(vec3 v) {
         const vec2 C = vec2(1.0/6.0, 1.0/3.0);
         const vec4 D = vec4(0.0, 0.5, 1.0, 2.0);
 
@@ -37,7 +37,7 @@ const fireShaderFragment = `
         vec3 x2 = x0 - i2 + C.yyy;
         vec3 x3 = x0 - D.yyy;
 
-        i = mod289(i); 
+        i = mod289(i);
         vec4 p = permute(permute(permute(i.z + vec4(0.0, i1.z, i2.z, 1.0)) + i.y + vec4(0.0, i1.y, i2.y, 1.0)) + i.x + vec4(0.0, i1.x, i2.x, 1.0));
 
         float n_ = 0.142857142857;
@@ -78,43 +78,50 @@ const fireShaderFragment = `
     void main() {
         vec2 uv = vUv;
         uv.y = 1.0 - uv.y; // Flip Y for proper fire direction
-        
-        // Animate fire movement
+
+        // Animate fire with movement
         float speed = 0.5;
-        float scale =5.0;
+        float scale = 5.0;
         float timeFactor = time * speed;
-        
+
         // Create noise patterns for fire
-        vec3 p = vec3(uv * scale, time);
-        float noise1 -= snoise(p);
-        float noise4 = noise2 snoise * 1.3 + vec(0.0, -timeFactor *0.7, 0.);
-        float noise3 noise = snoise(p *2.1 +3(00, -timeFactor *51, 00)));
-        
+        vec3 p = vec3(uv * scale, timeFactor);
+        float noise1 = snoise(p);
+        float noise2 = snoise(p * 1.3 + vec3(0.0, -timeFactor * 0.7, 0.0));
+        float noise3 = snoise(p * 2.1 + vec3(0.0, -timeFactor * 0.5, 0.0));
+
         // Combine noises
-        float.7 combinedNoise = (noise1 + noise *0.5 se3 *0.s) * 3;
-        
+        float combinedNoise = (noise1 + noise2 * 0.5 + noise3 * 0.25) * 0.8;
+
         // Create fire shape
-        float fire = smoothstep(0.3, .8, uv.y + combinedNoise *0.3 
+        float fire = smoothstep(0.3, 0.8, uv.y + combinedNoise * 0.3);
         fire = pow(fire, 2.0);
-        
-        // Create or gradient
-        vec3 color mix(
-            vec3(0.1, 0.1, 0.
+
+        // Create color gradient
+        vec3 color = mix(
+            vec3(0.1, 0.1, 0.1),
             mix(
-                vec3(1.0,5.1, 0.),
+                vec3(1.0, 0.5, 0.1),
                 mix(
-                    vec1(0,9 01),
-                 vec3(1.,01.9,70),
-                    .5 *5.5
+                    vec3(1.0, 0.9, 0.1),
+                    vec3(1.0, 0.9, 0.7),
+                    fire * 1.5
+                ),
+                fire
             ),
-           fire
+            fire
         );
-        
-        // ember highlights
-        float ember pow(snoise(p *5. +3(00 -time2.0, 0.))), ;
-        +=ber0.5;
-        
-        gl_Fra.ol =v4(c(color, fire)); // Set alpha to be transparent where fire is weak
+
+        // Add ember highlights
+        float ember = pow(snoise(p * 5.0 + vec3(0.0, -timeFactor * 2.0, 0.0)), 4.0);
+        color += ember * 0.5;
+
+        // Use the fire intensity as alpha
+        // Clamp fire intensity to [0, 1] range for alpha
+        float alpha = clamp(fire * 1.2, 0.0, 1.0); // Adjust multiplier for desired transparency
+
+        // Output color with calculated alpha
+        gl_FragColor = vec4(color, alpha);
     }
 `;
 
@@ -122,99 +129,192 @@ class FireShader {
     constructor(container) {
         this.container = container;
         this.canvas = document.createElement('canvas');
+        // Make canvas fill container
+        this.canvas.style.width = '100%';
+        this.canvas.style.height = '100%';
+        this.canvas.style.display = 'block'; // Prevent extra space below canvas
         this.container.appendChild(this.canvas);
-        
+
         this.time = 0;
         this.initialized = false;
-        
+        this.animationFrameId = null; // To store requestAnimationFrame ID
+
         this.initWebGL();
-        window.addEventListener('resize', this.onResize.bind(this));
-        this.onResize();
-        this.render();
+        if (this.initialized) {
+            this.onResize = this.onResize.bind(this); // Bind event handler
+            this.render = this.render.bind(this); // Bind render loop
+
+            window.addEventListener('resize', this.onResize);
+            this.onResize(); // Initial size setup
+            this.render();
+        } else {
+             // Clean up the canvas if WebGL init failed
+             if (this.canvas.parentNode) {
+                this.canvas.parentNode.removeChild(this.canvas);
+             }
+        }
     }
-    
+
     initWebGL() {
         try {
-            this.gl = this.canvas.getContext('webgl') || this.canvas.getContext('experimental-webgl');
+            this.gl = this.canvas.getContext('webgl', { alpha: true }) || this.canvas.getContext('experimental-webgl', { alpha: true });
             if (!this.gl) {
                 console.error("WebGL not supported");
                 return;
             }
-            
+
             const vertexShader = this.compileShader(this.gl.VERTEX_SHADER, fireShaderVertex);
             const fragmentShader = this.compileShader(this.gl.FRAGMENT_SHADER, fireShaderFragment);
-            
+
+            if (!vertexShader || !fragmentShader) {
+                 console.error("Failed to compile shaders");
+                 // Need to clean up potentially created shaders even if program creation fails
+                 if(vertexShader) this.gl.deleteShader(vertexShader);
+                 if(fragmentShader) this.gl.deleteShader(fragmentShader);
+                 return;
+            }
+
             this.program = this.gl.createProgram();
             this.gl.attachShader(this.program, vertexShader);
             this.gl.attachShader(this.program, fragmentShader);
             this.gl.linkProgram(this.program);
-            
+
+            // Clean up shaders after linking
+            this.gl.deleteShader(vertexShader);
+            this.gl.deleteShader(fragmentShader);
+
+
             if (!this.gl.getProgramParameter(this.program, this.gl.LINK_STATUS)) {
                 console.error("Shader program failed to link:", this.gl.getProgramInfoLog(this.program));
+                // Cleanup program
+                this.gl.deleteProgram(this.program);
+                this.program = null;
                 return;
             }
-            
+
+            // Enable blending for transparency
+            this.gl.enable(this.gl.BLEND);
+            this.gl.blendFunc(this.gl.SRC_ALPHA, this.gl.ONE_MINUS_SRC_ALPHA); // Or gl.ONE, gl.ONE_MINUS_SRC_ALPHA for additive/premultiplied alpha
+
             this.positionAttributeLocation = this.gl.getAttribLocation(this.program, "position");
             this.timeUniformLocation = this.gl.getUniformLocation(this.program, "time");
             this.resolutionUniformLocation = this.gl.getUniformLocation(this.program, "resolution");
-            
+
             const positionBuffer = this.gl.createBuffer();
             this.gl.bindBuffer(this.gl.ARRAY_BUFFER, positionBuffer);
-            
-            const positions = [-1, -1, 1, -1, -1, 1, 1, 1];
+
+            // Vertices for a square that covers the whole canvas
+            const positions = [
+                -1, -1,
+                 1, -1,
+                -1,  1,
+                 1,  1
+            ];
             this.gl.bufferData(this.gl.ARRAY_BUFFER, new Float32Array(positions), this.gl.STATIC_DRAW);
-            
+
             this.initialized = true;
+            console.log("FireShader initialized successfully.");
         } catch (e) {
             console.error("FireShader initialization failed:", e);
+            // Ensure program is null if initialization failed midway
+            if(this.program) this.gl.deleteProgram(this.program);
+            this.program = null;
+            this.initialized = false; // Ensure initialized is false on error
         }
     }
-    
+
     compileShader(type, source) {
         const shader = this.gl.createShader(type);
         this.gl.shaderSource(shader, source);
         this.gl.compileShader(shader);
-        
+
         if (!this.gl.getShaderParameter(shader, this.gl.COMPILE_STATUS)) {
             console.error("Shader compilation error:", this.gl.getShaderInfoLog(shader));
             this.gl.deleteShader(shader);
             return null;
         }
-        
+
         return shader;
     }
-    
+
     onResize() {
+        if (!this.gl || !this.canvas) return;
+
         const width = this.container.clientWidth;
         const height = this.container.clientHeight;
-        
+
+        // Only resize if needed
         if (this.canvas.width !== width || this.canvas.height !== height) {
             this.canvas.width = width;
             this.canvas.height = height;
+             // Update viewport immediately on resize
+            this.gl.viewport(0, 0, this.canvas.width, this.canvas.height);
         }
     }
-    
+
     render(timestamp = 0) {
-        if (!this.initialized) return;
-        
+        // Ensure WebGL is initialized before rendering
+        if (!this.initialized || !this.gl || !this.program) {
+             console.error("Cannot render: FireShader not initialized correctly.");
+             // Stop requesting frames if initialization failed
+             if(this.animationFrameId) {
+                 cancelAnimationFrame(this.animationFrameId);
+                 this.animationFrameId = null;
+             }
+             return;
+        }
+
         this.time = timestamp / 1000;
-        
-        this.gl.viewport(0, 0, this.canvas.width, this.canvas.height);
-        this.gl.clearColor(0, 0, 0, 1);
+
+        // Viewport is updated in onResize now
+        // this.gl.viewport(0, 0, this.canvas.width, this.canvas.height);
+        // Clear with a fully transparent color
+        this.gl.clearColor(0, 0, 0, 0);
         this.gl.clear(this.gl.COLOR_BUFFER_BIT);
-        
+
         this.gl.useProgram(this.program);
-        
-        this.gl.enableVertexAttribArray(this.positionAttributeLocation);
+
+        // Re-bind buffer and set attribute pointer
         this.gl.bindBuffer(this.gl.ARRAY_BUFFER, this.gl.getParameter(this.gl.ARRAY_BUFFER_BINDING));
+        this.gl.enableVertexAttribArray(this.positionAttributeLocation);
         this.gl.vertexAttribPointer(this.positionAttributeLocation, 2, this.gl.FLOAT, false, 0, 0);
-        
+
+
         this.gl.uniform1f(this.timeUniformLocation, this.time);
         this.gl.uniform2f(this.resolutionUniformLocation, this.canvas.width, this.canvas.height);
-        
+
         this.gl.drawArrays(this.gl.TRIANGLE_STRIP, 0, 4);
-        
-        requestAnimationFrame(this.render.bind(this));
+
+        // Request the next frame
+        this.animationFrameId = requestAnimationFrame(this.render);
+    }
+
+    // Add a cleanup method
+    destroy() {
+        if (this.animationFrameId) {
+            cancelAnimationFrame(this.animationFrameId);
+            this.animationFrameId = null;
+        }
+        window.removeEventListener('resize', this.onResize);
+
+        if (this.gl) {
+             if (this.program) this.gl.deleteProgram(this.program);
+             // Assuming vertex/fragment shaders were deleted after linking,
+             // but if not, they'd need cleanup here too.
+             // Buffers/Textures also need cleanup if created and stored.
+             const buffer = this.gl.getParameter(this.gl.ARRAY_BUFFER_BINDING); // Example buffer cleanup
+             if(buffer) this.gl.deleteBuffer(buffer);
+        }
+
+        if (this.canvas && this.canvas.parentNode) {
+            this.canvas.parentNode.removeChild(this.canvas);
+        }
+        this.gl = null;
+        this.program = null;
+        this.canvas = null;
+        this.container = null;
+        this.initialized = false;
+        console.log("FireShader destroyed.");
     }
 }
 
@@ -222,12 +322,27 @@ class FireShader {
 document.addEventListener('DOMContentLoaded', () => {
     const fireContainer = document.querySelector('.fire-container');
     if (fireContainer) {
-        // First remove existing fire layers
-        while (fireContainer.firstChild) {
-            fireContainer.removeChild(fireContainer.firstChild);
-        }
-        
+        // Remove existing non-canvas children from the container if any CSS layers exist
+        // (The provided CSS layers should be removed in the CSS file, but this adds robustness)
+         Array.from(fireContainer.children).forEach(child => {
+             if (child.tagName !== 'CANVAS') {
+                 fireContainer.removeChild(child);
+             }
+         });
+
+
         // Create WebGL-based fire effect
-        new FireShader(fireContainer);
+        // Check if a canvas already exists from a previous run (e.g., live update)
+        if (!fireContainer.querySelector('canvas')) {
+            console.log("Initializing new FireShader...");
+             new FireShader(fireContainer);
+        } else {
+             console.log("Canvas already exists in container, skipping FireShader re-initialization.");
+             // Potential issue: If the existing canvas is from a broken shader,
+             // this won't replace it. A more robust solution might manage the instance.
+        }
+
+    } else {
+        console.error("Fire container element not found!");
     }
 });
