@@ -44,8 +44,8 @@ body {
 .doom-title {
     /* Apply the custom font */
     font-family: 'AmazDooM', sans-serif; /* Use custom font with fallback */
-    /* Adjusted font size for larger/stretched appearance */
-    font-size: 528px; /* Increased font size by 2x (264 * 2) */
+    /* Increased font size by 2x from previous 264px */
+    font-size: 528px;
     font-weight: bold;
     margin: 50px 0 40px 0; /* Adjust bottom margin to allow buttons to show */
     /* Enhanced gradient adjusted to match image reference */
@@ -56,17 +56,32 @@ body {
     -webkit-text-fill-color: transparent;
     text-fill-color: transparent;
 
-    /* Remove text stroke */
-    /* -webkit-text-stroke: 2px black; */
-
-    /* Keep only the main dark offset shadow */
+    /* Enhanced dark outline for definition */
     text-shadow:
-        4px 4px 0 #000;
+        4px 4px 0 #000,
+         -4px -px 0 #000 ,
+         4px -4px  0 #000,
+       4px 4px 0 #000000000;
 
     /* Make letters smooshed closer */
     letter-spacing: -15px; /* Adjust as needed */
-    line-height: 0.7; /* Corrected typo */
-    text-transform: uppercase; /* Corrected typo */
+    line-height: 0.7; /* Fixed typo 'linheight' to 'line-height' */
+    text-transform: uppercase; /* Fixed typo 'texttransform' to 'text-transform' */
+
+    /* Remove text stroke as requested */
+    /* -webkit-text-stroke: 2px black; */
+    
+    /* Keep existing text shadows for fallback */
+    text-shadow:
+        4px 4px 0 #000,
+        -4px -px 0 #000,
+        4px -4px 0 #000,
+        -4px -4px 0 #000000,
+         /* Additional shadows for better coverage */
+        0 -2px0 #000,
+        0 4px0 #000,
+        -4px0 0 #000,
+       -4px0 0 #000;
 }
 
 .id-software {
@@ -80,8 +95,9 @@ body {
 /* Add responsive adjustments */
 @media (max-width: 768px) {
     .doom-title {
-        font-size: 336px; /* Adjust font size by 2x for smaller screens (168 * 2) */
-        letter-spacing: -10px; /* Adjust spacing for smaller screens */
+        /* Increased tablet font size by 2x from previous 168px */
+        font-size: 336px;
+        letter-spacing: -7px; /* Adjust spacing for smaller screens */
          margin: 30px 0 30px 0; /* Adjust bottom margin */
     }
     .id-software {
@@ -93,9 +109,10 @@ body {
 
 @media (max-width: 480px) {
     .doom-title {
-        font-size: 240px; /* Further adjust by 2x for very small screens (120 * 2) */
+        /* Increased mobile font size by 2x from previous 120px */
+        font-size: 240px;
         margin-top: 20px; /* Keep space */
-        letter-spacing: -8px; /* Adjust spacing */
+        letter-spacing: -5px; /* Adjust spacing */
         margin: 20px 0 20px 0; /* Adjust bottom margin */
     }
 }
