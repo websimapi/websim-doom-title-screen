@@ -70,12 +70,10 @@ body {
     text-fill-color: transparent;
     /* Prevent pseudo-element logic, styling spans instead */
     position: relative;
+    /* Ensure no extra space between inline-block spans */
 
-    /* Use flexbox to control spacing between spans */
-    display: flex; /* Change from inline-block */
-    justify-content: center; /* Center the letter spans */
-    gap: 2px; /* Add a small gap between the letter spans */
-
+    /* Make children inline-block to avoid vertical issues */
+    display: inline-block; /* Or flex with individual span control */
     /* Removed explicit line-height to allow browser to use font metrics */
     /* line-height: 1; */
     white-space: nowrap; /* Prevent letters from wrapping */
@@ -84,16 +82,28 @@ body {
 /* Style for the 'D' and first 'o' parts */
 .doom-title-d, .doom-title-o1 {
     font-family: 'AmazDooM', sans-serif; /* Use the left font */
-    /* Removed margin and display inline-block as flexbox handles layout */
+    display: inline-block; /* Ensure it behaves correctly with widths/margins */
+    /* Removed letter-spacing as margin is now used */
+    margin-left: 0; /* Keep this to reset default */
+    /* Spacing handled by margin-right below */
 }
 
 /* Style for the second 'o' and 'M' parts */
 .doom-title-o2, .doom-title-m {
     font-family: 'AmazDooMRight', sans-serif; /* Use the right font */
-    /* Removed margin and display inline-block as flexbox handles layout */
+    display: inline-block; /* Ensure it behaves correctly */
+    /* Removed letter-spacing as margin is now used */
+    margin-left: 0; /* Reset default */
+    /* Spacing handled by margin-right below */
 }
 
-/* Add specific margin between the first 'o' and the second 'o' - REMOVE THIS SECTION */
+/* Add specific margin between the spans */
+/* Applying 1px margin to the right of D, o1, and o2 to create 1px space between letters */
+.doom-title-d,
+.doom-title-o1,
+.doom-title-o2 {
+    margin-right: 1px; /* Add 1px margin to the right to create space between letters */
+}
 
 
 /* Add responsive adjustments */
@@ -104,10 +114,19 @@ body {
          margin-bottom: 0;
          /* Add padding for smaller screens */
          padding: 5px; /* Added padding */
-         /* Keep the gap consistent */
-         gap: 2px;
     }
-    /* Remove span margin adjustments in media query */
+    /* Apply spacing adjustments to individual spans */
+    .doom-title-d, .doom-title-o1, .doom-title-o2, .doom-title-m {
+         /* Removed letter-spacing */
+         margin-left: 0; /* Reset default */
+         /* Spacing handled by margin-right below */
+    }
+    /* Apply 1px margin-right for spacing between letters on smaller screens */
+    .doom-title-d,
+    .doom-title-o1,
+    .doom-title-o2 {
+         margin-right: 1px; /* Consistent 1px margin on smaller screens */
+    }
 }
 
 @media (max-width: 480px) {
@@ -117,8 +136,17 @@ body {
         margin-bottom: 0;
          /* Add padding for smallest screens */
          padding: 3px; /* Added padding */
-         /* Keep the gap consistent */
-         gap: 2px;
     }
-    /* Remove span margin adjustments in media query */
+    /* Apply spacing adjustments to individual spans */
+     .doom-title-d, .doom-title-o1, .doom-title-o2, .doom-title-m {
+         /* Removed letter-spacing */
+         margin-left: 0; /* Reset default */
+         /* Spacing handled by margin-right below */
+     }
+     /* Apply 1px margin-right for spacing between letters on smallest screens */
+     .doom-title-d,
+     .doom-title-o1,
+     .doom-title-o2 {
+         margin-right: 1px; /* Consistent 1px margin on smallest screens */
+     }
 }
