@@ -1,27 +1,19 @@
 body {
     margin: 0;
-    /* Add positioning and overflow hiding for fire effect */
-    position: relative; /* Ensure body is positioned for absolute/fixed children */
-
+    position: relative;
     /* Add the new background image */
     background-image: url('/doom_background.png');
     background-size: cover; /* Cover the entire viewport */
-    /* background-position: center; /* Center the image */
-    /* Adjust background-position based on user request */
-    background-position: center 150px; /* Shift the image down by 150px (interpreting "shift down 200px" and "stretch top 50px up" as a net downward shift) */
+    /* Let background-size: cover and default center positioning handle it */
     background-repeat: no-repeat; /* Prevent tiling */
     background-attachment: fixed; /* Optional: Makes background scroll with content */
 
     font-family: sans-serif; /* Generic fallback font */
     color: white;
-    /* Remove min-height: 100vh as it interacts poorly with large padding-bottom */
-    /* min-height: 100vh; */
     /* Prevent all scrolling */
     overflow: hidden;
 
-    /* Add some top padding to ensure content isn't right at the edge */
-    padding-top: 30px; /* Adjust as needed to position content lower */
-    padding-bottom: 50vh; /* Add padding to ensure title is above fire area */
+    /* Remove padding-top and padding-bottom */
     box-sizing: border-box; /* Include padding in element's total height */
 }
 
@@ -90,10 +82,11 @@ body::before {
     /* flex-shrink: 0; */
      z-index: 10; /* Ensure title/buttons are above fire and gradient overlay */
      /* Ensure title container is in the normal flow */
-     margin-top: 0; /* Reset potential default margin */
-     margin-bottom: 0; /* Reset potential default margin */
-     /* Remove padding-top from title-container as body already has it */
+     /* Removed padding-top from title-container as body already has it */
      /* padding-top: 30px; */
+     /* Add margin-top to position title below fog region */
+     margin-top: 30px; /* Adjust as needed */
+     margin-bottom: 0; /* Reset potential default margin */
 }
 
 .doom-title {
@@ -149,6 +142,7 @@ body::before {
     pointer-events: none; /* Allow clicks/interactions to pass through */
     overflow: hidden; /* Clip any fog elements that go beyond the container */
     display: block; /* Ensure it takes up space */
+    background: transparent; /* Ensure transparency to see background body */
 }
 
 

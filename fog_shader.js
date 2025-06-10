@@ -63,12 +63,7 @@ const fogShaderFragment = `
 
     void main() {
         vec2 uv = vUv;
-        uv.y = 1.0 - uv.y; // Flip Y so 0 is bottom, 1 is top
-
-        // Adjust UVs to focus the effect at the top
-        // Map the container's height to the effective area of the noise
-        float fogHeight = resolution.y; // Use container height
-        float uvYScaled = uv.y * (fogHeight / resolution.y); // Scale UV.y if needed
+        uv.y = 1.0 - uv.y; // Flip Y so 0 is bottom, 1 is top of container
 
         // Animate noise
         float speed = 0.1; // Slower speed for fog
@@ -86,15 +81,16 @@ const fogShaderFragment = `
         float fogDensity = (noise + 1.0) * 0.5;
 
         // Shape the fog density based on vertical position
-        // Make it denser at the top and fade out towards the bottom
-        float fadeOutFactor = smoothstep(0.0, 0.8, uv.y); // Fade out as uv.y goes from 0 to 0.8 (bottom to near top)
-        fadeOutFactor = 1.0 - fadeOutFactor; // Invert so it's 1 at bottom, 0 near top
+        // Make it denser at the top (uv.y = 1) and fade out towards the bottom (uv.y = 0)
+        // Use smoothstep to control the fade range. Fade from uv.y = 0.8 down to uv.y = 0.2 within the container.
+        float verticalFade = smoothstep(0.2, 0.8, uv.y); // 0 at bottom (0.2), 1 at top (0.8)
+
 
         // Apply a curve to the fog density to make it thicker
         fogDensity = pow(fogDensity, 1.5); // Adjust power for thicker or thinner base fog
 
         // Combine noise density with vertical fade
-        float finalDensity = fogDensity * fadeOutFactor;
+        float finalDensity = fogDensity * verticalFade;
 
         // Clamp density
         finalDensity = clamp(finalDensity, 0.0, 1.0);
