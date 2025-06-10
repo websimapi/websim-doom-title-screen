@@ -49,8 +49,10 @@
 .main-menu button:hover {
     background-color: #ff0000; /* Bright red on hover */
     border-color: #ffffff; /* White border on hover */
-    /* Optional: Make the shader slightly faster or change */
-    animation-duration: 3s;
+    box-shadow: 6px 6px 0 #000; /* Kept original box shadow on hover for clarity */
+    /* Apply faster animation duration to the first layer (text-shader), keep the second layer duration (shine-effect) */
+    /* Use multiple values for animation-duration matching the order in the animation shorthand */
+    animation-duration: 3s, inherit; /* Speed up text-shader, inherit shine-effect duration */
 }
 
 .main-menu button:active {
