@@ -77,7 +77,8 @@ const fogShaderFragment = `
 
         // Combine multiple noise octaves for detail
         vec3 p = vec3(uv * scale, timeFactor);
-        float noise = snoise(p) * 0.5;
+        // Increased base noise influence for stronger effect
+        float noise = snoise(p) * 0.8; // Increased from 0.5
         noise += snoise(p * 2.0 + vec3(timeFactor * 0.5, 0.0, 0.0)) * 0.25; // Add some horizontal movement
         noise += snoise(p * 4.0 - vec3(timeFactor * 0.2, 0.0, 0.0)) * 0.125; // Add some horizontal movement
         noise += snoise(p * 0.5 + vec3(0.0, timeFactor * 0.1, 0.0)) * 0.125; // Larger scale vertical movement
@@ -91,7 +92,8 @@ const fogShaderFragment = `
         fadeOutFactor = 1.0 - fadeOutFactor; // Invert so it's 1 at bottom, 0 near top
 
         // Apply a curve to the fog density to make it thicker
-        fogDensity = pow(fogDensity, 1.5); // Adjust power for thicker or thinner base fog
+        // Reduced exponent for a higher base density
+        fogDensity = pow(fogDensity, 1.2); // Adjusted from 1.5
 
         // Combine noise density with vertical fade
         float finalDensity = fogDensity * fadeOutFactor;
