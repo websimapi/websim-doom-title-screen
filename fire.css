@@ -5,7 +5,7 @@
     bottom: 0; /* Stick to the bottom */
     left: 0;
     width: 100%; /* Cover the full width */
-    height: 60vh; /* Increased height to allow fire to go up more */
+    height: 50vh; /* Cover the bottom half of the viewport height */
     z-index: 1; /* Place it above the background but below the title/buttons */
     pointer-events: none; /* Allow clicks/interactions to pass through */
     overflow: hidden; /* Clip any fire elements that go beyond the container */
@@ -21,164 +21,132 @@
     bottom: 0;
     left: -10%; /* Extend beyond left edge */
     width: 120%; /* Extend beyond right edge */
-    height: 100%; /* Relative to container height */
-    background-size: 100% 300%; /* Increased gradient height for more vertical movement */
+    height: 100%;
+    /* Adjust background size for vertical gradient movement */
+    background-size: 100% 300%; /* Make gradient much taller for more vertical movement */
     /* Default opacity and blend mode */
     opacity: 0.7;
     mix-blend-mode: screen; /* Can experiment with blend modes, 'screen' often works well for additive glow */
 }
 
 /* Specific styles for each layer */
+/* Using linear gradients with sharper color stops for a more 'retro' banded look */
 .fire-layer:nth-child(1) {
-    background: radial-gradient(ellipse at center bottom, rgba(255, 200, 0, 0.8) 0%, rgba(255, 100, 0, 0.6) 30%, rgba(180, 30, 0, 0.4) 60%, rgba(0, 0, 0, 0) 80%);
-    animation: fire-anim-1 10s infinite ease-in-out;
+    background: linear-gradient(to bottom,
+        rgba(255, 200, 0, 0) 0%,       /* Transparent top */
+        rgba(255, 150, 0, 0.2) 20%,    /* Faint orange */
+        rgba(200, 50, 0, 0.5) 50%,     /* Red-orange */
+        rgba(100, 10, 0, 0.7) 80%,     /* Dark red */
+        rgba(50, 0, 0, 0.8) 100%       /* Very dark red base */
+    );
+    animation: fire-anim-1 8s infinite ease-in-out; /* Adjusted duration */
     opacity: 0.9;
 }
 
 .fire-layer:nth-child(2) {
-    background: radial-gradient(ellipse at center bottom, rgba(255, 150, 0, 0.7) 0%, rgba(255, 50, 0, 0.5) 40%, rgba(150, 20, 0, 0.3) 70%, rgba(0, 0, 0, 0) 90%);
-    animation: fire-anim-2 12s infinite ease-in-out reverse;
+    background: linear-gradient(to bottom,
+        rgba(255, 255, 0, 0) 0%,       /* Transparent top */
+        rgba(255, 200, 0, 0.3) 30%,    /* Yellow-orange */
+        rgba(255, 100, 0, 0.6) 60%,    /* Orange */
+        rgba(150, 30, 0, 0.8) 90%,     /* Red */
+        rgba(100, 10, 0, 0.9) 100%     /* Dark red base */
+    );
+    animation: fire-anim-2 10s infinite ease-in-out reverse; /* Adjusted duration */
     opacity: 0.8;
-    /* Add subtle horizontal shift */
-    transform: translateX(5%);
+    transform: translateX(5%); /* Keep subtle horizontal shift */
 }
 
 .fire-layer:nth-child(3) {
-    background: radial-gradient(ellipse at center bottom, rgba(255, 100, 0, 0.6) 0%, rgba(200, 30, 0, 0.4) 50%, rgba(100, 10, 0, 0.2) 80%, rgba(0, 0, 0, 0) 100%);
-    animation: fire-anim-3 8s infinite linear; /* Linear for a more constant flicker feel */
+    background: linear-gradient(to bottom,
+        rgba(255, 255, 255, 0) 0%,     /* Transparent top */
+        rgba(255, 255, 100, 0.5) 40%,  /* Bright yellow */
+        rgba(255, 150, 0, 0.7) 70%,    /* Orange */
+        rgba(200, 50, 0, 0.9) 100%     /* Red-orange base */
+    );
+    animation: fire-anim-3 7s infinite linear; /* Adjusted duration, linear for flicker */
     opacity: 0.6;
-    /* Add subtle horizontal shift */
-    transform: translateX(-8%);
+    transform: translateX(-8%); /* Keep subtle horizontal shift */
 }
 
 .fire-layer:nth-child(4) {
-    background: radial-gradient(ellipse at center bottom, rgba(255, 50, 0, 0.5) 0%, rgba(150, 20, 0, 0.3) 60%, rgba(50, 5, 0, 0.1) 90%, rgba(0, 0, 0, 0) 100%);
+    background: linear-gradient(to bottom,
+        rgba(255, 255, 255, 0) 0%,     /* Transparent top */
+        rgba(255, 255, 200, 0.6) 50%,  /* Very bright yellow */
+        rgba(255, 200, 0, 0.8) 80%,    /* Yellow-orange */
+        rgba(255, 100, 0, 0.9) 100%    /* Orange base */
+    );
      animation: fire-anim-4 9s infinite ease-in-out;
      opacity: 0.5;
-     /* Add subtle horizontal shift */
-     transform: translateX(10%);
-}
-
-/* Added layers for more detail */
-.fire-layer:nth-child(5) {
-    background: radial-gradient(ellipse at center bottom, rgba(255, 70, 0, 0.4) 0%, rgba(100, 10, 0, 0.2) 70%, rgba(0, 0, 0, 0) 100%);
-    animation: fire-anim-5 7s infinite ease-in-out;
-    opacity: 0.4;
-    transform: translateX(-3%) scale(0.9, 1.1);
-}
-
-.fire-layer:nth-child(6) {
-    background: radial-gradient(ellipse at center bottom, rgba(255, 30, 0, 0.3) 0%, rgba(80, 5, 0, 0.1) 80%, rgba(0, 0, 0, 0) 100%);
-    animation: fire-anim-6 11s infinite linear reverse;
-    opacity: 0.3;
-    transform: translateX(8%) scale(1.1, 0.9);
+     transform: translateX(10%); /* Keep subtle horizontal shift */
 }
 
 
-/* Keyframes for the fire layers - increased vertical movement */
+/* Keyframes for the fire layers - slightly adjusted for steeper movement/flicker */
+/* Background position moves the vertical gradient up */
 @keyframes fire-anim-1 {
     0% {
         transform: scale(1, 1) translateY(0) translateX(0);
-        background-position: 50% 0%;
+        background-position: 50% 100%; /* Start gradient at the bottom */
     }
     50% {
-        /* Increased translateY for more upward movement */
-        transform: scale(1.05, 0.98) translateY(-10%) translateX(2%);
-        background-position: 50% 100%; /* Ensure gradient moves up fully */
+        transform: scale(1.03, 0.97) translateY(2%) translateX(1%); /* Subtle squash/stretch */
+        background-position: 50% 0%; /* Move gradient upwards */
     }
     100% {
         transform: scale(1, 1) translateY(0) translateX(0);
-        background-position: 50% 0%;
+        background-position: 50% 100%;
     }
 }
 
 @keyframes fire-anim-2 {
      0% {
-        transform: scale(0.98, 1.02) translateY(0) translateX(0);
-        background-position: 50% 100%;
+        transform: scale(0.97, 1.03) translateY(0) translateX(0);
+        background-position: 50% 0%; /* Start gradient upwards */
     }
     50% {
-        /* Increased translateY for more upward movement */
-        transform: scale(1, 1) translateY(-12%) translateX(-3%);
-         background-position: 50% 0%; /* Ensure gradient moves up fully */
+        transform: scale(1, 1) translateY(-3%) translateX(-2%); /* Subtle stretch/squash */
+         background-position: 50% 100%; /* Move gradient downwards */
     }
     100% {
-        transform: scale(0.98, 1.02) translateY(0) translateX(0);
-         background-position: 50% 100%;
+        transform: scale(0.97, 1.03) translateY(0) translateX(0);
+         background-position: 50% 0%;
     }
 }
 
 @keyframes fire-anim-3 {
      0% {
-        transform: scale(1.02, 0.95) translateY(0) translateX(0);
-        background-position: 50% 50%;
+        transform: scale(1.01, 0.98) translateY(0) translateX(0);
+        background-position: 50% 50%; /* Start mid-gradient */
     }
     25% {
-        /* Increased translateY */
-        transform: scale(1, 1) translateY(-8%) translateX(4%);
-         background-position: 50% 0%;
+        transform: scale(1, 1) translateY(1%) translateX(2%);
+         background-position: 50% 0%; /* Move gradient upwards */
     }
     50% {
-        /* Increased translateY */
-        transform: scale(0.98, 1.05) translateY(-10%) translateX(0);
-         background-position: 50% 100%;
+        transform: scale(0.99, 1.01) translateY(-1%) translateX(0);
+         background-position: 50% 100%; /* Move gradient downwards */
     }
      75% {
-        /* Increased translateY */
-        transform: scale(1, 1) translateY(-7%) translateX(-4%);
-         background-position: 50% 0%;
+        transform: scale(1, 1) translateY(0.5%) translateX(-2%);
+         background-position: 50% 0%; /* Move gradient upwards */
     }
     100% {
-        transform: scale(1.02, 0.95) translateY(0) translateX(0);
+        transform: scale(1.01, 0.98) translateY(0) translateX(0);
          background-position: 50% 50%;
     }
 }
 
 @keyframes fire-anim-4 {
     0% {
-        transform: scale(1.05, 0.9) translateY(0) translateX(0);
-        background-position: 50% 20%;
+        transform: scale(1.02, 0.95) translateY(0) translateX(0);
+        background-position: 50% 80%; /* Start lower in gradient */
     }
      50% {
-        /* Increased translateY for more upward movement */
-        transform: scale(1, 1.05) translateY(-15%) translateX(5%);
+        transform: scale(1, 1.02) translateY(-5%) translateX(3%);
+        background-position: 50% 20%; /* Move gradient upwards */
+    }
+    100% {
+        transform: scale(1.02, 0.95) translateY(0) translateX(0);
         background-position: 50% 80%;
-    }
-    100% {
-        transform: scale(1.05, 0.9) translateY(0) translateX(0);
-        background-position: 50% 20%;
-    }
-}
-
-/* Keyframes for added layers */
-@keyframes fire-anim-5 {
-    0% {
-        transform: scale(0.9, 1.1) translateY(0) translateX(-3%);
-        background-position: 50% 0%;
-    }
-    50% {
-         /* Increased translateY */
-        transform: scale(1, 1) translateY(-11%) translateX(0%);
-        background-position: 50% 100%;
-    }
-     100% {
-        transform: scale(0.9, 1.1) translateY(0) translateX(-3%);
-        background-position: 50% 0%;
-    }
-}
-
-@keyframes fire-anim-6 {
-     0% {
-        transform: scale(1.1, 0.9) translateY(0) translateX(8%);
-        background-position: 50% 100%;
-    }
-    50% {
-         /* Increased translateY */
-        transform: scale(1, 1) translateY(-13%) translateX(0%);
-        background-position: 50% 0%;
-    }
-    100% {
-        transform: scale(1.1, 0.9) translateY(0) translateX(8%);
-        background-position: 50% 100%;
     }
 }
