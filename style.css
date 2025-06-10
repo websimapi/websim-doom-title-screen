@@ -15,6 +15,14 @@ body {
     /* position: relative; Moved to top */
 }
 
+/* Define the custom font */
+@font-face {
+    font-family: 'AmazDooM';
+    src: url('/AmazDooMLeft.ttf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+}
+
 @keyframes background-pulse {
     0% { background-position: 0% 0%; }
     50% { background-position: 0% 100%; }
@@ -33,88 +41,48 @@ body {
     flex-shrink: 0;
 }
 
-.doom-word {
-  display: flex;
-  justify-content: center; /* Center the word */
-  align-items: flex-end; /* Align letters to the bottom (baseline-like) */
-  /*gap: 0.1em;*/ /* Removed gap, control spacing with letter position/width */
-  margin-bottom: 40px; /* Space below the title word */
-}
+.doom-title {
+    /* Apply the custom font */
+    font-family: 'AmazDooM', sans-serif; /* Use custom font with fallback */
+    /* Adjusted font size for larger/stretched appearance */
+    font-size: 264px; /* Increased font size by 1.2x (220 * 1.2) */
+    font-weight: bold;
+    margin: 50px 0 40px 0; /* Adjust bottom margin to allow buttons to show */
+    /* Enhanced gradient adjusted to match image reference */
+    /* Refined gradient based on image: Darker blue/purple at top, brighter gold/yellow/white at bottom */
+    background: linear-gradient(to bottom, #1a0033, #3a1e8e, #6b45fb, #ffc300, #ffff00, #ffffff);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-fill-color: transparent;
 
-.doom-letter {
-  position: relative;
-  display: inline-block;
-  /* Adjust width and height based on desired letter size */
-  /* These are starting points, might need tweaking based on font metrics */
-  width: 120px; /* Adjust width for 264px font size */
-  height: 240px; /* Adjust height */
-  overflow: hidden; /* Hide parts of letters that spill over */
-  line-height: 1; /* Ensure line height doesn't add extra space */
-  margin: 0 -10px; /* Negative margin to bring letters closer */
-  /* Add slight transform to replicate DOOM logo tilt if desired */
-  /* transform: skewX(-6deg); */
-}
+    /* Enhanced dark outline for definition */
+    text-shadow:
+        4px 4px 0 #000,
+         -4px -px 0 #000 ,
+         4px -4px  0 #000,
+       4px 4px 0 #000000000;
 
-.doom-letter span {
-    position: absolute;
-    top: 0;
-    left: 0;
-    /* Apply size based on desired final appearance */
-    font-size: 264px;
-    line-height: 1;
-    /* Disable user selection */
-    user-select: none;
-    -webkit-user-select: none;
-    -ms-user-select: none;
-}
+    /* Make letters smooshed closer */
+    letter-spacing: -15px; /* Adjust as needed */
+    linheight: 0.7;
+    texttransform: uppercase;
 
-/* Styles for the outline layer */
-.doom-letter .outline-left,
-.doom-letter .outline-right {
-    color: black; /* Solid black for outline */
-    /* Use the outline font */
+    /* Add text stroke */
+    -webkit-text-stroke: 2px black;
+    
+    /* Keep existing text shadows for fallback */
+    text-shadow:
+        4px 4px 0 #000,
+        -4px -px 0 #000,
+        4px -4px 0 #000,
+        -4px -4px 0 #000000,
+         /* Additional shadows for better coverage */
+        0 -2px0 #000,
+        0 4px0 #000,
+        -4px0 0 #000,
+       -4px0 0 #000;
 }
-.doom-letter .outline-left {
-    font-family: 'DoomLeftOutline';
-}
-.doom-letter .outline-right {
-    font-family: 'DoomRightOutline';
-}
-
-
-/* Styles for the fill layer */
-.doom-letter .left,
-.doom-letter .right {
-  /* Apply the gradient background */
-  background: linear-gradient(to bottom, #1a0033, #3a1e8e, #6b45fb, #ffc300, #ffff00, #ffffff);
-  /* Set background size larger than character area for animation */
-  background-size: 100% 200%; /* Increased height */
-  /* Clip the background to the text shape */
-  -webkit-background-clip: text;
-  background-clip: text;
-  /* Make the text itself transparent */
-  -webkit-text-fill-color: transparent;
-  text-fill-color: transparent;
-  /* Apply animation */
-  animation: text-shader 8s linear infinite; /* Adjust speed */
-    z-index: 1; /* Ensure fill is above outline */
-}
-
-/* Keyframes for the shader animation (move background position vertically) */
-@keyframes text-shader {
-    0% { background-position: 0% 0%; }
-    100% { background-position: 0% 100%; } /* Move background down */
-}
-
-
-.doom-letter .left {
-  font-family: 'DoomLeft';
-}
-
-.doom-letter .right {
-  font-family: 'DoomRight';
-}
-
 
 .id-software {
     position: absolute;
@@ -122,20 +90,15 @@ body {
     right: 20px;
     font-size: 14px;
     color: rgba(255, 255, 255, 0.7); /* Slightly translucent */
-    z-index: 20; /* Ensure it's above fire and buttons */
 }
 
 /* Add responsive adjustments */
 @media (max-width: 768px) {
-    .doom-letter {
-        width: 70px; /* Adjust width */
-        height: 150px; /* Adjust height */
-         margin: 0 -5px; /* Adjust margin */
+    .doom-title {
+        font-size: 168px; /* Adjust font size by 1.2x for smaller screens (140 * 1.2) */
+        letter-spacing: -7px; /* Adjust spacing for smaller screens */
+         margin: 30px 0 30px 0; /* Adjust bottom margin */
     }
-    .doom-letter span {
-         font-size: 168px; /* Adjust font size */
-    }
-
     .id-software {
         bottom: 10px;
         right: 10px;
@@ -144,12 +107,10 @@ body {
 }
 
 @media (max-width: 480px) {
-     .doom-letter {
-        width: 50px; /* Adjust width */
-        height: 105px; /* Adjust height */
-         margin: 0 -3px; /* Adjust margin */
-    }
-    .doom-letter span {
-        font-size: 120px; /* Adjust font size */
+    .doom-title {
+        font-size: 120px; /* Further adjust by 1.2x for very small screens (100 * 1.2) */
+        margin-top: 20px; /* Keep space */
+        letter-spacing: -5px; /* Adjust spacing */
+        margin: 20px 0 20px 0; /* Adjust bottom margin */
     }
 }
