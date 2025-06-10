@@ -42,15 +42,34 @@ body::before {
     /* Ensure it's below title/buttons but above fire/background image */
     z-index: 5;
     pointer-events: none; /* Allow clicks to pass through */
-    /* Add the gradient overlay from dark red to transparent */
+    /* Update the gradient overlay to be flame red/orange */
     background: linear-gradient(to bottom,
-        #3a0301 0%, /* Dark reddish-brown at the very top */
-        rgba(58, 3, 1, 0.8) 100px, /* Slightly less opaque */
-        rgba(58, 3, 1, 0.0) 400px /* Fully transparent further down */
+        rgba(0, 0, 0, 0.8) 0%, /* Dark/black at very top */
+        rgba(139, 0, 0, 0.9) 10%, /* Dark Red */
+        rgba(255, 0, 0, 0.8) 30%, /* Bright Red */
+        rgba(255, 69, 0, 0.7) 50%, /* Orange Red */
+        rgba(255, 140, 0, 0.6) 70%, /* Dark Orange */
+        rgba(255, 165, 0, 0.4) 85%, /* Orange */
+        rgba(255, 215, 0, 0.2) 95%, /* Gold */
+        rgba(0, 0, 0, 0.0) 100% /* Transparent at bottom */
     );
+    /* Make background size larger to allow animation */
+    background-size: 100% 200%;
     /* Ensure it doesn't repeat */
     background-repeat: no-repeat;
+    /* Add blur filter */
+    filter: blur(4px); /* Adjust blur amount */
+    /* Add animation */
+    animation: flame-overlay-pulse 15s infinite ease-in-out;
 }
+
+/* Keyframes for the flame overlay animation */
+@keyframes flame-overlay-pulse {
+    0% { background-position-y: 0%; }
+    50% { background-position-y: 100%; }
+    100% { background-position-y: 0%; }
+}
+
 
 /* Define the custom font */
 @font-face {
@@ -158,33 +177,32 @@ body::before {
     /* Adjust gradient height on smaller screens */
     body::before {
         height: 250px; /* Smaller height for gradient overlay */
-        background: linear-gradient(to bottom,
-            #3a0301 0%,
-            rgba(58, 3, 1, 0.8) 50px,
-            rgba(58, 3, 1, 0.0) 250px
+         background: linear-gradient(to bottom,
+            rgba(0, 0, 0, 0.8) 0%,
+            rgba(139, 0, 0, 0.9) 15%,
+            rgba(255, 0, 0, 0.8) 40%,
+            rgba(255, 69, 0, 0.7) 65%,
+            rgba(255, 140, 0, 0.6) 80%,
+            rgba(255, 165, 0, 0.4) 90%,
+            rgba(0, 0, 0, 0.0) 100%
         );
+        filter: blur(3px); /* Slightly less blur */
+        animation-duration: 12s; /* Faster animation */
     }
 }
 
 @media (max-width: 480px) {
-    .doom-title {
-        font-size: 120px; /* Further adjust by 1.2x for very small screens (100 * 1.2) */
-        /* Remove specific margin from h1 in media queries */
-        margin-top: 0;
-        margin-bottom: 0;
-    }
-     .doom-title-do, .doom-title-om {
-         letter-spacing: -3px; /* Apply spacing to spans */
-          /* Adjusted margin for smallest screens */
-         margin-left: 3px;
-     }
-     /* Adjust gradient height on smallest screens */
      body::before {
-        height: 180px; /* Even smaller height for gradient overlay */
+        height: 180px; /* Even smaller height */
          background: linear-gradient(to bottom,
-            #3a0301 0%,
-            rgba(58, 3, 1, 0.8) 30px,
-            rgba(58, 3, 1, 0.0) 180px
+            rgba(0, 0, 0, 0.8) 0%,
+            rgba(139, 0, 0, 0.9) 20%,
+            rgba(255, 0, 0, 0.8) 45%,
+            rgba(255, 69, 0, 0.7) 70%,
+            rgba(255, 140, 0, 0.6) 85%,
+            rgba(0, 0, 0, 0.0) 100%
         );
+        filter: blur(2px); /* Even less blur */
+        animation-duration: 10s; /* Even faster animation */
      }
 }
