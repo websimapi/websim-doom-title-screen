@@ -47,15 +47,6 @@ function playSound(buffer) {
 
 // Wait for the DOM to be fully loaded before trying to find buttons
 document.addEventListener('DOMContentLoaded', () => {
-    // Check if the environment is likely Puppeteer/webdriver
-    if (navigator.webdriver) {
-        console.log("Puppeteer detected, hiding main menu.");
-        const mainMenu = document.querySelector('.main-menu');
-        if (mainMenu) {
-            mainMenu.classList.add('hidden-for-webdriver');
-        }
-    }
-
     // Use the onContextReady callback from music_player.js to
     // load sound effects and attach listeners *after* the audio context is created.
     onContextReady(async (activeAudioContext) => {
@@ -63,20 +54,24 @@ document.addEventListener('DOMContentLoaded', () => {
         // Load the hover sound using the active context instance
         buttonHoverBuffer = await loadSound(activeAudioContext, '/button_hover.mp3');
 
-        // Add hover listeners to buttons
-        // Only add listeners if the menu is NOT hidden for webdriver
-        const mainMenu = document.querySelector('.main-menu');
-        if (mainMenu && !mainMenu.classList.contains('hidden-for-webdriver')) {
-            const buttons = mainMenu.querySelectorAll('button');
-            buttons.forEach(button => {
-                button.addEventListener('mouseover', () => {
-                    // playSound itself checks if the context is running before playing
-                    playSound(buttonHoverBuffer);
-                });
-            });
-            console.log("Button hover listeners attached.");
-        } else {
-             console.log("Skipping button hover listeners, menu is hidden.");
+        // Detect if running in Puppeteer
+        // navigator.webdriver is a standard property indicating automation
+        if (navigator.webdriver) {
+            console.log("Puppeteer detected. Hiding menu buttons.");
+            const mainMenu = document.querySelector('.main-menu');
+            if (mainMenu) {
+                mainMenu.classList.add('puppeteer-hidden');
+            }
         }
+
+        // Add hover listeners to buttons
+        const buttons = document.querySelectorAll('.main-menu button');
+        buttons.forEach(button => {
+            button.addEventListener('mouseover', () => {
+                // playSound itself checks if the context is running before playing
+                playSound(buttonHoverBuffer);
+            });
+        });
+        console.log("Button hover listeners attached.");
     });
 });

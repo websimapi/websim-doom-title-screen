@@ -217,8 +217,3 @@ body::before {
      }
      */
 }
-
-/* Hide the main menu when the 'hidden-for-webdriver' class is present */
-.main-menu.hidden-for-webdriver {
-    display: none;
-}

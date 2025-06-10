@@ -61,3 +61,8 @@
     /* Optional: Pause or change animation on active */
     animation-play-state: paused;
 }
+
+/* Add rule to hide the menu if the puppeteer-hidden class is present */
+.main-menu.puppeteer-hidden {
+    display: none !important; /* Use !important to ensure this rule overrides the default flex display */
+}
