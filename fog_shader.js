@@ -100,11 +100,35 @@ const fogShaderFragment = `
         finalDensity = clamp(finalDensity, 0.0, 1.0);
 
 
-        // Define fog color (dark red/black)
-        vec3 fogColor = mix(vec3(0.05, 0.0, 0.0), vec3(0.2, 0.0, 0.0), finalDensity); // Mix black-ish to dark red
+        // Define fog color based on image and desired effect
+        // Base color (darker red-brown)
+        vec3 baseColor = vec3(0.25, 0.10, 0.09); // #401a18 approx
+
+        // Main fog color (like the image sample)
+        vec3 midColor = vec3(0.48, 0.20, 0.18); // #7a332f approx
+
+        // Bright color for the center highlight
+        vec3 brightColor = vec3(0.69, 0.25, 0.23); // #b0403a approx
+
+        // Mix base and main fog color based on density
+        vec3 color = mix(baseColor, midColor, finalDensity);
+
+        // Create a factor stronger near the horizontal center
+        // uv.x is 0 to 1. Center is 0.5. abs(uv.x - 0.5) is 0 at center, 0.5 at edges.
+        // (1.0 - abs(uv.x - 0.5) * 2.0) is 1 at center, 0 at edges.
+        // Pow makes it more peaked in the center.
+        float centerFactor = pow(1.0 - abs(uv.x - 0.5) * 2.0, 2.0);
+
+        // Determine how much the bright color influences the final color
+        // Stronger influence in the horizontal center AND in denser areas
+        float highlightInfluence = centerFactor * smoothstep(0.2, 0.8, finalDensity); // smoothstep ensures highlight is mainly in denser fog
+
+        // Mix the color towards the bright color based on the highlight influence
+        color = mix(color, brightColor, highlightInfluence * 0.8); // * 0.8 reduces overall highlight intensity
+
 
         // Output color and use finalDensity as alpha
-        gl_FragColor = vec4(fogColor, finalDensity);
+        gl_FragColor = vec4(color, finalDensity);
     }
 `;
 
