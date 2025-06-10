@@ -102,13 +102,13 @@ const fogShaderFragment = `
 
         // Define fog color based on image and desired effect
         // Base color (darker red-brown)
-        vec3 baseColor = vec3(0.25, 0.10, 0.09); // #401a18 approx
+        vec3 baseColor = vec3(0.35, 0.10, 0.09); // #401a18 approx
 
         // Main fog color (like the image sample)
-        vec3 midColor = vec3(0.48, 0.20, 0.18); // #7a332f approx
+        vec3 midColor = vec3(0.58, 0.20, 0.18); // #7a332f approx
 
         // Bright color for the center highlight
-        vec3 brightColor = vec3(0.69, 0.25, 0.23); // #b0403a approx
+        vec3 brightColor = vec3(0.79, 0.25, 0.23); // #b0403a approx
 
         // Mix base and main fog color based on density
         vec3 color = mix(baseColor, midColor, finalDensity);
