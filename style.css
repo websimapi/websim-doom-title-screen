@@ -96,10 +96,7 @@ body {
     margin-left: 0;
 }
 
-/* Add specific margin between the first 'o' and the second 'o' */
-.doom-title-o2 {
-    margin-left: 10px; /* Add a small positive margin between the two 'o's */
-}
+
 
 
 /* Add responsive adjustments */
