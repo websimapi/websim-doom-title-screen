@@ -175,7 +175,8 @@ body.is-automated .doom-title {
     /* Adjust margin/padding if needed for the new size */
     padding-top: 0;
     padding-bottom: 0;
-    margin-top: -50px; /* Adjust vertical position */
+    /* margin-top: -50px; */ /* Adjust vertical position */
+    margin-top: 25px; /* Move down by ~75px from -50px */
     margin-bottom: -50px;
 }
 
@@ -218,7 +219,8 @@ body.is-automated .doom-title-om {
     /* --- Automated Browser Styles for 768px --- */
     body.is-automated .doom-title {
          font-size: 250px; /* Make larger than normal 168px */
-         margin-top: -30px;
+         /* margin-top: -30px; */
+         margin-top: 45px; /* Move down by ~75px from -30px */
          margin-bottom: -30px;
     }
     body.is-automated .doom-title-do,
@@ -251,7 +253,8 @@ body.is-automated .doom-title-om {
     /* --- Automated Browser Styles for 480px --- */
     body.is-automated .doom-title {
          font-size: 180px; /* Make larger than normal 120px */
-         margin-top: -20px;
+         /* margin-top: -20px; */
+         margin-top: 55px; /* Move down by ~75px from -20px */
          margin-bottom: -20px;
     }
      body.is-automated .doom-title-do,
