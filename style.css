@@ -2,7 +2,6 @@ body {
     margin: 0;
     /* Add positioning and overflow hiding for fire effect */
     position: relative; /* Ensure body is positioned for absolute/fixed children */
-    /* Background gradient remains but will be mostly hidden by the full-screen image */
     background: linear-gradient(to bottom, #3a0301, #7c0303, #a80502, #7c0303, #3a0301); /* Fiery gradient */
     background-size: 100% 200%; /* Make gradient taller for potential subtle animation */
     animation: background-pulse 15s infinite ease-in-out;
@@ -15,19 +14,6 @@ body {
     padding-top: 30px; /* Adjust as needed to position content lower */
     padding-bottom: 50vh; /* Add padding to ensure title is above fire area */
     box-sizing: border-box; /* Include padding in element's total height */
-}
-
-/* Style for the background image */
-.background-image {
-    position: fixed; /* Fix to the viewport */
-    top: 0;
-    left: 0;
-    width: 100%; /* Cover full width */
-    height: 100%; /* Cover full height */
-    object-fit: cover; /* Ensure image covers the container without distortion */
-    z-index: 0; /* Place behind other content (fire has z-index 1, title/buttons z-index 10) */
-    /* Optional: Add filters like brightness, contrast, or hue-rotate to make it fit the theme */
-    filter: brightness(0.6) contrast(1.2) hue-rotate(10deg); /* Example filters */
 }
 
 /* Define the custom font */
@@ -59,7 +45,7 @@ body {
     box-sizing: border-box;
     /* Remove flex-shrink property as body is no longer a flex container */
     /* flex-shrink: 0; */
-     z-index: 10; /* Ensure title/buttons are above fire and background image */
+     z-index: 10; /* Ensure title/buttons are above fire */
      /* Ensure title container is in the normal flow */
      margin-top: 0; /* Reset potential default margin */
      margin-bottom: 0; /* Reset potential default margin */
