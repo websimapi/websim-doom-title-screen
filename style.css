@@ -2,18 +2,13 @@ body {
     margin: 0;
     /* Add positioning and overflow hiding for fire effect */
     position: relative; /* Ensure body is positioned for absolute/fixed children */
-    /* Remove the old gradient background */
-    /* background: linear-gradient(to bottom, #3a0301, #7c0303, #a80502, #7c0303, #3a0301); */
-    /* Remove the old gradient background size and animation */
-    /* background-size: 100% 200%; */
-    /* animation: background-pulse 15s infinite ease-in-out; */
 
     /* Add the new background image */
     background-image: url('/doom_background.png');
     background-size: cover; /* Cover the entire viewport */
     /* background-position: center; /* Center the image */
     /* Adjust background-position based on user request */
-    background-position: center 120px; /* Shift the image down by 120px (150px original shift - 30px crop from top) */
+    background-position: center 150px; /* Shift the image down by 150px (interpreting "shift down 200px" and "stretch top 50px up" as a net downward shift) */
     background-repeat: no-repeat; /* Prevent tiling */
     background-attachment: fixed; /* Optional: Makes background scroll with content */
 
@@ -30,7 +25,8 @@ body {
     box-sizing: border-box; /* Include padding in element's total height */
 }
 
-/* Add a pseudo-element for the dark gradient at the top */
+/* Remove the pseudo-element for the dark gradient at the top */
+/*
 body::before {
     content: '';
     position: fixed;
@@ -38,19 +34,27 @@ body::before {
     left: 0;
     width: 100%;
     /* Make the height sufficient to cover the area above the image */
+/*
     height: 400px; /* Adjust height as needed to cover the top area */
     /* Ensure it's below title/buttons but above fire/background image */
+/*
     z-index: 5;
     pointer-events: none; /* Allow clicks to pass through */
     /* Add the gradient overlay from dark red to transparent */
+/*
     background: linear-gradient(to bottom,
         #660000 0%, /* Darker blood red at the very top */
+/*
         rgba(102, 0, 0, 0.8) 100px, /* Slightly less opaque blood red */
+/*
         rgba(102, 0, 0, 0.0) 400px /* Fully transparent further down */
+/*
     );
     /* Ensure it doesn't repeat */
+/*
     background-repeat: no-repeat;
 }
+*/
 
 /* Define the custom font */
 @font-face {
@@ -134,6 +138,18 @@ body::before {
 
 }
 
+/* Styles for the fog effect container */
+.fog-container {
+    position: fixed; /* Position relative to the viewport */
+    top: 0; /* Stick to the top */
+    left: 0;
+    width: 100%; /* Cover the full width */
+    height: 400px; /* Cover the top area, similar to the old gradient */
+    z-index: 5; /* Place it above the background image but below the title/buttons */
+    pointer-events: none; /* Allow clicks/interactions to pass through */
+    overflow: hidden; /* Clip any fog elements that go beyond the container */
+    display: block; /* Ensure it takes up space */
+}
 
 
 /* Add responsive adjustments */
@@ -155,14 +171,9 @@ body::before {
         right: 10px;
         font-size: 12px;
     }
-    /* Adjust gradient height on smaller screens */
-    body::before {
-        height: 250px; /* Smaller height for gradient overlay */
-        background: linear-gradient(to bottom,
-            #660000 0%,
-            rgba(102, 0, 0, 0.8) 50px,
-            rgba(102, 0, 0, 0.0) 250px
-        );
+    /* Adjust fog container height on smaller screens */
+    .fog-container {
+        height: 250px; /* Smaller height for fog */
     }
 }
 
@@ -178,13 +189,8 @@ body::before {
           /* Adjusted margin for smallest screens */
          margin-left: 3px;
      }
-     /* Adjust gradient height on smallest screens */
-     body::before {
-        height: 180px; /* Even smaller height for gradient overlay */
-         background: linear-gradient(to bottom,
-            #660000 0%,
-            rgba(102, 0, 0, 0.8) 30px,
-            rgba(102, 0, 0, 0.0) 180px
-        );
+     /* Adjust fog container height on smallest screens */
+     .fog-container {
+        height: 180px; /* Even smaller height for fog */
      }
 }

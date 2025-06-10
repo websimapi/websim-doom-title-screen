@@ -11,6 +11,11 @@
     <link rel="importmap" href="import-map.json">
 </head>
 <body>
+    <!-- Add the fog container at the top -->
+    <div class="fog-container">
+        <!-- WebGL canvas for fog will be added here by fog_shader.js -->
+    </div>
+
     <!-- The fire-container will now hold the WebGL canvas -->
     <div class="fire-container">
         <!-- WebGL canvas will be added here by fire_shader.js -->
@@ -35,6 +40,8 @@
     <script type="module" src="music_player.js"></script>
     <!-- Add WebGL fire shader script -->
     <script type="module" src="fire_shader.js"></script>
+    <!-- Add WebGL fog shader script -->
+    <script type="module" src="fog_shader.js"></script>
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js/v8c78df7c7c0f484497ecbca7046644da1771523124516" integrity="sha512-8DS7rgIrAmghBFwoOTujcf6D9rXvH8xm8JQ1Ja01h9QX8EzXldiszufYa4IFfKdLUKTTrnSFXLDkUEOTrZQ8Qg==" data-cf-beacon='{"version":"2024.11.0","token":"4c6229722a6346bc8eb5cb0e5eae5d41","server_timing":{"name":{"cfCacheStatus":true,"cfEdge":true,"cfExtPri":true,"cfL4":true,"cfOrigin":true,"cfSpeedBrain":true},"location_startswith":null}}' crossorigin="anonymous"></script>
 </body>
 </html>
