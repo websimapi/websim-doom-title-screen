@@ -168,6 +168,25 @@ body::before {
     display: block; /* Ensure it takes up space */
 }
 
+/* --- Automated Browser Styles --- */
+/* Make the DOOM title larger when body has 'is-automated' class */
+body.is-automated .doom-title {
+    font-size: 600px; /* Increase size significantly for automated */
+    /* Adjust margin/padding if needed for the new size */
+    padding-top: 0;
+    padding-bottom: 0;
+    margin-top: -50px; /* Adjust vertical position */
+    margin-bottom: -50px;
+}
+
+body.is-automated .doom-title-do,
+body.is-automated .doom-title-om {
+    /* Adjust spacing if needed for larger font */
+     letter-spacing: -20px; /* Increase spacing */
+     margin-left: 20px; /* Increase space between DO and OM */
+}
+/* --- End Automated Browser Styles --- */
+
 
 /* Add responsive adjustments */
 @media (max-width: 768px) {
@@ -195,6 +214,19 @@ body::before {
         height: 250px;
     }
     */
+
+    /* --- Automated Browser Styles for 768px --- */
+    body.is-automated .doom-title {
+         font-size: 250px; /* Make larger than normal 168px */
+         margin-top: -30px;
+         margin-bottom: -30px;
+    }
+    body.is-automated .doom-title-do,
+    body.is-automated .doom-title-om {
+        letter-spacing: -10px;
+        margin-left: 10px;
+    }
+    /* --- End Automated Browser Styles --- */
 }
 
 @media (max-width: 480px) {
@@ -216,4 +248,16 @@ body::before {
         height: 180px;
      }
      */
+    /* --- Automated Browser Styles for 480px --- */
+    body.is-automated .doom-title {
+         font-size: 180px; /* Make larger than normal 120px */
+         margin-top: -20px;
+         margin-bottom: -20px;
+    }
+     body.is-automated .doom-title-do,
+    body.is-automated .doom-title-om {
+        letter-spacing: -8px;
+        margin-left: 8px;
+    }
+    /* --- End Automated Browser Styles --- */
 }
