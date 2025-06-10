@@ -92,23 +92,25 @@ const fogShaderFragment = `
 
         // Apply a curve and multiplier to make it stronger and denser
         // Reduced exponent for a higher base density and more prominent clouds
-        finalDensity = pow(finalDensity, 0.8); // Adjusted from 1.2
-
-        // Add a multiplier before clamping to push densities higher
-        finalDensity = finalDensity * 1.8; // Increased overall density multiplier
+        // Weakened the effect slightly by reducing the multiplier and adjusting the exponent slightly upwards
+        finalDensity = pow(finalDensity, 0.9); // Adjusted from 0.8 towards 1.0 to weaken curve influence
+        finalDensity = finalDensity * 1.3; // Reduced overall density multiplier from 1.8 to 1.3
 
         // Clamp density to ensure it stays between 0 and 1
         finalDensity = clamp(finalDensity, 0.0, 1.0);
 
 
-        // Define fog color based on user request: dark red and sun light yellow
-        vec3 darkRedColor = vec3(0.4, 0.0, 0.0); // A dark red
-
+        // Define fog colors based on user request: dark red and sun light yellow
+        // Added a darker red color
+        vec3 veryDarkRed = vec3(0.2, 0.0, 0.0); // A darker red
+        vec3 darkRedColor = vec3(0.4, 0.0, 0.0); // The previous dark red
         vec3 sunlightYellowColor = vec3(1.0, 0.8, 0.2); // A bright yellow-orange ("sun light yellow")
 
-        // Interpolate between dark red and yellow based on density
-        // Adjust smoothstep range slightly if needed for color transition
-        vec3 color = mix(darkRedColor, sunlightYellowColor, smoothstep(0.2, 0.9, finalDensity)); // Slightly wider range for color mix
+        // Interpolate between colors based on density
+        // Mix between very dark red and dark red at lower densities
+        vec3 mixedRed = mix(veryDarkRed, darkRedColor, smoothstep(0.0, 0.5, finalDensity)); // Blend reds slightly wider range
+        // Mix the result with sunlight yellow at higher densities
+        vec3 color = mix(mixedRed, sunlightYellowColor, smoothstep(0.2, 0.8, finalDensity)); // Adjusted range for blending reds with yellow
 
 
         // Output color and use finalDensity as alpha
