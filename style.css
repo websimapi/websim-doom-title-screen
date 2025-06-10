@@ -57,12 +57,13 @@ body {
     text-transform: uppercase;
     position: relative; /* Needed for absolute positioning of potential effects */
 
-    /* The text fill/stroke/shadow effects apply to the whole title block */
-    background: linear-gradient(to bottom, #1a0033, #3a1e8e, #6b45fb, #ffc300, #ffff00, #ffffff);
-    -webkit-background-clip: text;
-    background-clip: text;
-    -webkit-text-fill-color: transparent;
-    text-fill-color: transparent;
+    /* The stroke and shadows effects apply to the whole title block */
+    /* Move gradient and clipping to the span elements */
+    /* background: linear-gradient(to bottom, #1a0033, #3a1e8e, #6b45fb, #ffc300, #ffff00, #ffffff); */
+    /* -webkit-background-clip: text; */
+    /* background-clip: text; */
+    /* -webkit-text-fill-color: transparent; */
+    /* text-fill-color: transparent; */
 
     -webkit-text-stroke: 2px black;
 
@@ -79,10 +80,17 @@ body {
         4px 0 0 #000; /* Added space */
 }
 
-/* Apply specific fonts to individual letters */
+/* Apply specific fonts and the gradient fill to individual letters */
 .doom-title span {
     display: inline-block; /* Allow setting letter-spacing */
-    /* Inherit general text effects from parent */
+
+    /* Apply gradient and clipping directly to the span */
+    background: linear-gradient(to bottom, #1a0033, #3a1e8e, #6b45fb, #ffc300, #ffff00, #ffffff);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-fill-color: transparent;
+
     /* Adjusted spacing for better kerning */
     letter-spacing: -25px; /* Adjust as needed to bring letters closer */
 }
