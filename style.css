@@ -144,7 +144,7 @@ body::before {
     top: 0; /* Stick to the top */
     left: 0;
     width: 100%; /* Cover the full width */
-    height: 400px; /* Cover the top area, similar to the old gradient */
+    height: 100vh; /* Cover the full viewport height */
     z-index: 5; /* Place it above the background image but below the title/buttons */
     pointer-events: none; /* Allow clicks/interactions to pass through */
     overflow: hidden; /* Clip any fog elements that go beyond the container */
@@ -172,9 +172,12 @@ body::before {
         font-size: 12px;
     }
     /* Adjust fog container height on smaller screens */
+    /* Fog container now covers full height */
+    /*
     .fog-container {
-        height: 250px; /* Smaller height for fog */
+        height: 250px;
     }
+    */
 }
 
 @media (max-width: 480px) {
@@ -190,7 +193,10 @@ body::before {
          margin-left: 3px;
      }
      /* Adjust fog container height on smallest screens */
+     /* Fog container now covers full height */
+     /*
      .fog-container {
-        height: 180px; /* Even smaller height for fog */
+        height: 180px;
      }
+     */
 }

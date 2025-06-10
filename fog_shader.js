@@ -63,7 +63,7 @@ const fogShaderFragment = `
 
     void main() {
         vec2 uv = vUv;
-        uv.y = 1.0 - uv.y; // Flip Y so 0 is bottom, 1 is top (of the container)
+        uv.y = 1.0 - uv.y; // Flip Y so 0 is bottom, 1 is top (of the container, now full page)
 
         // Animate noise
         float speed = 0.1; // Slower speed for fog
@@ -81,10 +81,11 @@ const fogShaderFragment = `
         // Map noise from [-1, 1] to [0, 1]
         float noiseDensity = (noise + 1.0) * 0.5;
 
-        // Shape the fog density based on vertical position
+        // Shape the fog density based on vertical position within the *full page* (uv.y is 0 at bottom, 1 at top)
         // Make it densest at the top (uv.y=1) and fade out towards the bottom (uv.y=0)
-        // Use a smoothstep from 0 to 1 on uv.y
-        float verticalFade = smoothstep(0.0, 1.0, uv.y);
+        // Use a smoothstep to control the fade curve
+        // Adjusted smoothstep range to make the fade happen more in the top portion
+        float verticalFade = smoothstep(0.2, 1.0, uv.y); // Fade starts around 20% from the bottom
 
         // Combine noise density with vertical fade
         float finalDensity = noiseDensity * verticalFade;
