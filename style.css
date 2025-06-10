@@ -72,14 +72,17 @@ body {
 
     /* Make children inline-block to avoid vertical issues */
     display: inline-block;
+    /* Ensure the whole title block has some margin at the bottom to push buttons down */
+     margin-bottom: 20px; /* Add margin below the title */
 }
 
 /* Style for the 'DO' part */
 .doom-title-do {
     font-family: 'AmazDooM', sans-serif; /* Use custom font with fallback */
     display: inline-block; /* Ensure it behaves correctly with widths/margins */
-     /* Add padding to the right of "Do" */
-     padding-right: 2px;
+    /* Add 2px margin to the right to separate it from 'OM' */
+    margin-right: 2px;
+
 }
 
 /* Style for the 'OM' part */
@@ -87,10 +90,7 @@ body {
     font-family: 'AmazDooMRight', sans-serif; /* Use the right font */
     display: inline-block; /* Ensure it behaves correctly */
     /* Adjust spacing between 'DO' and 'OM' if needed */
-    /* Removed negative margin that caused overlap */
-    /* margin-left: -0.05em; */
-     /* Add padding to the left of "oM" */
-     padding-left: 2px;
+    /* margin-left: -0.05em; Remove negative margin as we added positive margin to 'DO' */
 
 }
 
@@ -103,13 +103,15 @@ body {
         /* letter-spacing: -7px; Remove from h1 */
          /* Remove specific margin from h1 in media queries */
          margin-top: 0;
-         margin-bottom: 0;
+         margin-bottom: 20px; /* Ensure margin bottom is set */
     }
     .doom-title-do, .doom-title-om {
          letter-spacing: -7px; /* Apply spacing to spans */
-         /* Removed redundant/incorrect margin-left from this rule */
-         /* margin-left: -0.05em; */
+         /* margin-left: -0.05em; Remove negative margin */
     }
+     .doom-title-do {
+         margin-right: 2px; /* Re-apply margin */
+     }
     .id-software {
         bottom: 10px;
         right: 10px;
@@ -122,11 +124,13 @@ body {
         font-size: 120px; /* Further adjust by 1.2x for very small screens (100 * 1.2) */
         /* Remove specific margin from h1 in media queries */
         margin-top: 0;
-        margin-bottom: 0;
+        margin-bottom: 15px; /* Slightly less margin for small screens */
     }
      .doom-title-do, .doom-title-om {
          letter-spacing: -5px; /* Apply spacing to spans */
-         /* Removed redundant/incorrect margin-left from this rule */
-         /* margin-left: -0.05em; */
+         /* margin-left: -0.05em; Remove negative margin */
+     }
+     .doom-title-do {
+         margin-right: 2px; /* Re-apply margin */
      }
 }
