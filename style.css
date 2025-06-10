@@ -78,22 +78,17 @@ body {
 .doom-title-do {
     font-family: 'AmazDooM', sans-serif; /* Use custom font with fallback */
     display: inline-block; /* Ensure it behaves correctly with widths/margins */
-    letter-spacing: -8px; /* Increased spacing for 'DO' by 2px (-10 + 2) */
-
+    letter-spacing: -5px; /* Increased spacing for 'DO' */
+    margin-right: 30px; /* Added significant right margin */
 }
 
 /* Style for the 'OM' part */
 .doom-title-om {
     font-family: 'AmazDooMRight', sans-serif; /* Use the right font */
     display: inline-block; /* Ensure it behaves correctly */
-    /* Adjust spacing between 'DO' and 'OM' if needed */
-    /* Removed negative margin to space 'OM' away from 'DO' */
-     margin-left: 12px; /* Increased margin between DO and OM by 2px (10 + 2) */
-     letter-spacing: -8px; /* Increased spacing for 'OM' by 2px (-10 + 2) */
-
+    letter-spacing: -5px; /* Increased spacing for 'OM' */
+    margin-left: 30px; /* Added significant left margin */
 }
-
-
 
 /* Add responsive adjustments */
 @media (max-width: 768px) {
@@ -105,9 +100,9 @@ body {
          margin-bottom: 0;
     }
     .doom-title-do, .doom-title-om {
-         letter-spacing: -3px; /* Increased spacing by 2px (-5 + 2) */
+         letter-spacing: -5px; /* Apply spacing to spans */
          /* Adjusted margin for smaller screens */
-         margin-left: 7px; /* Increased margin by 2px (5 + 2) */
+         margin-left: 5px;
     }
     .id-software {
         bottom: 10px;
@@ -124,8 +119,8 @@ body {
         margin-bottom: 0;
     }
      .doom-title-do, .doom-title-om {
-         letter-spacing: -1px; /* Increased spacing by 2px (-3 + 2) */
+         letter-spacing: -3px; /* Apply spacing to spans */
           /* Adjusted margin for smallest screens */
-         margin-left: 5px; /* Increased margin by 2px (3 + 2) */
+         margin-left: 3px;
      }
 }
