@@ -21,6 +21,14 @@ body {
     100% { background-position: 0% 0%; }
 }
 
+/* Load the custom DOOM font */
+@font-face {
+    font-family: 'AmazDoomLeft';
+    src: url('/AmazDooMLeft.ttf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+}
+
 .title-container {
     position: relative;
     width: 100%;
@@ -60,7 +68,7 @@ body {
 
     /* Add text stroke */
     -webkit-text-stroke: 2px black;
-    
+
     /* Keep existing text shadows for fallback */
     text-shadow:
         4px 4px 0 #000,
@@ -72,6 +80,33 @@ body {
         0 4px0 #000,
         -4px0 0 #000,
        -4px0 0 #000;
+
+    /* Remove the generic font-family here, let spans define it */
+    font-family: unset; /* Remove the font family definition from the parent */
+    display: inline-block; /* Allows spans to be inline-block for positioning */
+}
+
+/* Style the first 'D' using the custom font */
+.doom-title .letter-d {
+    font-family: 'AmazDoomLeft', sans-serif; /* Apply custom font */
+    /* Restore text effects that were applied to the parent */
+    /* Inheriting these might be tricky with text-fill-color, ensure they work */
+    /* background: linear-gradient(to bottom, #1a0033, #3a1e8e, #6b45fb, #ffc300, #ffff00, #ffffff); */
+    /* -webkit-background-clip: text; */
+    /* background-clip: text; */
+    /* -webkit-text-fill-color: transparent; */
+    /* text-fill-color: transparent; */
+     /* Text shadows and strokes should generally inherit or be reapplied if needed */
+}
+
+/* Ensure other letters use the default font */
+.doom-title span {
+    font-family: sans-serif; /* Default fallback, ensures other letters aren't affected */
+     /* Ensure other letters inherit the text effects from .doom-title */
+     -webkit-background-clip: text;
+     background-clip: text;
+     -webkit-text-fill-color: transparent;
+     text-fill-color: transparent;
 }
 
 .id-software {
