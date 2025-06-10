@@ -7,6 +7,11 @@
     z-index: 10; /* Ensure buttons are above potentially animated elements if any */
 }
 
+/* Hide the main menu if the body has the 'is-automated' class */
+body.is-automated .main-menu {
+    display: none;
+}
+
 .main-menu button {
     /* Existing solid background for the button area */
     background-color: #8a0303; /* Dark red, similar to original DOOM buttons */
@@ -60,9 +65,4 @@
     transform: translate(4px, 4px); /* Move button down/right by the difference in shadow offset */
     /* Optional: Pause or change animation on active */
     animation-play-state: paused;
-}
-
-/* Add rule to hide the menu if the puppeteer-hidden class is present */
-.main-menu.puppeteer-hidden {
-    display: none !important; /* Use !important to ensure this rule overrides the default flex display */
 }
