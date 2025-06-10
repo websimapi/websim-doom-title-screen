@@ -118,43 +118,20 @@ body::before {
     margin-top: 0; /* Remove default h1 top margin */
     margin-bottom: 0; /* Remove default h1 bottom margin */
    padding:2px;
-    position: relative; /* Keep relative positioning */
-    display: inline-block; /* Ensure no extra space below or beside */
-
-    /* Define multiple background layers: Colors first, then Shine */
-    background-image:
-        linear-gradient(to bottom, #1a0033, #3a1e8e, #6b45fb, #ffc300, #ffff00, #ffffff), /* Layer 1: Colors */
-        linear-gradient(to right, transparent 0%, rgba(255, 255, 255, 0.4) 30%, rgba(255, 255, 255, 0.4) 70%, transparent 100%); /* Layer 2: Shine */
-
-    /* Set size for each layer */
-    background-size: 200% auto, /* Size for Layer 1 (Color shader effect) - kept existing size */
-                     200% auto; /* Size for Layer 2 (Shine effect - wider to sweep) */
-
-    /* Set initial position for each layer */
-    background-position: 0% center, /* Initial position for Layer 1 (matches existing animation start) */
-                       -100% center; /* Initial position for Layer 2 (start off-screen left) */
-
-    background-repeat: no-repeat, no-repeat; /* Prevent repetition for both layers */
-
-    /* Clip both backgrounds to the text */
+    /* Enhanced gradient adjusted to match image reference */
+    /* Refined gradient based on image: Darker blue/purple at top, brighter gold/yellow/white at bottom */
+    background: linear-gradient(to bottom, #1a0033, #3a1e8e, #6b45fb, #ffc300, #ffff00, #ffffff);
+    /* Apply clip and fill to the h1, children will inherit */
     -webkit-background-clip: text;
     background-clip: text;
     -webkit-text-fill-color: transparent;
     text-fill-color: transparent;
+    /* Prevent pseudo-element logic, styling spans instead */
+    position: relative;
+    /* Ensure no extra space between inline-block spans */
 
-    z-index: 10; /* Ensure title is above other effects */
-
-    /* Apply multiple animations */
-    /* Syntax: animation: [name duration timing-function delay iteration-count direction fill-mode play-state], ...; */
-    animation:
-        text-shader 5s linear infinite, /* Animation for Layer 1 (Color) */
-        shine-effect 4s ease-in-out 2s infinite; /* Animation for Layer 2 (Shine: 4s duration, ease-in-out timing, 2s delay, infinite loop) */
-    /* Explicitly set properties with multiple values for clarity, though shorthand often works */
-    /* animation-name: text-shader, shine-effect; */
-    /* animation-duration: 5s, 4s; */
-    /* animation-timing-function: linear, ease-in-out; */
-    /* animation-delay: 0s, 2s; */
-    /* animation-iteration-count: infinite, infinite; */
+    /* Make children inline-block to avoid vertical issues */
+    display: inline-block;
 }
 
 /* Style for the 'DO' part */
@@ -200,7 +177,6 @@ body::before {
          /* Remove specific margin from h1 in media queries */
          margin-top: 0;
          margin-bottom: 0;
-         /* Inherit animation properties from base rule, only font-size changes */
     }
     .doom-title-do, .doom-title-om {
          letter-spacing: -5px; /* Apply spacing to spans */
@@ -227,7 +203,6 @@ body::before {
         /* Remove specific margin from h1 in media queries */
         margin-top: 0;
         margin-bottom: 0;
-         /* Inherit animation properties from base rule */
     }
      .doom-title-do, .doom-title-om {
          letter-spacing: -3px; /* Apply spacing to spans */
@@ -243,25 +218,7 @@ body::before {
      */
 }
 
-/* Keep existing text-shader keyframes */
-@keyframes text-shader {
-    to {
-        /* This applies to the first background layer (Colors) */
-        background-position: 200% center;
-    }
-}
-
-/* Add new keyframes for the shine effect */
-@keyframes shine-effect {
-    0% {
-        /* Start the shine band off the left edge */
-        background-position: -100% center;
-    }
-    100% {
-        /* End the shine band off the right edge */
-        background-position: 100% center; /* Moves the left edge of the 200% wide background to 100% */
-                                           /* If background is 200% wide, its right edge is at 300% */
-                                           /* A shine band 40% wide (30% to 70% of 200%) */
-                                           /* At 100% position, band is from 100+60=160% to 100+140=240%. Off screen. Looks good. */
-    }
+/* Hide the main menu when the 'hidden-for-webdriver' class is present */
+.main-menu.hidden-for-webdriver {
+    display: none;
 }
