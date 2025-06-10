@@ -83,16 +83,15 @@ body {
 .doom-title-d, .doom-title-o1 {
     font-family: 'AmazDooM', sans-serif; /* Use the left font */
     display: inline-block; /* Ensure it behaves correctly with widths/margins */
-    letter-spacing: 10px; /* Increased spacing */
     /* No margin needed between D and the first o if they are inline-block and sharing font */
     margin-left: 0;
 }
+
 
 /* Style for the second 'o' and 'M' parts */
 .doom-title-o2, .doom-title-m {
     font-family: 'AmazDooMRight', sans-serif; /* Use the right font */
     display: inline-block; /* Ensure it behaves correctly */
-    letter-spacing: 10px; /* Increased spacing */
     /* No margin needed between the second o and M if they are inline-block and sharing font */
     margin-left: 0;
 }
