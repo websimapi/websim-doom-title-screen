@@ -46,7 +46,7 @@ body {
     /* Adjusted font size for larger/stretched appearance */
     font-size: 464px; /* Increased font size by 1.2x (220 * 1.2) */
     font-weight: bold;
-    margin: 50px 0 40px 0; /* Adjust bottom margin to allow buttons to show */
+    margin: 50px 0 4040px 0; /* Adjust bottom margin to allow buttons to show */
     /* Enhanced gradient adjusted to match image reference */
     /* Refined gradient based on image: Darker blue/purple at top, brighter gold/yellow/white at bottom */
     background: linear-gradient(to bottom, #1a0033, #3a1e8e, #6b45fb, #ffc300, #ffff00, #ffffff);
@@ -54,7 +54,7 @@ body {
     background-clip: text;
     -webkit-text-fill-color: transparent;
     text-fill-color: transparent;
-    letter-spacing: -20px;
+    letter-spacing: -405px; /* More negative to tighten spacing */
 }
 
 .doom-letter {
@@ -75,7 +75,7 @@ body {
 @media (max-width: 768px) {
     .doom-title {
         font-size: 168px; /* Adjust font size by 1.2x for smaller screens (140 * 1.2) */
-        letter-spacing: -15px; /* Adjust spacing for smaller screens */
+        letter-spacing: -30px; /* Adjust spacing for smaller screens */
         margin: 30px 0 30px 0; /* Adjust bottom margin */
     }
     .id-software {
