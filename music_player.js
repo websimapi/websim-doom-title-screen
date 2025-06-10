@@ -89,7 +89,6 @@ async function handleFirstInteraction() {
         while(contextReadyCallbacks.length > 0) {
             const callback = contextReadyCallbacks.shift();
             try {
-                // Pass the initialized context to the callback
                 callback(audioContext);
             } catch (error) {
                 console.error("Error in context ready callback:", error);
