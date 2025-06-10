@@ -57,6 +57,7 @@ body {
     font-weight: bold;
     margin-top: 0; /* Remove default h1 top margin */
     margin-bottom: 0; /* Remove default h1 bottom margin */
+    margin: 2px 0; /* Add 2px margin top and bottom */
 
     /* Enhanced gradient adjusted to match image reference */
     /* Refined gradient based on image: Darker blue/purple at top, brighter gold/yellow/white at bottom */
@@ -100,6 +101,7 @@ body {
          /* Remove specific margin from h1 in media queries */
          margin-top: 0;
          margin-bottom: 0;
+         margin: 2px 0; /* Maintain 2px margin top and bottom */
     }
     .doom-title-do, .doom-title-om {
          letter-spacing: -7px; /* Apply spacing to spans */
@@ -118,6 +120,7 @@ body {
         /* Remove specific margin from h1 in media queries */
         margin-top: 0;
         margin-bottom: 0;
+         margin: 2px 0; /* Maintain 2px margin top and bottom */
     }
      .doom-title-do, .doom-title-om {
          letter-spacing: -5px; /* Apply spacing to spans */
