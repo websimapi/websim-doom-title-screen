@@ -78,15 +78,22 @@ body {
 .doom-title-do {
     font-family: 'AmazDooM', sans-serif; /* Use custom font with fallback */
     display: inline-block; /* Ensure it behaves correctly with widths/margins */
+    letter-spacing: -10px; /* Increased spacing for 'DO' */
 
 }
 
 /* Style for the 'OM' part */
 .doom-title-om {
     font-family: 'AmazDooMRight', sans-serif; /* Use the right font */
-    display: -0.05em; /* Example: pull 'OM' slightly closer to 'DO' */
-    margin-left: 0em; /* Add some spacing between DO and OM */
+    display: inline-block; /* Ensure it behaves correctly */
+    /* Adjust spacing between 'DO' and 'OM' if needed */
+    /* Removed negative margin to space 'OM' away from 'DO' */
+     margin-left: 10px; /* Added a small positive margin between DO and OM */
+     letter-spacing: -10px; /* Increased spacing for 'OM' */
+
 }
+
+
 
 /* Add responsive adjustments */
 @media (max-width: 768px) {
@@ -98,7 +105,9 @@ body {
          margin-bottom: 0;
     }
     .doom-title-do, .doom-title-om {
-         letter-spacing: -7p  margin-left.1em; /* Adjust for smaller space */
+         letter-spacing: -5px; /* Apply spacing to spans */
+         /* Adjusted margin for smaller screens */
+         margin-left: 5px;
     }
     .id-software {
         bottom: 10px;
@@ -115,7 +124,8 @@ body {
         margin-bottom: 0;
     }
      .doom-title-do, .doom-title-om {
-         letter-spacing: -5px; /* Apply spacing to spans */
-         margin-left: -0.05em; /* Re-apply or adjust margin */
+         letter-spacing: -3px; /* Apply spacing to spans */
+          /* Adjusted margin for smallest screens */
+         margin-left: 3px;
      }
 }
