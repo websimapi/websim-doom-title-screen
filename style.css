@@ -23,6 +23,13 @@ body {
     font-style: normal;
 }
 
+@font-face {
+    font-family: 'AmazDooMRight';
+    src: url('/AmazDooMRight.ttf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+}
+
 @keyframes background-pulse {
     0% { background-position: 0% 0%; }
     50% { background-position: 0% 100%; }
@@ -41,50 +48,46 @@ body {
 }
 
 .doom-title {
-    /* Apply the custom font */
-    font-family: 'AmazDooM', sans-serif; /* Use custom font with fallback */
-    /* Adjusted font size for larger/stretched appearance */
+    /* Apply base styles to the h1 */
     font-size: 464px; /* Increased font size by 1.2x (220 * 1.2) */
     font-weight: bold;
     margin: 50px 0 40px 0; /* Adjust bottom margin to allow buttons to show */
     /* Enhanced gradient adjusted to match image reference */
     /* Refined gradient based on image: Darker blue/purple at top, brighter gold/yellow/white at bottom */
     background: linear-gradient(to bottom, #1a0033, #3a1e8e, #6b45fb, #ffc300, #ffff00, #ffffff);
+    /* Apply clip and fill to the h1, children will inherit */
     -webkit-background-clip: text;
     background-clip: text;
     -webkit-text-fill-color: transparent;
     text-fill-color: transparent;
-}
-
-.doom-letter {
+    /* Prevent pseudo-element logic, styling spans instead */
     position: relative;
-    font-size: 464px;
-    line-height: 1em;
-    isp: -12px 0;
-    /* Adjust spacing between letters */
+    /* Ensure no extra space between inline-block spans */
+    line-height: 1;
+    /* Make children inline-block to avoid vertical issues */
+    display: inline-block;
 }
 
-.span {
-    position: relative;
-    display: inline-block;
-    line-height: 1;
-    font: 'AmazDooM', sans-serif;
-    size: 464px;
-    /* Enhanced gradient for text stroke effect */
-    text-shadow: 2px 2px 4px #00000080; /* Adds subtle dark shadow */
+/* Style for the 'DO' part */
+.doom-title-do {
+    font-family: 'AmazDooM', sans-serif; /* Use custom font with fallback */
+    display: inline-block; /* Ensure it behaves correctly with widths/margins */
+    /* Remove letter-spacing here if applying to entire h1 */
+    letter-spacing: 0; /* Reset any inherited letter spacing */
 }
 
-.doom-letter,
-.o-letter,
-.o-second,
-.m-letter {
-    font-family: 'AmazDooMLeftOutline', '';
-    -webkit-text-stroke: 0 2px 0 4px var(--stroke-color,rgba(0,0,0,0.7));
-    text-stroke: 4px var(--stroke-color,rgba(0,0,0,0.7));
-    fill: transparent;
-    display: inline-block;
-    line-height: 1;
-    margin: -2px 0px;
+/* Style for the 'OM' part */
+.doom-title-om {
+    font-family: 'AmazDooMRight', sans-serif; /* Use the right font */
+    display: inline-block; /* Ensure it behaves correctly */
+    /* Adjust spacing between 'DO' and 'OM' if needed */
+    margin-left: -0.05em; /* Example: pull 'OM' slightly closer to 'DO' */
+     letter-spacing: 0; /* Reset any inherited letter spacing */
+}
+
+/* Remove the pseudo-element rule */
+.doom-title::after {
+/* __DELETE_ME__ */
 }
 
 .id-software {
@@ -99,8 +102,12 @@ body {
 @media (max-width: 768px) {
     .doom-title {
         font-size: 168px; /* Adjust font size by 1.2x for smaller screens (140 * 1.2) */
-        letter-spacing: -7px; /* Adjust spacing for smaller screens */
+        /* letter-spacing: -7px; Remove from h1 */
          margin: 30px 0 30px 0; /* Adjust bottom margin */
+    }
+    .doom-title-do, .doom-title-om {
+         letter-spacing: -7px; /* Apply spacing to spans */
+         margin-left: -0.05em; /* Re-apply or adjust margin */
     }
     .id-software {
         bottom: 10px;
@@ -113,7 +120,11 @@ body {
     .doom-title {
         font-size: 120px; /* Further adjust by 1.2x for very small screens (100 * 1.2) */
         margin-top: 20px; /* Keep space */
-        letter-spacing: -5px; /* Adjust spacing */
+        /* letter-spacing: -5px; Remove from h1 */
         margin: 20px 0 20px 0; /* Adjust bottom margin */
+    }
+     .doom-title-do, .doom-title-om {
+         letter-spacing: -5px; /* Apply spacing to spans */
+         margin-left: -0.05em; /* Re-apply or adjust margin */
     }
 }
