@@ -39,8 +39,8 @@ body {
     font-weight: bold;
     margin: 50px 0 40px 0; /* Adjust bottom margin to allow buttons to show */
     /* Enhanced gradient adjusted to match image reference */
-    /* Refined gradient based on image: Darker blue/purple at top, brighter gold/yellow at bottom */
-    background: linear-gradient(to bottom, #1a0033, #3a1e8e, #6b45fb, #9d8e34, #c9b75d, #ffdc00);
+    /* Refined gradient based on image: Darker blue/purple at top, brighter gold/yellow/white at bottom */
+    background: linear-gradient(to bottom, #1a0033, #3a1e8e, #6b45fb, #ffc300, #ffff00, #ffffff);
     -webkit-background-clip: text;
     background-clip: text;
     -webkit-text-fill-color: transparent;
