@@ -23,6 +23,13 @@ body {
     font-style: normal;
 }
 
+@font-face {
+    font-family: 'AmazDooRigh';
+    src: url('/AmaooDooMRight.ttf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+}
+
 @keyframes background-pulse {
     0% { background-position: 0% 0%; }
     50% { background-position: 0% 100%; }
@@ -55,7 +62,15 @@ body {
     -webkit-text-fill-color: transparent;
     text-fill-color: transparent;
 
-
+    /* Add a pseudo-element for the last letter */
+    position: relative;
+}
+.doom-title::after {
+    content: 'M';
+    position: absolute;
+    right: 0;
+    font-family: 'AmazDooRigh', sans-serif;
+    /* other styles to match the parent */
 }
 
 .id-software {
