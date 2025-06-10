@@ -101,29 +101,21 @@ const fogShaderFragment = `
 
 
         // Define fog color based on user request: dark red and sun light yellow
+        // Use a darker red for lower density/edges
         vec3 darkRedColor = vec3(0.4, 0.0, 0.0); // A dark red
+
+        // Use a bright yellow/orange for higher density/center
         vec3 sunlightYellowColor = vec3(1.0, 0.8, 0.2); // A bright yellow-orange ("sun light yellow")
 
         // Interpolate between dark red and yellow based on density
-        vec3 baseColor = mix(darkRedColor, sunlightYellowColor, smoothstep(0.3, 0.8, finalDensity)); // Mix yellow in denser areas
-
-        // Create a factor stronger near the horizontal center for a brighter highlight effect
-        float centerFactor = pow(1.0 - abs(uv.x - 0.5) * 2.0, 2.0);
-
-        // Determine how much the yellow color influence is amplified in the center/denser areas
-        // This influence factor will be stronger where density is high AND it's near the horizontal center
-        float highlightInfluence = centerFactor * smoothstep(0.4, 0.9, finalDensity); // smoothstep ensures influence is mainly in denser fog
-
-        // Mix the base color towards the sunlightYellowColor based on the highlight influence.
-        // This boosts the yellow/orange in the center dense parts without adding white.
-        vec3 color = mix(baseColor, sunlightYellowColor, highlightInfluence * 0.8); // * 0.8 reduces overall highlight intensity
-
+        // Use a curve or smoothstep to control the transition
+        // This mix already ensures lower density areas are dark red
+        vec3 color = mix(darkRedColor, sunlightYellowColor, smoothstep(0.3, 0.8, finalDensity)); // Mix yellow in denser areas
 
         // Output color and use finalDensity as alpha
         gl_FragColor = vec4(color, finalDensity);
     }
 `;
-
 
 class FogShader {
     constructor(container) {
