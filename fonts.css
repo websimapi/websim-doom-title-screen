@@ -1,9 +1,0 @@
-/* Font definitions */
-
-/* Define the custom font */
-@font-face {
-    font-family: 'AmazDooM';
-    src: url('/AmazDooMLeft.ttf') format('truetype');
-    font-weight: normal;
-    font-style: normal;
-}
