@@ -11,7 +11,8 @@ body {
     overflow-x: hidden; /* Prevent horizontal scroll if elements exceed width */
 
     /* Add some top padding to ensure content isn't right at the edge */
-    padding-top: 30px; /* Adjust as needed to position content lower */
+    /* Adjusted padding-top for better title visibility */
+    padding-top: 60px; /* Increased from 30px */
     padding-bottom: 50vh; /* Add padding to ensure title is above fire area */
     box-sizing: border-box; /* Include padding in element's total height */
 }
@@ -55,9 +56,10 @@ body {
     /* Apply base styles to the h1 */
     font-size: 464px; /* Increased font size by 1.2x (220 * 1.2) */
     font-weight: bold;
-    margin-top: 0; /* Remove default h1 top margin */
-    margin-bottom: 0; /* Remove default h1 bottom margin */
-   padding:2px;
+    margin-top: 0; /* Ensure no top margin */
+    margin-bottom: 0; /* Ensure no bottom margin */
+    /* Added padding to prevent clipping of large font glyphs */
+    padding: 10px; /* Increased from 2px */
     /* Enhanced gradient adjusted to match image reference */
     /* Refined gradient based on image: Darker blue/purple at top, brighter gold/yellow/white at bottom */
     background: linear-gradient(to bottom, #1a0033, #3a1e8e, #6b45fb, #ffc300, #ffff00, #ffffff);
@@ -72,7 +74,8 @@ body {
 
     /* Make children inline-block to avoid vertical issues */
     display: inline-block; /* Or flex with individual span control */
-    line-height: 1; /* Reduce line height to prevent excessive space */
+    /* Removed explicit line-height to allow browser to use font metrics */
+    /* line-height: 1; */
     white-space: nowrap; /* Prevent letters from wrapping */
 }
 
@@ -104,10 +107,10 @@ body {
 @media (max-width: 768px) {
     .doom-title {
         font-size: 168px; /* Adjust font size by 1.2x for smaller screens (140 * 1.2) */
-        /* letter-spacing: -7px; Remove from h1 */
-         /* Remove specific margin from h1 in media queries */
          margin-top: 0;
          margin-bottom: 0;
+         /* Add padding for smaller screens */
+         padding: 5px; /* Added padding */
     }
     /* Apply spacing adjustments to individual spans */
     .doom-title-d, .doom-title-o1, .doom-title-o2, .doom-title-m {
@@ -128,9 +131,10 @@ body {
 @media (max-width: 480px) {
     .doom-title {
         font-size: 120px; /* Further adjust by 1.2x for very small screens (100 * 1.2) */
-        /* Remove specific margin from h1 in media queries */
         margin-top: 0;
         margin-bottom: 0;
+         /* Add padding for smallest screens */
+         padding: 3px; /* Added padding */
     }
     /* Apply spacing adjustments to individual spans */
      .doom-title-d, .doom-title-o1, .doom-title-o2, .doom-title-m {
