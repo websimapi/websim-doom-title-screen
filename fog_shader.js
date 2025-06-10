@@ -63,7 +63,12 @@ const fogShaderFragment = `
 
     void main() {
         vec2 uv = vUv;
-        uv.y = 1.0 - uv.y; // Flip Y so 0 is bottom, 1 is top of container
+        uv.y = 1.0 - uv.y; // Flip Y so 0 is bottom, 1 is top
+
+        // Adjust UVs to focus the effect at the top
+        // Map the container's height to the effective area of the noise
+        float fogHeight = resolution.y; // Use container height
+        float uvYScaled = uv.y * (fogHeight / resolution.y); // Scale UV.y if needed
 
         // Animate noise
         float speed = 0.1; // Slower speed for fog
@@ -81,46 +86,43 @@ const fogShaderFragment = `
         float fogDensity = (noise + 1.0) * 0.5;
 
         // Shape the fog density based on vertical position
-        // Make it denser at the top (uv.y = 1) and fade out towards the bottom (uv.y = 0)
-        // Use smoothstep to control the fade range. Fade from uv.y = 0.8 down to uv.y = 0.2 within the container.
-        float verticalFade = smoothstep(0.2, 0.8, uv.y); // 0 at bottom (0.2), 1 at top (0.8)
-
+        // Make it denser at the top and fade out towards the bottom
+        float fadeOutFactor = smoothstep(0.0, 0.8, uv.y); // Fade out as uv.y goes from 0 to 0.8 (bottom to near top)
+        fadeOutFactor = 1.0 - fadeOutFactor; // Invert so it's 1 at bottom, 0 near top
 
         // Apply a curve to the fog density to make it thicker
         fogDensity = pow(fogDensity, 1.5); // Adjust power for thicker or thinner base fog
 
         // Combine noise density with vertical fade
-        float finalDensity = fogDensity * verticalFade;
+        float finalDensity = fogDensity * fadeOutFactor;
 
         // Clamp density
         finalDensity = clamp(finalDensity, 0.0, 1.0);
 
 
-        // Define fog color based on image and desired effect
-        // Base color (darker red-brown)
-        vec3 baseColor = vec3(0.35, 0.10, 0.09); // #401a18 approx
+        // Define fog color based on user request: dark red and sun light yellow
+        // Use a darker red for lower density/edges
+        vec3 darkRedColor = vec3(0.4, 0.0, 0.0); // A dark red
 
-        // Main fog color (like the image sample)
-        vec3 midColor = vec3(0.58, 0.20, 0.18); // #7a332f approx
+        // Use a bright yellow/orange for higher density/center
+        vec3 sunlightYellowColor = vec3(1.0, 0.8, 0.2); // A bright yellow-orange ("sun light yellow")
 
-        // Bright color for the center highlight
-        vec3 brightColor = vec3(0.79, 0.25, 0.23); // #b0403a approx
+        // Interpolate between dark red and yellow based on density
+        // Use a curve or smoothstep to control the transition
+        vec3 color = mix(darkRedColor, sunlightYellowColor, smoothstep(0.3, 0.8, finalDensity)); // Mix yellow in denser areas
 
-        // Mix base and main fog color based on density
-        vec3 color = mix(baseColor, midColor, finalDensity);
-
-        // Create a factor stronger near the horizontal center
-        // uv.x is 0 to 1. Center is 0.5. abs(uv.x - 0.5) is 0 at center, 0.5 at edges.
-        // (1.0 - abs(uv.x - 0.5) * 2.0) is 1 at center, 0 at edges.
-        // Pow makes it more peaked in the center.
+        // Create a factor stronger near the horizontal center for a brighter highlight
         float centerFactor = pow(1.0 - abs(uv.x - 0.5) * 2.0, 2.0);
 
         // Determine how much the bright color influences the final color
         // Stronger influence in the horizontal center AND in denser areas
-        float highlightInfluence = centerFactor * smoothstep(0.2, 0.8, finalDensity); // smoothstep ensures highlight is mainly in denser fog
+        float highlightInfluence = centerFactor * smoothstep(0.4, 0.9, finalDensity); // smoothstep ensures highlight is mainly in denser fog
 
-        // Mix the color towards the bright color based on the highlight influence
-        color = mix(color, brightColor, highlightInfluence * 0.8); // * 0.8 reduces overall highlight intensity
+        // Add a slightly brighter highlight color, possibly towards white or pure yellow
+        vec3 brighterHighlight = vec3(1.0, 0.9, 0.5); // Pale yellow/white
+
+        // Mix the color towards the brighter highlight based on the highlight influence
+        color = mix(color, brighterHighlight, highlightInfluence * 0.6); // * 0.6 reduces overall highlight intensity
 
 
         // Output color and use finalDensity as alpha
