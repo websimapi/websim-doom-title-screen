@@ -19,8 +19,8 @@ body {
 
     font-family: sans-serif; /* Generic fallback font */
     color: white;
-    min-height: 100vh;
-    /* overflow-x: hidden; /* Prevent horizontal scroll if elements exceed width */ */
+    /* Remove min-height: 100vh as it interacts poorly with large padding-bottom */
+    /* min-height: 100vh; */
     /* Prevent all scrolling */
     overflow: hidden;
 
@@ -88,6 +88,8 @@ body::before {
      /* Ensure title container is in the normal flow */
      margin-top: 0; /* Reset potential default margin */
      margin-bottom: 0; /* Reset potential default margin */
+     /* Remove padding-top from title-container as body already has it */
+     /* padding-top: 30px; */
 }
 
 .doom-title {
