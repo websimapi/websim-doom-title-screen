@@ -6,7 +6,7 @@
     left: 0;
     width: 100%; /* Cover the full width */
     height: 50vh; /* Cover the bottom half of the viewport height */
-    z-index: 1; /* Place it above the background but below the title/buttons */
+    z-index: 1; /* Place it above the background image (z-index 0) but below the title/buttons (z-index 10) */
     pointer-events: none; /* Allow clicks/interactions to pass through */
     overflow: hidden; /* Clip any fire elements that go beyond the container */
     /* Filter is now applied via WebGL alpha blending, not SVG filter */
@@ -15,7 +15,7 @@
     align-items: flex-end; /* Align canvas to the bottom */
     justify-content: center; /* Center canvas horizontally */
     /* Add background to the container itself for fallback/base if needed */
-    background: transparent; /* Ensure transparency to see background body */
+    background: transparent; /* Ensure transparency to see background body/image */
 }
 
 /* Styles for the canvas element within the container will be set by the JS */
